@@ -1,0 +1,24 @@
+body{--ex:230px;--pr:310px;--st:26px;display:grid;grid-template-columns:var(--ex) 1fr var(--pr);grid-template-rows:auto 1fr var(--st);grid-template-areas:"tb tb tb" "ex vp pr" "st st st"}
+#toolbar{grid-area:tb;display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+#toolbar .group{display:flex;gap:4px}
+.brand{font-size:15px}.brand b{color:var(--em)}.brand small{color:var(--gold);margin-left:8px;font-size:10px}
+#explorer{grid-area:ex;border-right:1px solid var(--line)}
+#properties{grid-area:pr;border-left:1px solid var(--line)}
+#explorer,#properties{background:var(--panel);padding:10px;overflow:auto}
+#viewport{grid-area:vp;position:relative;overflow:hidden;min-width:0;min-height:0}
+#viewport canvas{display:block}
+#status{grid-area:st;display:flex;gap:20px;align-items:center;padding:0 10px;background:var(--panel);border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+#tree{list-style:none;margin:0;padding:0}
+#tree li{display:flex;align-items:center;gap:6px;padding:3px 0}
+#tree .n{margin-left:auto;color:var(--muted)}
+body.hide-explorer{--ex:0px}body.hide-properties{--pr:0px}body.hide-status{--st:0px}
+body.hide-explorer #explorer,body.hide-properties #properties,body.hide-status #status,body.hide-toolbar #toolbar{display:none}
+#tb-restore{display:none;position:fixed;top:8px;left:8px;z-index:30}body.hide-toolbar #tb-restore{display:block}
+#explorer,#properties{position:relative}
+.splitter{position:absolute;top:0;bottom:0;width:6px;cursor:col-resize;z-index:6;background:transparent}.splitter:hover{background:var(--em);opacity:.5}
+#split-explorer{right:0}#split-properties{left:0}
+.edge-tab{position:absolute;z-index:7;background:var(--panel);color:var(--gold);border:1px solid var(--line);opacity:.75;padding:0;font-size:11px;line-height:1}
+.edge-tab:hover:not(:disabled){opacity:1;border-color:var(--em)}
+#tab-explorer{left:0;top:50%;width:16px;height:54px;border-radius:0 6px 6px 0;border-left:0}
+#tab-properties{right:0;top:50%;width:16px;height:54px;border-radius:6px 0 0 6px;border-right:0}
+#tab-status{left:50%;bottom:0;width:54px;height:16px;border-radius:6px 6px 0 0;border-bottom:0}

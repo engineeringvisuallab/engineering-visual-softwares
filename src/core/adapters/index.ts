@@ -14,7 +14,7 @@
 import type { IntegrationStatus } from '@/core/types/application'
 
 export interface ApplicationAdapter {
-  /** Matches the `route` field in evlab-tools.json (e.g. 'gis', 'minicad'). */
+  /** Matches the `route` field in evlab-tools.json (e.g. 'gis', 'cad'). */
   route: string
   integrationStatus: IntegrationStatus
   capabilities: string[]
@@ -34,7 +34,7 @@ const gisAdapter: ApplicationAdapter = {
 
 // Mini CAD is the other half of the first proving workflow.
 const minicadAdapter: ApplicationAdapter = {
-  route: 'minicad',
+  route: 'cad',
   integrationStatus: 'ADAPTER_READY',
   capabilities: ['describe-drawings'],
   notes:

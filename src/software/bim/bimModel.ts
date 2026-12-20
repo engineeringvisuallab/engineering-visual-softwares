@@ -14,7 +14,7 @@
 
 export type BimGeometryType = 'BOX' | 'CYLINDER' | 'SPHERE' | 'CONE' | 'PIPE' | 'LINE';
 
-export type BimSourceTool = 'wtp' | 'minicad';
+export type BimSourceTool = 'wtp';
 
 export interface BimVector3 {
   x: number;

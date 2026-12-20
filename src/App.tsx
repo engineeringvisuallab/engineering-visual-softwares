@@ -8,17 +8,15 @@ import { Link } from '@/components/shared/Link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { HomePage } from '@/pages/HomePage'
 import { PluginsPage } from '@/pages/PluginsPage'
+import toolsJson from '@/data/evlab-tools.json'
 import type { WorkspaceTab } from '@/components/layout/CoreSidebar'
 
 // Each tool is lazy-loaded so it only downloads when someone opens it.
 const TOOLS: Record<string, { label: string; Component: ComponentType }> = {
   wtp: { label: 'WTP Design', Component: lazy(() => import('@/software/wtp/WtpApp')) },
   stp: { label: 'STP Design', Component: lazy(() => import('@/software/stp/StpApp')) },
-  minicad: { label: 'Mini CAD', Component: lazy(() => import('@/software/minicad/MiniCadApp')) },
   waterflow: { label: 'WaterFlow', Component: lazy(() => import('@/software/waterflow/WaterFlowApp')) },
-  gis: { label: 'GIS', Component: lazy(() => import('@/software/gis/GisApp')) },
   boq: { label: 'BOQ', Component: lazy(() => import('@/software/boq/BoqApp')) },
-  sheet: { label: 'Sheet', Component: lazy(() => import('@/software/sheet/SheetApp')) },
   planner: { label: 'Project Planner', Component: lazy(() => import('@/software/planner/PlannerApp')) },
 }
 const PluginHubApp = lazy(() => import('@/plugin-hub/PluginHubApp'))
@@ -35,6 +33,11 @@ const VALID_WORKSPACE_TABS: WorkspaceTab[] = [
 ]
 const BimViewerPage = lazy(() =>
   import('@/software/bim/BimViewer').then((m) => ({ default: m.BimViewerPage }))
+)
+
+// Tools that are plain static pages served from public/<route>/ (not part of this React app).
+const STATIC_ROUTES = new Set(
+  (Object.values(toolsJson) as { route: string; kind: string }[]).filter((t) => t.kind === 'static').map((t) => t.route)
 )
 
 function Loading({ label }: { label: string }) {
@@ -100,6 +103,12 @@ function Shell() {
         </main>
       </div>
     )
+  }
+
+  // /cad, /gis, ... : forward to the static page at /cad/ (GitHub Pages does this itself; the dev server needs it).
+  if (STATIC_ROUTES.has(key)) {
+    window.location.replace(`${import.meta.env.BASE_URL}${key}/`)
+    return <Loading label="tool" />
   }
 
   const tool = TOOLS[key]

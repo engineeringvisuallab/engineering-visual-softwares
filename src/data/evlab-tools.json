@@ -16,7 +16,8 @@
       "Hydraulics",
       "BOQ",
       "CPHEEO"
-    ]
+    ],
+    "kind": "react"
   },
   "evlab-stp": {
     "id": "evlab-stp",
@@ -35,23 +36,61 @@
       "Process Design",
       "Pollutant Loading",
       "CPHEEO"
-    ]
+    ],
+    "kind": "react"
   },
-  "evlab-minicad": {
-    "id": "evlab-minicad",
-    "name": "EVLab Mini CAD",
-    "shortName": "Mini CAD",
-    "tagline": "Lightweight 2D/3D drawing & drafting tool",
-    "description": "In-browser CAD tool for quick 2D drafting and 3D visualization with layers, snapping, and export to DXF/SVG/PNG.",
-    "field": "Cross-discipline",
-    "status": "live",
-    "route": "minicad",
+  "evlab-cad": {
+    "id": "evlab-cad",
+    "name": "EVLab CAD",
+    "shortName": "CAD",
+    "tagline": "Free browser-based 2D CAD drafting",
+    "description": "2D drafting with layers, snaps, dimensions, blocks and layouts. Imports and exports DXF, exports PDF and SVG, and includes a civil toolbox.",
+    "field": "Cross-discipline / Civil drafting",
+    "status": "alpha",
+    "route": "cad",
     "icon": "PenTool",
     "accent": "warning",
+    "kind": "static",
     "tags": [
       "CAD",
       "Drafting",
-      "2D/3D"
+      "DXF"
+    ]
+  },
+  "evlab-gis": {
+    "id": "evlab-gis",
+    "name": "EVLab GIS",
+    "shortName": "GIS",
+    "tagline": "Free browser-based GIS with civil asset tools",
+    "description": "Layers, symbology, attribute tables, analysis, raster tools, coordinate systems and civil network checks. Works with GeoJSON, CSV, KML, GPX and ASCII grids.",
+    "field": "Civil / Geomatics Engineering",
+    "status": "live",
+    "route": "gis",
+    "icon": "Map",
+    "accent": "emerald",
+    "kind": "static",
+    "tags": [
+      "GIS",
+      "Spatial",
+      "Analysis"
+    ]
+  },
+  "evlab-infra": {
+    "id": "evlab-infra",
+    "name": "EVLab Infra",
+    "shortName": "Infra",
+    "tagline": "3D infrastructure planning: roads, pipelines, bridges",
+    "description": "Plan roads, water pipelines, bridges, culverts and watercourses in 3D. Terrain import, quantities, LandXML, DXF and report export.",
+    "field": "Civil / Infrastructure",
+    "status": "live",
+    "route": "infra",
+    "icon": "Route",
+    "accent": "cyan",
+    "kind": "static",
+    "tags": [
+      "3D",
+      "Roads",
+      "Pipelines"
     ]
   },
   "evlab-bim": {
@@ -70,43 +109,8 @@
       "3D",
       "Digital Twin",
       "Integration"
-    ]
-  },
-  "evlab-gis": {
-    "id": "evlab-gis",
-    "name": "EVLab GIS",
-    "shortName": "GIS",
-    "tagline": "In-browser geographic information system & spatial analysis workbench",
-    "description": "Full GIS workspace for engineers \u2014 2D/3D maps, layer management, basemaps, spatial analysis toolbox, attribute tables, geometry validation, and map layout/export, all running in the browser.",
-    "field": "Civil / Geomatics Engineering",
-    "status": "live",
-    "route": "gis",
-    "icon": "Map",
-    "accent": "emerald",
-    "tags": [
-      "GIS",
-      "Spatial Analysis",
-      "Mapping",
-      "Layers"
-    ]
-  },
-  "evlab-boq": {
-    "id": "evlab-boq",
-    "name": "EVLab BOQ",
-    "shortName": "BOQ",
-    "tagline": "Bill of Quantities, estimation & cost control workspace",
-    "description": "Professional civil engineering BOQ suite \u2014 takeoff, rate analysis, estimates, abstracts, measurement, billing, variations, cost control, materials/labour/equipment libraries, and reporting.",
-    "field": "Civil Engineering / Quantity Surveying",
-    "status": "live",
-    "route": "boq",
-    "icon": "Calculator",
-    "accent": "purple",
-    "tags": [
-      "BOQ",
-      "Estimation",
-      "Cost Control",
-      "Quantity Surveying"
-    ]
+    ],
+    "kind": "react"
   },
   "evlab-waterflow": {
     "id": "evlab-waterflow",
@@ -124,25 +128,27 @@
       "Water Distribution",
       "Network Analysis",
       "EPANET"
-    ]
+    ],
+    "kind": "react"
   },
-  "evlab-sheet": {
-    "id": "evlab-sheet",
-    "name": "EVLab Sheet",
-    "shortName": "Sheet",
-    "tagline": "Professional engineering spreadsheet platform",
-    "description": "In-browser spreadsheet workspace built for engineers \u2014 multi-sheet workbooks, a full formula engine with dependency tracking, engineering-specific functions, and a project explorer, all running offline in the browser.",
-    "field": "Cross-discipline",
+  "evlab-boq": {
+    "id": "evlab-boq",
+    "name": "EVLab BOQ",
+    "shortName": "BOQ",
+    "tagline": "Bill of Quantities, estimation & cost control workspace",
+    "description": "Professional civil engineering BOQ suite \u2014 takeoff, rate analysis, estimates, abstracts, measurement, billing, variations, cost control, materials/labour/equipment libraries, and reporting.",
+    "field": "Civil Engineering / Quantity Surveying",
     "status": "live",
-    "route": "sheet",
-    "icon": "Table2",
-    "accent": "blue",
+    "route": "boq",
+    "icon": "Calculator",
+    "accent": "purple",
     "tags": [
-      "Spreadsheet",
-      "Formula Engine",
-      "Calculations",
-      "Workbook"
-    ]
+      "BOQ",
+      "Estimation",
+      "Cost Control",
+      "Quantity Surveying"
+    ],
+    "kind": "react"
   },
   "evlab-planner": {
     "id": "evlab-planner",
@@ -161,6 +167,43 @@
       "WBS",
       "EVM",
       "Project Controls"
+    ],
+    "kind": "react"
+  },
+  "evlab-potato": {
+    "id": "evlab-potato",
+    "name": "EVLab Potato",
+    "shortName": "Potato",
+    "tagline": "Office suite: EVWrite, EVCell and EVPresent",
+    "description": "Documents, spreadsheets and presentations in the browser with a shared file manager. Reads and writes DOCX and XLSX.",
+    "field": "Cross-discipline",
+    "status": "alpha",
+    "route": "potato",
+    "icon": "FileText",
+    "accent": "purple",
+    "kind": "static",
+    "tags": [
+      "Documents",
+      "Spreadsheet",
+      "Slides"
+    ]
+  },
+  "evlab-3dhub": {
+    "id": "evlab-3dhub",
+    "name": "EVLab 3D Hub",
+    "shortName": "3D Hub",
+    "tagline": "Parametric 3D models, group builder and drawings",
+    "description": "Publish and view parametric engineering 3D models with DN/PN data, clearance rules, drawing sheets and exports (DXF, SVG, STL, IFC and more).",
+    "field": "Cross-discipline / Water supply",
+    "status": "live",
+    "route": "3dhub",
+    "icon": "Layers",
+    "accent": "blue",
+    "kind": "static",
+    "tags": [
+      "3D",
+      "Models",
+      "Export"
     ]
   }
 }

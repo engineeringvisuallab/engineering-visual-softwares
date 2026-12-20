@@ -1,5 +1,6 @@
+import type React from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { ArrowRight, Box, Boxes, Puzzle, Calculator, Calendar, Droplets, Code2, Map as MapIcon, PenTool, Table, Waves } from 'lucide-react'
+import { ArrowRight, Box, Boxes, Puzzle, Calculator, Calendar, Droplets, Code2, FileText, Layers, Map as MapIcon, PenTool, Route, Table, Waves } from 'lucide-react'
 import { Container } from '@/components/shared/Container'
 import { SectionHeader } from '@/components/shared/SectionHeader'
 import { Card } from '@/components/shared/Card'
@@ -19,16 +20,34 @@ interface Tool {
   route: string
   icon: string
   accent: string
+  kind: string
 }
 
 const ICONS: Record<string, LucideIcon> = {
   Droplets, Waves, PenTool, Box, Map: MapIcon, Calculator, Table2: Table, GanttChartSquare: Calendar,
+  Route, FileText, Layers,
 }
 const ACCENTS: Record<string, string> = {
   cyan: '#22d3ee', emerald: '#34d399', warning: '#f59e0b', blue: '#60a5fa', purple: '#a78bfa',
 }
 const TOOLS = Object.values(toolsJson) as Tool[]
 const PLUGIN_COUNT = Object.keys(plugins).length
+
+/** Static tools are separate pages at /<route>/ (plain link); the others are routes inside this app. */
+function ToolLink({ tool, children }: { tool: Tool; children: React.ReactNode }) {
+  if (tool.kind === 'static') {
+    return (
+      <a href={`${import.meta.env.BASE_URL}${tool.route}/`} className="group block">
+        {children}
+      </a>
+    )
+  }
+  return (
+    <Link to={`/${tool.route}`} className="group block">
+      {children}
+    </Link>
+  )
+}
 
 export function HomePage() {
   return (
@@ -49,7 +68,7 @@ export function HomePage() {
               const Icon = ICONS[t.icon] ?? Box
               const color = ACCENTS[t.accent] ?? '#60a5fa'
               return (
-                <Link key={t.id} to={`/${t.route}`} className="group block">
+                <ToolLink key={t.id} tool={t}>
                   <Card padding="md" hoverable className="h-full">
                     <div className="flex items-center justify-between">
                       <span
@@ -70,7 +89,7 @@ export function HomePage() {
                       <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
                     </span>
                   </Card>
-                </Link>
+                </ToolLink>
               )
             })}
           </div>

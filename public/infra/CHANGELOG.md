@@ -1,0 +1,16 @@
+# Changelog
+- **0.15.0** Automatic road bends (default radius, rounded preview, round-all button, sharp-corner and minimum-radius warnings). Pipe fittings derived automatically (bends, tees, crosses, dead ends, reducers) with bend-radius check and quantities.
+- **0.14.0** ESRI ASCII grid (.asc) elevation import, contour lines, slope shading and slope statistics, terrain limit raised to 10000 points, large projected coordinates re-centered for terrain imports.
+- **0.13.0** LandXML 1.2 import and export (terrain surfaces, line/curve alignments with PVI profiles), projected origin for large coordinates.
+- **0.12.0** Edge tabs and keys ([, ], F) to hide or show panels; drag the panel edge to resize, double-click to reset.
+- **0.11.0** Display units: metres or feet (inches for pipe diameter) for editing, readouts, reports and terrain CSV import; grid and snap follow the unit.
+- **0.10.0** Horizontal curves on roads and watercourses (radius per interior point), cross-section view, terrain ground line on the profile.
+- **0.9.0** Terrain (TIN from x, y, z CSV points) with elevation readout, set road elevations and node ground levels from terrain. Double-click a road to insert a control point.
+- **0.8.0** Drag road and watercourse control points with handles in 3D (X, Y; elevation stays in the table).
+- **0.7.0** Show/hide panels (explorer, properties, status bar, toolbar, full view), remembered per browser. Deployment guide, first public release.
+- **0.6.0** Offline Three.js, geographic origin, validation panel, docs, browser smoke test.
+- **0.5.0** Measure tool, quantity and printable reports, CSV/GeoJSON/DXF/STL.
+- **0.4.0** Bridges, culverts, watercourses, crossings and checklist.
+- **0.3.0** Roads and water pipes.
+- **0.2.0** Project model, editing, undo/redo, save/open, autosave.
+- **0.1.0** Application shell and 3D viewport.

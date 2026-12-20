@@ -9,7 +9,6 @@ import {
   EyeOff,
   ArrowLeft,
   Droplets,
-  PenTool,
   Info,
 } from 'lucide-react';
 import { Container } from '../../components/shared/Container';
@@ -28,7 +27,6 @@ import {
 
 const TOOL_META: Record<BimSourceTool, { label: string; icon: React.ComponentType<{ className?: string }>; accent: 'cyan' | 'amber' }> = {
   wtp: { label: 'EVLab WTP Design', icon: Droplets, accent: 'cyan' },
-  minicad: { label: 'EVLab Mini CAD', icon: PenTool, accent: 'amber' },
 };
 
 interface BimMeshProps {
@@ -99,7 +97,6 @@ export const BimViewerPage: React.FC<BimViewerPageProps> = ({ onNavigateHome, on
   const [wireframeOverride, setWireframeOverride] = useState(false);
   const [visibleTools, setVisibleTools] = useState<Record<BimSourceTool, boolean>>({
     wtp: true,
-    minicad: true,
   });
 
   useEffect(() => subscribeToBimModel(() => setModel(getBimModel())), []);
@@ -149,9 +146,6 @@ export const BimViewerPage: React.FC<BimViewerPageProps> = ({ onNavigateHome, on
           <div className="flex justify-center gap-3 pt-2">
             <Button variant="primary" size="sm" onClick={() => onOpenTool?.('wtp')}>
               Open WTP Design
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => onOpenTool?.('minicad')}>
-              Open Mini CAD
             </Button>
           </div>
         </Card>

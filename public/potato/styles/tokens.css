@@ -1,0 +1,3 @@
+:root{--chrome:#0f4a37;--chrome-2:#176148;--accent:#0f5d44;--bg:#f4f7f5;--card:#fff;--text:#1b2a24;--muted:#5d6b64;--line:#dbe3de;--hover:#e6f1ec;
+--emerald:var(--accent);--cream:var(--bg);--gold:#f5b942;--write:#2b6cd9;--cell:#1f9d55;--present:#e8663d;--r:8px;--font:"Segoe UI",system-ui,"Noto Sans Bengali",sans-serif}
+:root[data-theme=dark]{--chrome:#0b2a20;--chrome-2:#143d2f;--accent:#34a27a;--bg:#101a16;--card:#17231e;--text:#e6efea;--muted:#93a89e;--line:#263a31;--hover:#1d3128}

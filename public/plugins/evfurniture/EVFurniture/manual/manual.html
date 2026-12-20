@@ -75,7 +75,7 @@ main{padding:12px;overflow:auto}
 #sub{position:absolute;left:0;right:0;bottom:0;background:#000b;color:#fff;font-size:15px;padding:8px 14px;min-height:40px;z-index:30}
 #cur{position:absolute;left:30px;top:130px;width:22px;height:22px;z-index:40;pointer-events:none;transition:left .9s ease,top .9s ease;filter:drop-shadow(1px 2px 2px #0007)}
 #cur .rip{position:absolute;left:-10px;top:-10px;width:22px;height:22px;border:3px solid #ff5a36;border-radius:50%;opacity:0}
-#cur.click .rip{animation:rp .45s}
+#cur.click .rip{animation:rp calc(.45s*var(--ts,1))}
 @keyframes rp{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
 #ctl{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}
 button,select{background:#2b323c;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
@@ -153,16 +153,73 @@ let fast = false, runId = 0, curTool = 'chair', curStep = 0, playing = false, la
 const CANCEL = 'cancel';
 const chk = id => { if (id !== runId) throw CANCEL; };
 const G = EVRender, C = ChairGeom;
-function wait(ms, id){ return fast ? Promise.resolve() : new Promise(r => setTimeout(() => { r(); }, ms)).then(() => chk(id)); }
+/* ===== voice / motion sync (v1.1) =====
+   Every motion time is multiplied by TS. Before each step the page works out how long the
+   voice will speak and sets TS so the motion lasts the same time. While the voice speaks,
+   word-boundary events correct TS, so slow, normal and fast voice all match the motion. */
+let TS = 1, NOM = 0, DONE = 0, INF = null, MSC = 62, STEP = {nom:0, nom0:0, done0:0}, STEP_RATE = 1;
+const TMIN = 0.5, TMAX = 4, NOMS = {};
+try{ const q = +localStorage.getItem('ev_msc'); if(q > 20 && q < 220) MSC = q; }catch(e){}
+const clampN = (v,a,b) => Math.max(a, Math.min(b, v));
+function setTS(v){ TS = v; try{ document.documentElement.style.setProperty('--ts', v); }catch(e){} }
+function wait(ms, id){
+  NOM += ms;
+  if(fast) return Promise.resolve();
+  const d = ms*TS; INF = {ms, d, t: performance.now()};
+  return new Promise(r => setTimeout(r, d)).then(() => { DONE += ms; INF = null; chk(id); });
+}
+function userRate(){ return (+$('rate').value) || 1; }
+function voiceMs(text, rate){ return 300 + text.length * MSC / rate; }
+function voiceRateNow(){ return STEP_RATE; }
+/* runs every step of the tool once without delay, only to learn how long its motion lasts */
+async function measureTool(){
+  const tool = curTool; if(NOMS[tool]) return;
+  const steps = TOOLS[tool].steps, arr = [];
+  const keepFast = fast; fast=true;resetScene(); const mid = ++runId;
+  for(let k=0; k<steps.length; k++){ const n0 = NOM; try{ await steps[k].run(mid); }catch(e){} arr.push(NOM - n0); }
+  NOMS[tool] = arr; resetScene(); fast = keepFast;
+}
+function planStep(i, text){
+  const nom = (NOMS[curTool] || [])[i] || 0, base = userRate();
+  STEP_RATE = base; STEP = {nom:0, nom0:NOM, done0:DONE};
+  if(!$('voiceOn').checked || nom < 400){ setTS(1); return; }
+  const dv = voiceMs(text, base);
+  let ts = dv / nom;
+  if(ts < TMIN){                                   /* motion is longer than the voice: slow the voice for this step */
+    STEP_RATE = clampN(base * ts / TMIN, base * 0.6, base);
+    ts = voiceMs(text, STEP_RATE) / nom;
+  }
+  if(ts > TMAX){                                   /* motion is much shorter than the voice: speak a little faster, stretch the motion */
+    STEP_RATE = clampN(base * ts / TMAX, base, base * 1.25);
+    ts = voiceMs(text, STEP_RATE) / nom;
+  }
+  setTS(clampN(ts, TMIN, TMAX));
+  STEP = {nom, nom0:NOM, done0:DONE};
+}
+function hookVoice(u, text){
+  let t0 = 0;
+  u.addEventListener('start', () => { t0 = performance.now(); });
+  u.addEventListener('end', () => {
+    if(!t0) return; const m = (performance.now() - t0) * u.rate / text.length;
+    if(m > 20 && m < 220) { MSC = 0.5 * MSC + 0.5 * m; try{ localStorage.setItem('ev_msc', MSC.toFixed(1)); }catch(e){} }  /* learn this voice's real speed */
+  });
+  u.addEventListener('boundary', e => {
+    if(!STEP.nom) return;
+    const remV = (text.length - e.charIndex) * MSC / u.rate;
+    let part = 0; if(INF) part = Math.min(1, (performance.now() - INF.t) / Math.max(1, INF.d)) * INF.ms;
+    const remM = STEP.nom - (DONE - STEP.done0) - part;
+    if(remM > 300 && remV > 150) setTS(clampN(remV / remM, TMIN, TMAX));
+  });
+}
 function center(sel){ const e = typeof sel === 'string' ? $(sel) : sel, a = e.getBoundingClientRect(), b = sk.getBoundingClientRect(); return [a.left - b.left + a.width/2, a.top - b.top + a.height/2]; }
-async function go(sel, id, dx=0, dy=0, dur=900){ const [x,y] = center(sel); cur.style.transition = fast ? 'none' : `left ${dur}ms ease, top ${dur}ms ease`; cur.style.left = (x+dx-2)+'px'; cur.style.top = (y+dy-2)+'px'; await wait(dur+60, id); }
+async function go(sel, id, dx=0, dy=0, dur=900){ const [x,y] = center(sel); cur.style.transition = fast ? 'none' : `left ${Math.round(dur*TS)}ms ease, top ${Math.round(dur*TS)}ms ease`; cur.style.left = (x+dx-2)+'px'; cur.style.top = (y+dy-2)+'px'; await wait(dur+60, id); }
 async function click(id){ cur.classList.remove('click'); void cur.offsetWidth; if(!fast) cur.classList.add('click'); await wait(380, id); }
 async function typeInto(sel, text, id){ const e = $(sel); e.textContent = ''; for(const ch of text){ e.textContent += ch; await wait(110, id); } }
 function pulse(sel,on){ $(sel).classList.toggle('pulse',on); }
 async function animate(ms, from, to, apply, id){
-  if(fast){ apply(to); return; }
-  const t0 = performance.now();
-  await new Promise(res=>{ (function f(now){ try{ chk(id); }catch(e){ res(); return; } const x = Math.min(1,(now-t0)/ms), p = x<.5?2*x*x:1-2*(1-x)*(1-x); apply(from+(to-from)*p); if(x<1) requestAnimationFrame(f); else res(); })(t0); });
+  NOM += ms; if(fast){ apply(to); return; }
+  const t0 = performance.now(), D = ms*TS; INF = {ms, d:D, t:t0};
+  await new Promise(res=>{ (function f(now){ try{ chk(id); }catch(e){ res(); return; } const x = Math.min(1,(now-t0)/D), p = x<.5?2*x*x:1-2*(1-x)*(1-x); apply(from+(to-from)*p); if(x<1) requestAnimationFrame(f); else { DONE += ms; INF = null; res(); } })(t0); });
   chk(id);
 }
 function setHit(x,y,w,h){ const e=$('hit'); e.style.left=x+'px'; e.style.top=(y+90)+'px'; e.style.width=w+'px'; e.style.height=h+'px'; }
@@ -290,13 +347,13 @@ function speak(text, stepNo, id){
     const v = pickVoice(lang);
     if(!window.speechSynthesis || !v){ $('note').textContent = 'No English voice found on this computer. Please read the subtitles.'; setTimeout(done, est); return; }
     $('note').textContent='';
-    const u = new SpeechSynthesisUtterance(text); u.voice=v; u.lang=v.lang; u.rate=+$('rate').value;
+    const u = new SpeechSynthesisUtterance(text); u.voice=v; u.lang=v.lang; u.rate = voiceRateNow(); hookVoice(u, text);
     u.onend=done; u.onerror=()=>setTimeout(done,est);
     speechSynthesis.cancel(); speechSynthesis.speak(u); setTimeout(done, est*2.5);
   });
 }
 /* ================= player ================= */
-async function playStep(i, id){ const S = TOOLS[curTool].steps[i]; curStep = i; renderLists(); $('sub').textContent = S.say[lang]; await Promise.all([ S.run(id), speak(S.say[lang], i+1, id) ]); chk(id); await wait(500,id); }
+async function playStep(i, id){ const S = TOOLS[curTool].steps[i]; curStep = i; renderLists(); $('sub').textContent = S.say[lang]; planStep(i, S.say[lang]); await Promise.all([ S.run(id), speak(S.say[lang], i+1, id) ]); setTS(1); chk(id); await wait(500,id); }
 async function runFrom(i){
   const id = ++runId; stopVoice(); playing = true; $('bPlay').innerHTML='&#10074;&#10074; Pause';
   try{ for(let k=i; k<TOOLS[curTool].steps.length; k++){ await playStep(k,id); } playing=false; $('bPlay').innerHTML='&#9654; Play'; curStep=TOOLS[curTool].steps.length-1; renderLists(); }
@@ -304,7 +361,7 @@ async function runFrom(i){
 }
 function pause(){ runId++; stopVoice(); playing=false; $('bPlay').innerHTML='&#9654; Play'; }
 async function jump(i, autoplay=true){
-  runId++; stopVoice(); fast = true; resetScene(); const id = ++runId;
+  runId++; stopVoice(); fast = true; await measureTool(); resetScene(); const id = ++runId;
   try{ for(let k=0;k<i;k++){ await TOOLS[curTool].steps[k].run(id); } }catch(e){ console.error(e); }
   fast = false; curStep=i; renderLists(); $('sub').textContent = TOOLS[curTool].steps[i].say[lang];
   if(autoplay) runFrom(i); else { playing=false; $('bPlay').innerHTML='&#9654; Play'; }

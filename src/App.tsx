@@ -7,7 +7,6 @@ import { ErrorBoundary } from '@/components/shared/ErrorBoundary'
 import { Link } from '@/components/shared/Link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { HomePage } from '@/pages/HomePage'
-import { PluginsPage } from '@/pages/PluginsPage'
 import toolsJson from '@/data/evlab-tools.json'
 import type { WorkspaceTab } from '@/components/layout/CoreSidebar'
 
@@ -20,6 +19,7 @@ const TOOLS: Record<string, { label: string; Component: ComponentType }> = {
   planner: { label: 'Project Planner', Component: lazy(() => import('@/software/planner/PlannerApp')) },
 }
 const PluginHubApp = lazy(() => import('@/plugin-hub/PluginHubApp'))
+const PluginPage = lazy(() => import('@/plugin-hub/PluginPage'))
 const EVSoftwareWorkspacePage = lazy(() =>
   import('@/pages/EVSoftwareWorkspacePage').then((m) => ({ default: m.EVSoftwareWorkspacePage }))
 )
@@ -88,18 +88,15 @@ function Shell() {
     )
   }
 
-  if (key === 'plugins' || key === 'plugins/packs') {
+  if (key === 'plugins' || key.startsWith('plugins/')) {
+    const pluginId = key.slice('plugins/'.length).split('/')[0]
     return (
       <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <SiteHeader />
         <main className="flex-1">
-          {key === 'plugins/packs' ? (
-            <PluginsPage />
-          ) : (
-            <Suspense fallback={<Loading label="Plugin Hub" />}>
-              <PluginHubApp />
-            </Suspense>
-          )}
+          <Suspense fallback={<Loading label="Plugins" />}>
+            {pluginId ? <PluginPage id={pluginId} /> : <PluginHubApp />}
+          </Suspense>
         </main>
       </div>
     )

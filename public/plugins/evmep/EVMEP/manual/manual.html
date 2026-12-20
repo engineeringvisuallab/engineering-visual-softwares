@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>EV-MEP User Manual</title>
+<style>
+:root{--bg:#fff;--fg:#1d2330;--card:#f3f6fa;--line:#d5dce6;--acc:#1E90FF;--code:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#161a22;--fg:#e6e9ef;--card:#1f2530;--line:#313a4a;--acc:#5fb0ff;--code:#252c39}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--fg);display:flex}
+nav{width:230px;min-height:100vh;padding:18px 14px;background:var(--card);border-right:1px solid var(--line);position:sticky;top:0;align-self:flex-start}
+nav h2{margin:0 0 10px;font-size:17px}nav a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav a:hover{background:var(--line)}nav .soon{opacity:.5;padding:5px 8px}
+main{flex:1;max-width:760px;padding:22px 30px 60px}
+h1{margin-top:0}h2{margin-top:34px;padding-top:8px;border-top:1px solid var(--line)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+.step b{color:var(--acc)}code,pre{background:var(--code);border-radius:5px;font-family:Consolas,monospace}
+code{padding:1px 5px}pre{padding:10px 12px;overflow-x:auto}
+.tip{border-left:4px solid var(--acc);padding:6px 12px;margin:12px 0;background:var(--card)}
+.warn{border-left:4px solid #e0a100;padding:6px 12px;margin:12px 0;background:var(--card)}
+table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:4px 9px;text-align:left}
+</style></head><body>
+<nav><h2>EV-MEP</h2>
+<a href="#start">1 Getting started</a>
+<a href="#pipe">2 Place a pipe</a>
+<a href="#data">3 Change sizes, materials, systems</a>
+<a href="#check">4 Check your data</a>
+<a href="#connect">5 Connect two parts</a>
+<a href="#fittings">6 Add fittings</a>
+<a href="#fitdata">7 Change fitting shapes</a>
+<a href="#route">8 Draw a pipe route</a>
+<a href="#edit">9 Edit a line</a>
+<a href="#plan">What comes next</a>
+<div class="soon">Valves, drainage, fire, HVAC, electrical, BOQ (coming)</div></nav>
+<main>
+<h1>EV-MEP User Manual</h1>
+<p>EV-MEP is a SketchUp extension for MEP (mechanical, electrical, plumbing) work inside buildings: houses, commercial buildings and factories. It grows one step at a time. This manual has one section for every step that is finished. <b>Version 0.6.0 = Steps 1-5: Foundation, straight pipe, Connect, Fittings, Route, Edit Line.</b></p>
+
+<h2 id="start">1. Getting started</h2>
+<div class="step"><b>1.</b> In SketchUp open <code>Extensions &gt; Extension Manager &gt; Install Extension</code> and pick <code>EVMEP.rbz</code>.</div>
+<div class="step"><b>2.</b> Restart SketchUp. You will see the menu <code>Extensions &gt; EV-MEP</code> and a toolbar with seven buttons: Pipe, Route, Edit Line, Connect, Fitting, Check Data and Manual.</div>
+<div class="tip">To update later, install the newer .rbz the same way. Your own data files (chapter 3) are kept in a separate folder and are never overwritten.</div>
+
+<h2 id="pipe">2. Place a pipe</h2>
+<div class="step"><b>1.</b> Click the <b>Pipe</b> button (or <code>Extensions &gt; EV-MEP &gt; EV-MEP Pipe</code>).</div>
+<div class="step"><b>2.</b> Dialog 1: choose the <b>System</b> (Cold Water, Hot Water, Drainage, Vent, Fire Fighting). Press OK.</div>
+<div class="step"><b>3.</b> Dialog 2: choose the <b>Material</b>, the <b>Size</b> (mm) and the <b>Length</b> (mm). The lists already show sensible defaults for the system. Press OK.</div>
+<div class="step"><b>4.</b> Move the mouse in the model. A coloured line shows the pipe. Press the <b>arrow keys</b> to choose the direction: <b>Right</b> = red axis, <b>Left</b> = green axis, <b>Up</b> = blue axis (upwards).</div>
+<div class="step"><b>5.</b> <b>Click</b> to place the start of the pipe. You can click again to place more pipes of the same kind. Press <b>Esc</b> to finish.</div>
+<p>Every pipe gets the colour and the SketchUp tag of its system (for example tag <code>MEP-Cold Water</code>), so you can hide or show a whole system with the Tags panel. Every pipe has two connection points, A at the start and B at the end. They will be used by the Connect tool in Step 2.</p>
+<div class="warn">Pipe length must be between 50 mm and 12000 mm. If you type something else you get a message telling you so.</div>
+
+<h2 id="data">3. Change sizes, materials and systems (no coding)</h2>
+<p>Everything EV-MEP knows about systems, materials, pipe sizes and fittings is stored in three small text files: <code>systems.json</code>, <code>materials.json</code> and <code>fittings.json</code>. You can edit them with Notepad.</p>
+<div class="step"><b>1.</b> Click <code>Extensions &gt; EV-MEP &gt; EV-MEP Open Data Folder</code>. A folder named <code>EV-MEP</code> opens in your user folder, with the three files.</div>
+<div class="step"><b>2.</b> Open one file with Notepad, change it, save it.</div>
+<div class="step"><b>3.</b> In SketchUp click <b>Check Data</b>. If you made a typing mistake it tells you exactly where, in plain English. Until it is fixed the last good data stays in use.</div>
+<div class="tip">To go back to the factory data, delete the file in your EV-MEP folder. EV-MEP then uses its built-in copy again.</div>
+<h3>Add a pipe size (materials.json)</h3>
+<p>Find the material, go to its <code>sizes</code> list and copy one line. <code>od</code> = outside diameter and <code>wall</code> = wall thickness, both in mm. Mind the comma between lines.</p>
+<pre>{ "name": "125", "od": 125, "wall": 3.7 },</pre>
+<h3>Add a material (materials.json)</h3>
+<pre>{
+  "id": "cpvc",
+  "name": "CPVC hot and cold",
+  "end": "plain",
+  "sizes": [ { "name": "20", "od": 22.2, "wall": 3.1 } ]
+}</pre>
+<table><tr><th>Field</th><th>Meaning</th></tr>
+<tr><td>id</td><td>short name used by the other files; small letters, digits and _ only</td></tr>
+<tr><td>name</td><td>name shown in the dialogs</td></tr>
+<tr><td>end</td><td>end type of the pipe: use <code>plain</code> for pipes</td></tr>
+<tr><td>note</td><td>optional free text for yourself (for example the standard you used)</td></tr>
+<tr><td>sizes</td><td>the list of sizes; each has a <code>name</code> (shown in the list), <code>od</code> (outside diameter, mm) and <code>wall</code> (wall thickness, mm)</td></tr></table>
+<p>Then add <code>"cpvc"</code> to the <code>materials</code> list of the systems that may use it (systems.json).</p>
+<h3>Add a system (systems.json)</h3>
+<pre>{
+  "id": "chilled",
+  "name": "Chilled Water",
+  "color": "#00A6A6",
+  "tag": "MEP-Chilled Water",
+  "materials": ["gi"],
+  "default_material": "gi",
+  "default_size": "80"
+}</pre>
+<table><tr><th>Field</th><th>Meaning</th></tr>
+<tr><td>id</td><td>short name, small letters, digits and _ only; must be unique</td></tr>
+<tr><td>name</td><td>name shown in the dialogs</td></tr>
+<tr><td>color</td><td>colour of the pipes, written like #1E90FF</td></tr>
+<tr><td>tag</td><td>SketchUp tag the pipes are put on</td></tr>
+<tr><td>materials</td><td>materials this system may use</td></tr>
+<tr><td>default_material / default_size</td><td>what the dialog shows first</td></tr></table>
+<div class="warn">The sizes and wall thicknesses that come with EV-MEP were typed from memory. Check them against your standard (DIN 8077, EN 1057, EN 10255, local drainage standard) before using them for real work.</div>
+
+<h2 id="check">4. Check your data</h2>
+<p>Click <b>Check Data</b>. It reloads all three files and shows how many systems, materials and fitting rules were found, and whether each file is your copy or the factory file. If something is wrong, each problem is one short line, for example <i>systems.json: system "cold" uses material "ppx" which is not in materials.json.</i></p>
+
+<h2 id="connect">5. Connect two parts</h2>
+<p>Use Connect to join the end of one pipe to the end of another so they meet exactly, end to end. The part you click first is the one that moves.</p>
+<div class="step"><b>1.</b> Place two pipes (chapter 2) with a gap between them.</div>
+<div class="step"><b>2.</b> Click the <b>Connect</b> button. Small gray squares show every <b>open end</b>. Ends that are already joined are hidden.</div>
+<div class="step"><b>3.</b> Click the open end of the part you want to <b>move</b>. It turns orange and shows an arrow.</div>
+<div class="step"><b>4.</b> Move the mouse to the open end you want to <b>join to</b>. A <b>green</b> line means it fits. A <b>red</b> line means it cannot join, and the bottom bar tells you why in plain English (for example: size mismatch, use a reducer).</div>
+<div class="step"><b>5.</b> Optional: press the <b>Left / Right arrow</b> keys to turn the part in steps of 15 degrees, or type an angle and press Enter.</div>
+<div class="step"><b>6.</b> <b>Click</b> to connect. The part jumps into place. Press <b>Esc</b> to start over, or click the next part to move.</div>
+<div class="tip">Made a mistake? Press Ctrl+Z. Every connection is one undo step.</div>
+<div class="warn">If two parts are made of different materials you still can connect them, but the bottom bar warns you that a transition fitting is needed in real life. Connect only sees parts at the top level of the model (not parts inside a group).</div>
+
+<h2 id="fittings">6. Add fittings (elbow, tee, reducer, coupling, cap)</h2>
+<p>The Fitting tool attaches a fitting to the <b>open end</b> of a pipe (or of another fitting). The size and material are taken from the open end, so the fitting always fits.</p>
+<div class="step"><b>1.</b> Place a pipe (chapter 2).</div>
+<div class="step"><b>2.</b> Click the <b>Fitting</b> button. Gray squares show the open ends (to put a fitting into the middle of a pipe instead, see below).</div>
+<div class="step"><b>3.</b> Click an open end. A small dialog opens.</div>
+<div class="step"><b>4.</b> Choose the <b>Fitting</b>: Elbow 90 deg, Elbow 45 deg, Tee, Reducer, Coupling or End cap.</div>
+<div class="step"><b>5.</b> <b>Second size</b>: only used for a <b>Tee</b> (size of the branch, same or smaller than the pipe) and a <b>Reducer</b> (size of the other end, bigger or smaller). Leave it as <code>same</code> for the other fittings.</div>
+<div class="step"><b>6.</b> <b>Direction</b>: only used for an <b>Elbow</b> (which way it turns) and a <b>Tee</b> (which way the branch points). Up = upwards (blue axis). Right and Left are seen when you look along the pipe from its open end with Up above you. On a vertical pipe, Up/Down point along the green axis and Right/Left along the red axis.</div>
+<div class="step"><b>7.</b> Press OK. The fitting is attached exactly and takes the colour and tag of the pipe. The tool stays active: click the next open end, or press <b>Esc</b> to finish.</div>
+<p>You can now continue the line: place the next pipe and use <b>Connect</b> to join it to the open end of the fitting. Press Ctrl+Z to undo a fitting (one step).</p>
+<table><tr><th>Fitting</th><th>Open ends</th><th>Notes</th></tr>
+<tr><td>Elbow 90 / 45 deg</td><td>2</td><td>turns the line Up, Down, Left or Right</td></tr>
+<tr><td>Tee</td><td>3</td><td>the run goes straight on, the branch points in the direction you chose; branch may be smaller</td></tr>
+<tr><td>Reducer</td><td>2</td><td>changes the size; works for bigger and for smaller</td></tr>
+<tr><td>Coupling</td><td>2</td><td>joins two pipes of the same size</td></tr>
+<tr><td>End cap</td><td>1</td><td>closes the end of a pipe</td></tr></table>
+<div class="warn">Messages you may see: <i>The tee branch cannot be bigger than the main pipe</i> (choose a smaller second size). <i>Choose a second size for the reducer</i> (a reducer needs a different size). <i>Two socket ends cannot be joined</i> (a fitting cannot be put directly on a fitting's socket: put a pipe between them). <i>No fittings are defined for material ...</i> (add it in fittings.json, chapter 7).</div>
+<div class="tip">The fittings are simple solid shapes. The connection points (open ends) are exact. A pipe touches the mouth of a fitting; the part of the pipe that really goes inside the socket is not drawn yet.</div>
+
+<h3>Put a tee or coupling into the middle of a pipe</h3>
+<p>You do not need an open end for this. Use the same <b>Fitting</b> button.</p>
+<div class="step"><b>1.</b> Click the <b>Fitting</b> button and move the mouse over the <b>body of a pipe</b>. An orange point shows where the fitting will go, and the bottom bar says how far it is from the start of the pipe.</div>
+<div class="step"><b>2.</b> <b>Click</b>. The dialog offers <b>Tee</b> and <b>Coupling</b>. Choose the <b>Second size</b> and the <b>Direction</b> for a tee, exactly as in steps 5 and 6 above. Press OK.</div>
+<div class="step"><b>3.</b> The pipe is cut and the fitting is put in the gap. The two pipe pieces keep the colour and tag, and the outer ends of the pipe do not move. For a tee, the branch is a new open end, ready for Connect or another fitting. Ctrl+Z undoes everything in one step.</div>
+<div class="tip">Click close to an end of the pipe and the fitting goes right at that end. If a pipe piece would be shorter than 50 mm, the fitting is moved a little and you get a message.</div>
+<div class="warn">The pipe must be long enough: it needs the length of the fitting plus at least 50 mm. If not, you get the message <i>This pipe is too short for a tee</i>. Only tees and couplings can be put into a pipe; for an elbow, reducer or end cap use an open end.</div>
+
+<h2 id="fitdata">7. Change fitting shapes (fittings.json)</h2>
+<p>Open the data folder (chapter 3) and edit <code>fittings.json</code> with Notepad. Each material has one block. Then press <b>Check Data</b>. New fittings use the new numbers. Fittings already in the model keep their old shape.</p>
+<pre>{
+  "material": "ppr",
+  "kinds": ["elbow90", "elbow45", "tee", "reducer", "coupling", "cap"],
+  "outer_factor": 1.35,
+  "socket_depth_factor": 0.65,
+  "socket_depth_min": 14,
+  "body_factor": 0.55
+}</pre>
+<table><tr><th>Field</th><th>Meaning</th></tr>
+<tr><td>material</td><td>the id of the material in materials.json</td></tr>
+<tr><td>kinds</td><td>which fittings are offered for this material. Allowed words: elbow90, elbow45, tee, reducer, coupling, cap. Remove a word to hide that fitting.</td></tr>
+<tr><td>outer_factor</td><td>outside diameter of the fitting = pipe outside diameter x this number (1.35 = 35% fatter than the pipe)</td></tr>
+<tr><td>socket_depth_factor</td><td>how deep the socket is = pipe outside diameter x this number</td></tr>
+<tr><td>socket_depth_min</td><td>the socket is never shallower than this (mm), for small pipes</td></tr>
+<tr><td>body_factor</td><td>size of the middle part of the fitting (corner of an elbow, centre of a tee) = fitting outside diameter x this number</td></tr></table>
+<p><b>Example:</b> PPR 25 mm: fitting outside diameter = 25 x 1.35 = 33.75 mm; socket depth = 25 x 0.65 = 16.25 mm.</p>
+<p><b>New material?</b> Copy a whole block, change <code>material</code> to the new id (it must exist in materials.json) and adjust the numbers. Without a block, the Fitting tool says that no fittings are defined for that material.</p>
+
+<h2 id="route">8. Draw a pipe route (Route)</h2>
+<p>Route draws a whole pipe line for you: you click the points, and EV-MEP draws the straight pipes and puts an elbow at every corner. Everything joins exactly.</p>
+<div class="step"><b>1.</b> Click the <b>Route</b> button. Choose the <b>System</b>, then the <b>Material</b> and <b>Size</b> (same two dialogs as for a pipe, but without the length).</div>
+<div class="step"><b>2.</b> <b>Click</b> the start point. To <b>continue from an existing open end</b> (for example the branch of a tee), click that gray square instead. The route then starts exactly there and the first part must leave the end straight.</div>
+<div class="step"><b>3.</b> Move the mouse. A line follows it. It is <b>green</b> when the route is possible and <b>red</b> when it is not; the bottom bar says why. By default the line snaps to the red, green or blue axis, whichever the mouse is nearest to.</div>
+<div class="step"><b>4.</b> <b>Click</b> the next point. Repeat for every corner and for the end.</div>
+<div class="step"><b>5.</b> Press <b>Enter</b> (or double-click) to build. The pipes and elbows are drawn, with the colour and tag of the system. <b>Ctrl+Z</b> undoes the whole route in one step.</div>
+<h3>Keys</h3>
+<table><tr><th>Key</th><th>What it does</th></tr>
+<tr><td>Right arrow</td><td>lock the direction to red (X)</td></tr>
+<tr><td>Left arrow</td><td>lock the direction to green (Y)</td></tr>
+<tr><td>Up arrow</td><td>lock the direction to blue (Z): go up or down (rise / drop)</td></tr>
+<tr><td>Down arrow</td><td>free direction (press again to go back to automatic)</td></tr>
+<tr><td>Type a number, then Enter</td><td>length of the next part: <code>1500</code> (mm), <code>150cm</code> or <code>2.5m</code>. It goes the way the mouse points.</td></tr>
+<tr><td>Enter</td><td>build the route</td></tr>
+<tr><td>Backspace</td><td>remove the last point</td></tr>
+<tr><td>Esc</td><td>cancel the route (press again to leave the tool)</td></tr></table>
+<div class="tip"><b>Rise and drop:</b> press the Up arrow to lock the blue axis, then type the height, for example <code>3m</code>, and the pipe goes up (or down, if the mouse is below the last point). Then press the Right or Left arrow to go sideways again.</div>
+<h3>Rules the tool checks for you</h3>
+<ul><li>Bends can be <b>90 or 45 degrees</b>. The tool makes them exact, so a bend that is only a little off (within 1 degree) is accepted. Any other angle is refused with the angle shown. Lock an axis with the arrow keys to get square corners.</li>
+<li>Between two fittings the pipe must be at least <b>50 mm</b> long. If a part is too short, the message tells you the minimum length.</li>
+<li>A very long run (more than 12 m) is split into equal pieces.</li>
+<li>Points on a straight line and clicks in the same place are ignored. The route cannot turn back on itself.</li>
+<li>If the material has no elbow in <code>fittings.json</code>, you get a message (see chapter 7).</li></ul>
+<div class="warn">If the route cannot be built, a message explains why and your points are kept: press <b>Backspace</b> to remove the last point, or <b>Esc</b> to cancel. After a route is built, the tool stays active for the next route: press <b>Esc</b> to finish.</div>
+<div class="tip">45 degree bends: choose Free (Down arrow) and click points that make exactly 45 degrees. Easier ways to draw 45 degree runs will come later. You can also add a 45 degree elbow to any open end with the Fitting tool (chapter 6).</div>
+
+<h2 id="edit">9. Edit a line (Edit Line)</h2>
+<p>Edit Line moves a point, or a whole straight stretch, of a pipe line that is already drawn. The pipes are cut again to the new length, the elbows move with it, and couplings, reducers, tees and end caps are carried along. Nothing has to be drawn again.</p>
+<div class="step"><b>1.</b> Click the <b>Edit Line</b> button. Choose what to move: <b>Point</b> or <b>Run</b>. (A <i>run</i> is a straight stretch between two corners or ends.)</div>
+<div class="step"><b>2. Point:</b> orange dots show the points you can move: the corners (elbows) and the free ends of the line. Click one; it turns red. <b>Run:</b> click a straight pipe; the whole run between its two corners turns red.</div>
+<div class="step"><b>3.</b> Move the mouse to the new position. The new line is drawn <b>green</b> when it is allowed and <b>red</b> when it is not; the bottom bar says why.</div>
+<div class="step"><b>4.</b> <b>Click</b> to apply. Everything is re-laid in one step: Ctrl+Z undoes it. The tool stays active: pick another point, or press <b>Esc</b> to finish.</div>
+<h3>Keys and typing</h3>
+<table><tr><th>Key</th><th>What it does</th></tr>
+<tr><td>Right / Left / Up arrow</td><td>lock the move to red (X) / green (Y) / blue (Z). Press the same arrow again to unlock.</td></tr>
+<tr><td>Down arrow</td><td>unlock (free move)</td></tr>
+<tr><td>Type a number, then Enter</td><td>move by that distance in the direction of the mouse: <code>500</code> (mm), <code>50cm</code>, <code>1.5m</code>, also negative</td></tr>
+<tr><td>Type <code>dx,dy,dz</code>, then Enter</td><td>move by exactly that vector, for example <code>300,0,0</code> or <code>0,0,-1m</code></td></tr>
+<tr><td>Esc</td><td>cancel this move (press again to leave the tool)</td></tr></table>
+<h3>What happens to the parts</h3>
+<ul><li><b>Pipes</b> are cut again to fit between the fittings. A very long piece is split into equal pieces (12 m at most).</li>
+<li><b>Elbows</b> follow the corner. If the new angle is 45 or 90 degrees the elbow is replaced by the right one (for example a 90 degree elbow becomes a 45 degree elbow). Any other angle is refused.</li>
+<li><b>Couplings, reducers and tees</b> keep their distance from the end of the run that did <b>not</b> move (from the start if both ends move). A <b>tee branch</b> moves with its tee and must stay straight out of it.</li>
+<li><b>End caps</b> follow the end they are on.</li></ul>
+<h3>Typical jobs</h3>
+<div class="step"><b>Make a line longer or shorter:</b> mode Point, click the free end, type the distance, Enter.</div>
+<div class="step"><b>Shift a whole stretch sideways</b> (for example move a vertical riser): mode Run, click the pipe, lock an axis with an arrow key, type the distance. The pipes next to it grow or shrink by the same amount.</div>
+<div class="step"><b>Raise or lower a line:</b> mode Run on the straight main line, lock blue (Up arrow), type the height. A tee on it takes its branch along.</div>
+<div class="warn"><b>Messages you may see:</b> <i>The bend ... would be ... degrees. Only 90 and 45 degree elbows are available</i> (move the other points too, or lock an axis). <i>A pipe piece of ... mm would be left ... (minimum 50 mm)</i> (move so the gap is 0 or at least 50 mm). <i>... overlaps</i> (the parts no longer fit: make the run longer). <i>A branch would no longer run straight out of its tee</i> (move the branch end as well). <i>A tee branch start follows its tee</i> (move the tee run instead).</div>
+<div class="tip">Edit Line sees only EV-MEP parts that are joined to each other at the top level of the model (not inside groups). Closed loops (a line that ends where it started) are not supported yet.</div>
+
+<h2 id="plan">What comes next</h2>
+<ol><li>Small valves and fixture connections</li><li>Pipe sizing for plumbing</li><li>Drainage with slope, traps, vents</li><li>Fire fighting</li><li>HVAC ducts</li><li>Electrical trays and conduits</li><li>Floors, risers, sleeves, clash check</li><li>Quantity list (BOQ)</li></ol>
+</main></body></html>

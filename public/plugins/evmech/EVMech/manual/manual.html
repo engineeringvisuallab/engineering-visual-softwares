@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>EVMech Animated User Manual</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#171a1f;--panel:#232830;--line:#363d48;--txt:#e8ebef;--mut:#9aa4b2;--acc:#3ea6ff;--ok:#7fd1a5}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14px/1.5 "Segoe UI",Roboto,Arial,sans-serif}
+#wrap{display:grid;grid-template-columns:250px 1fr;height:100vh}
+#side{background:var(--panel);border-right:1px solid var(--line);padding:12px;overflow:auto}
+#side h1{font-size:16px;margin:0 0 2px}#side small{color:var(--mut)}
+#side h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.tool{padding:7px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;margin-bottom:5px;font-size:13px}
+.tool.on{border-color:var(--acc);background:#1b2a3a}
+ol{margin:0;padding-left:20px}
+ol li{padding:3px 4px;border-radius:5px;cursor:pointer;color:var(--mut);font-size:13px}
+ol li.on{background:#1b2a3a;color:var(--txt)}ol li.done{color:var(--ok)}
+#side a{color:var(--acc);font-size:12px}
+main{padding:12px;overflow:auto}
+#stage{overflow:hidden}
+#skw{position:relative;margin:0 auto}
+#sk{position:absolute;left:0;top:0;transform-origin:0 0;width:900px;height:500px;flex:none;background:#d9dce0;border:1px solid #555;border-radius:6px;overflow:hidden;font:12px "Segoe UI",Arial,sans-serif;color:#222;box-shadow:0 8px 30px #0008}
+#title{height:26px;background:#f3f3f3;border-bottom:1px solid #ccc;padding:5px 10px;font-size:12px}
+#menubar{height:22px;background:#f7f7f7;border-bottom:1px solid #ddd;display:flex;gap:14px;padding:3px 10px}
+#menubar span{cursor:default;padding:0 3px}
+#tb{height:42px;background:#efefef;border-bottom:1px solid #ccc;display:flex;align-items:center;gap:4px;padding:0 10px}
+.gi{width:26px;height:26px;background:#d4d6da;border-radius:4px;opacity:.7}
+.sep{width:1px;height:28px;background:#bbb;margin:0 6px}
+.ic{width:30px;height:30px;border:1px solid transparent;border-radius:4px;padding:2px;background:#f8f8f8}
+.ic svg{width:100%;height:100%}
+.pulse{outline:3px solid #ff5a36;outline-offset:2px;animation:pl 1s infinite}
+@keyframes pl{50%{outline-color:#ffb199}}
+#tbcap{font-size:10px;color:#666;margin-left:4px}
+#vp{position:absolute;left:0;right:0;top:90px;bottom:22px;background:linear-gradient(#cfe6f6 0,#e6f2fa 100%);overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#hit{position:absolute;width:2px;height:2px;pointer-events:none}
+#vcb{position:absolute;right:8px;bottom:6px;background:#fff;border:1px solid #888;padding:2px 8px;font-size:12px;display:none}
+#vcb b{display:inline-block;min-width:70px;text-align:right;margin-left:8px}
+#status{position:absolute;left:0;right:0;bottom:0;height:22px;background:#f3f3f3;border-top:1px solid #bbb;padding:3px 10px;font-size:11.5px;white-space:nowrap;overflow:hidden}
+#status.bad{color:#b4231c;font-weight:600}
+#status.ok{color:#1d7a46}
+#dd,#dd2,#ctx{position:absolute;display:none;background:#fff;border:1px solid #999;box-shadow:2px 3px 8px #0005;padding:3px 0;min-width:150px;z-index:20}
+#dd div,#dd2 div,#ctx div{padding:4px 16px;white-space:nowrap}
+#dd div.hot,#dd2 div.hot,#ctx div.hot{background:#cde6ff}
+#dd{left:372px;top:48px}#dd2{left:500px;top:70px;min-width:230px}
+#ib{position:absolute;display:none;left:270px;top:130px;width:360px;background:#f0f0f0;border:1px solid #666;box-shadow:0 6px 22px #0007;z-index:25}
+#ib .ibt{background:#fff;padding:4px 8px;border-bottom:1px solid #bbb;font-size:12px}
+#ib .ibr{display:flex;justify-content:space-between;align-items:center;padding:3px 12px;gap:10px}
+#ib .ibr span{white-space:nowrap}
+#ib .ibv{background:#fff;border:1px solid #888;height:21px;min-width:150px;padding:2px 6px;font-size:12px}
+#ib .ibv.sel::after{content:"\25BE";float:right;color:#444}
+#ib .ibb{display:flex;justify-content:flex-end;gap:8px;padding:8px 12px 10px}
+#ib .ibb div{border:1px solid #777;background:#e6e6e6;padding:3px 16px;min-width:64px;text-align:center}
+#msgbox{position:absolute;display:none;left:290px;top:170px;width:320px;background:#f0f0f0;border:1px solid #666;box-shadow:0 6px 22px #0007;z-index:26}
+#msgbox .t{background:#fff;padding:4px 8px;border-bottom:1px solid #bbb}#msgbox .m{padding:14px 14px 8px;font-size:12px}
+#msgbox .b{text-align:right;padding:6px 12px 10px}#msgbox .b div{display:inline-block;border:1px solid #777;background:#e6e6e6;padding:3px 22px}
+#keys{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);display:none;z-index:35;gap:6px}
+#keys b{display:inline-block;background:#fff;border:2px solid #333;border-bottom-width:4px;border-radius:6px;padding:4px 12px;font-size:15px;color:#111;box-shadow:0 3px 8px #0006}
+#cur{position:absolute;left:30px;top:130px;width:22px;height:22px;z-index:40;pointer-events:none;transition:left .9s ease,top .9s ease;filter:drop-shadow(1px 2px 2px #0007)}
+#cur .rip{position:absolute;left:-10px;top:-10px;width:22px;height:22px;border:3px solid #ff5a36;border-radius:50%;opacity:0}
+#cur.click .rip{animation:rp .45s}
+@keyframes rp{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
+#sub{position:absolute;left:0;right:0;bottom:22px;background:#000b;color:#fff;font-size:15px;padding:8px 14px;min-height:40px;z-index:30}
+#ctl{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}
+button,select{background:#2b323c;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
+button.p{background:var(--acc);color:#04121f;font-weight:700;border:0}
+#note{color:#f0a93b;font-size:12px;min-height:18px}
+#bar{height:4px;background:#2b323c;border-radius:2px;margin-bottom:8px}#bar b{display:block;height:100%;width:0;background:var(--acc);border-radius:2px}
+/* valve dialog (fake of the real EVMech Valve Dialog) */
+#vdlg{position:absolute;display:none;left:70px;top:46px;width:828px;height:402px;transform:scale(.86);transform-origin:0 0;background:#eef1f4;color:#1d2733;border:1px solid #333;border-radius:6px;box-shadow:0 10px 30px #000a;font-size:10.5px;z-index:15;overflow:hidden}
+#sdlg{position:absolute;display:none;left:70px;top:46px;width:828px;height:402px;transform:scale(.86);transform-origin:0 0;background:#eef1f4;color:#1d2733;border:1px solid #333;border-radius:6px;box-shadow:0 10px 30px #000a;font-size:10.5px;z-index:15;overflow:hidden}
+#sdlg .vt{height:20px;background:#d9dee4;padding:3px 8px;font-weight:600;border-bottom:1px solid #b9c0c8}
+#sdlg .sb{display:flex;gap:8px;padding:7px;height:380px}
+#sdlg .sl{width:250px;flex:none;overflow:hidden}#sdlg .sr{flex:1;min-width:0;overflow:hidden}
+#sright{height:366px;overflow:hidden;position:relative}
+.sf{margin:3px 0}.sf .vi{display:block;margin-top:1px;background:#fff;border:1px solid #bcc5ce;border-radius:4px;padding:1px 5px;height:19px}
+.sf .vi.sel::after{content:"\25BE";float:right}
+.sf .vi.ell{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vi.ph{color:#9aa4ae}
+.sbtns{display:flex;gap:6px;margin-top:5px}.sbtn{display:inline-block;background:#d9e0e7;border-radius:5px;padding:3px 8px}
+.scards{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:4px}
+.sbig{background:#f6f8fa;border:1px solid #e1e6eb;border-radius:6px;padding:3px 7px}.sbig b{display:block;font-size:14px}.sbig span{font-size:8.5px;color:#667585}.sbig.hl{background:#e9f5ee;border-color:#bfe0cd}
+#sright table{width:100%;border-collapse:collapse}#sright th{text-align:left;font-size:8.5px;color:#5a6877;border-bottom:2px solid #d5dbe1;padding:2px 4px}
+#sright td{padding:2px 4px;border-bottom:1px solid #eef1f4;font-size:9.5px}#sright .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sright tr.tot td{font-weight:700;background:#eef2f6;border-top:2px solid #d5dbe1}#sright tr.sub td{color:#5a6877}
+#vdlg .vt{height:20px;background:#d9dee4;padding:3px 8px;font-weight:600;border-bottom:1px solid #b9c0c8}
+#vdlg .vb{display:flex;gap:8px;padding:7px;height:380px}
+#vdlg .vl{width:300px;flex:none;overflow:hidden}#vdlg .vr{flex:1;min-width:0;overflow:hidden}
+.vp_{background:#fff;border:1px solid #d5dbe1;border-radius:6px;padding:5px 7px;margin-bottom:6px}
+.vp_ h4{margin:0 0 4px;font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:#5a6877}
+.vcards{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.vcard{border:2px solid #d5dbe1;border-radius:6px;padding:3px 5px;background:#fafbfc}
+.vcard b{display:block;font-size:10px}.vcard small{display:block;color:#667585;font-size:8.5px;line-height:1.2}
+.vcard.on{border-color:#1e6e46;background:#e9f5ee}
+.vf{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:3px 0}
+.vf .vi{background:#fff;border:1px solid #bcc5ce;border-radius:4px;padding:1px 5px;min-width:96px;height:19px}
+.vf .vi.sel::after{content:"\25BE";float:right}
+.vtwo{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+#vpv{width:100%;height:112px;background:#f6f8fa;border:1px solid #e1e6eb;border-radius:5px;display:block}
+.vsl{height:6px;background:#cfd6dd;border-radius:3px;position:relative;margin:7px 4px;flex:1}.vsl b{position:absolute;left:0;top:-4px;width:12px;height:14px;background:#1e6e46;border-radius:3px}
+#vtab{height:150px;overflow:hidden;position:relative}
+#vtabin table{width:100%;border-collapse:collapse}#vtabin td{padding:2px 5px;border-bottom:1px solid #eef1f4}
+#vtabin td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#vtabin td.u{color:#7b8896;width:50px}
+#vtabin tr.g td{background:#eef2f6;font-weight:600;color:#3a4856}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#c6ced6}
+.ok .dot{background:#2e9e5b}.warn .dot{background:#e6a21a}.bad .dot{background:#d23a3a}
+.vw{padding:3px 7px;border-radius:5px;margin:3px 0;border-left:4px solid}
+.vw.ok{background:#e9f5ee;border-color:#2e9e5b}.vw.warn{background:#fff6e0;border-color:#e6a21a}.vw.bad{background:#fdecec;border-color:#d23a3a}
+.vbtn{display:inline-block;background:#1e6e46;color:#fff;font-weight:700;border-radius:5px;padding:5px 12px}
+</style></head>
+<body>
+<div id="wrap">
+  <aside id="side">
+    <h1>EVMech</h1><small>Animated User Manual v0.13.0</small>
+    <h3>Chapters</h3><div id="tools"></div>
+    <h3 id="stepsH">Steps</h3><ol id="steps"></ol>
+    <h3>More</h3><a href="manual_text.html">Written reference (all steps as text)</a>
+  </aside>
+  <main>
+    <div id="stage"><div id="skw">
+      <div id="sk">
+        <div id="title">Untitled - SketchUp Pro 2024</div>
+        <div id="menubar"><span>File</span><span>Edit</span><span>View</span><span>Camera</span><span>Draw</span><span>Tools</span><span>Window</span><span id="mExt">Extensions</span><span>Help</span></div>
+        <div id="tb">
+          <div class="gi"></div><div class="gi"></div><div class="gi"></div><div class="sep"></div>
+          <div class="ic" id="ic_spool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="5" y="9" width="14" height="6" fill="#788490"/><rect x="2" y="5" width="4" height="14" rx="1" fill="#1e5aa0"/><rect x="18" y="5" width="4" height="14" rx="1" fill="#1e5aa0"/><circle cx="4" cy="7.5" r=".7" fill="#dde"/><circle cx="4" cy="16.5" r=".7" fill="#dde"/><circle cx="20" cy="7.5" r=".7" fill="#dde"/><circle cx="20" cy="16.5" r=".7" fill="#dde"/></svg></div>
+<div class="ic" id="ic_pipe"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="7" fill="#3c648c"/><rect x="1.5" y="6.5" width="3" height="12" fill="#1e5aa0"/><rect x="19.5" y="6.5" width="3" height="12" fill="#1e5aa0"/><rect x="3" y="11" width="18" height="1.6" fill="#8fb4d8"/><circle cx="3" cy="8.2" r=".7" fill="#e0e4e8"/><circle cx="3" cy="16.8" r=".7" fill="#e0e4e8"/><circle cx="21" cy="8.2" r=".7" fill="#e0e4e8"/><circle cx="21" cy="16.8" r=".7" fill="#e0e4e8"/></svg></div>
+<div class="ic" id="ic_route"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 19 H14 A5 5 0 0 0 19 14 V3" fill="none" stroke="#3c648c" stroke-width="5"/><path d="M2 19 H14 A5 5 0 0 0 19 14 V3" fill="none" stroke="#8fb4d8" stroke-width="1.4"/><rect x="1" y="15.5" width="2.5" height="7" fill="#1e5aa0"/><rect x="15.5" y="1" width="7" height="2.5" fill="#1e5aa0"/></svg></div>
+<div class="ic" id="ic_fitting"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="7" fill="#3c648c"/><rect x="9" y="2" width="7" height="12" fill="#3c648c"/><rect x="1" y="9.5" width="2.5" height="12" fill="#1e5aa0"/><rect x="20.5" y="9.5" width="2.5" height="12" fill="#1e5aa0"/><rect x="7" y="1" width="11" height="2.5" fill="#1e5aa0"/><rect x="4" y="14" width="16" height="1.5" fill="#8fb4d8"/></svg></div>
+<div class="ic" id="ic_addvalve"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="12" width="7" height="6" fill="#3c648c"/><rect x="16" y="12" width="7" height="6" fill="#3c648c"/><rect x="8" y="9" width="8" height="12" rx="1.5" fill="#1e6e46"/><rect x="11" y="4" width="2" height="5" fill="#c4cad0"/><rect x="8" y="2" width="8" height="2.4" rx="1" fill="#c82828"/><path d="M4 8 V5 M2.5 6.5 H5.5" stroke="#1e6e46" stroke-width="1.4"/></svg></div>
+<div class="ic" id="ic_edit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 20 H12 V12 H22" fill="none" stroke="#8fb4d8" stroke-width="3" stroke-dasharray="2 1.5"/><path d="M2 14 H12 V6 H22" fill="none" stroke="#3c648c" stroke-width="3"/><circle cx="12" cy="14" r="2.6" fill="#ff8c00" stroke="#fff"/><path d="M14 19 l4 -3 M18 16 l-.2 2.2 M18 16 l-2.2 .2" stroke="#1e6e46" stroke-width="1.3" fill="none"/></svg></div>
+<div class="ic" id="ic_summary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="2" width="14" height="20" rx="1.5" fill="#fff" stroke="#3c648c" stroke-width="1.5"/><path d="M6 7 H14 M6 11 H14 M6 15 H11" stroke="#8fb4d8" stroke-width="1.6" fill="none"/><path d="M13 22 V17 C13 14 16 14 16 11 C16 9 19 9 19 6" fill="none" stroke="#1e6e46" stroke-width="2.2"/><path d="M16.5 19 l4 0 M18.5 17 l0 4" stroke="#ff8c00" stroke-width="1.6"/></svg></div>
+<div class="ic" id="ic_vdialog"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2" fill="#f2f5f8" stroke="#788490"/><rect x="4" y="5" width="7" height="4" rx="1" fill="#1e6e46"/><rect x="4" y="10" width="7" height="4" rx="1" fill="#1e5aa0"/><rect x="4" y="15" width="7" height="4" rx="1" fill="#c82828"/><rect x="13" y="5" width="7" height="14" rx="1" fill="#fff" stroke="#c4cad0"/><path d="M14.5 16 L17 11 L18.5 14 L19.5 8" fill="none" stroke="#1e6e46" stroke-width="1.4"/></svg></div>
+<div class="ic" id="ic_gate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="13" width="22" height="6" fill="#788490"/><rect x="2.5" y="10.5" width="3" height="11" fill="#1e5aa0"/><rect x="18.5" y="10.5" width="3" height="11" fill="#1e5aa0"/><rect x="8" y="9" width="8" height="11" rx="1" fill="#1e6e46"/><rect x="7" y="6" width="1.6" height="4" fill="#bcc3c9"/><rect x="15.4" y="6" width="1.6" height="4" fill="#bcc3c9"/><rect x="11.2" y="1" width="1.6" height="9" fill="#e0e4e8"/><rect x="6" y="4.6" width="12" height="2" rx="1" fill="#c82828"/></svg></div>
+<div class="ic" id="ic_bfly"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="12" width="22" height="7" fill="#788490"/><rect x="9" y="8" width="6" height="15" rx="1" fill="#1e6e46"/><ellipse cx="12" cy="15.5" rx="1.6" ry="6" fill="#e0e4e8"/><rect x="11" y="3" width="2" height="6" fill="#bcc3c9"/><rect x="11" y="2" width="11" height="2.2" rx="1" fill="#c82828"/></svg></div>
+<div class="ic" id="ic_check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="12" width="22" height="7" fill="#788490"/><rect x="2" y="9.5" width="3" height="12" fill="#1e5aa0"/><rect x="19" y="9.5" width="3" height="12" fill="#1e5aa0"/><rect x="7" y="7" width="10" height="14" rx="2" fill="#1e6e46"/><rect x="9" y="4" width="6" height="3.5" rx="1" fill="#1e5aa0"/><circle cx="10" cy="10.5" r="1.3" fill="#e0e4e8"/><path d="M10 10.5 L15 17" stroke="#e0e4e8" stroke-width="2.4" stroke-linecap="round"/><path d="M3 15.5 H6 M5 14 L6.6 15.5 L5 17" stroke="#fff" stroke-width="1" fill="none"/></svg></div>
+<div class="ic" id="ic_connect"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="9" width="8" height="6" fill="#788490"/><rect x="8" y="6" width="3" height="12" fill="#1e5aa0"/><rect x="13" y="6" width="3" height="12" fill="#1e5aa0"/><rect x="15" y="9" width="8" height="6" fill="#788490"/><path d="M12 2v3M10 3.5l2 2 2-2" stroke="#f08c14" stroke-width="1.4" fill="none"/><path d="M12 22v-3M10 20.5l2-2 2 2" stroke="#f08c14" stroke-width="1.4" fill="none"/></svg></div>
+<div class="ic" id="ic_operate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#c82828" stroke-width="2.4"/><path d="M12 4v16M4 12h16" stroke="#c82828" stroke-width="1.6"/><circle cx="12" cy="12" r="2.4" fill="#c82828"/><path d="M19 4l2.5 2.5M19 4l-.5 3.4M19 4l3.4.5" stroke="#1e5aa0" stroke-width="1.4" fill="none"/></svg></div>
+<div class="ic" id="ic_manual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="#2d6cdf"/><rect x="6.5" y="3" width="1.5" height="18" fill="#1a4aa0"/><path d="M10 8h7M10 12h7M10 16h5" stroke="#fff" stroke-width="1.4"/></svg></div>
+
+          <span id="tbcap">EVMech</span>
+        </div>
+        <div id="vp">
+          <svg id="scene" viewBox="0 0 900 388" preserveAspectRatio="none"></svg>
+          <div id="hit"></div>
+          <div id="vcb">Length<b id="vcbv"></b></div>
+        </div>
+        <div id="status"></div>
+        <div id="dd"><div>Extension Manager</div><div id="ddEV">EVMech &#9656;</div></div>
+        <div id="dd2"></div>
+        <div id="ctx"><div>Erase</div><div>Hide</div><div id="ctxOp">EVMech Valve Open / Close</div></div>
+        <div id="ib"></div>
+        <div id="msgbox"><div class="t">EVMech</div><div class="m" id="msgt"></div><div class="b"><div>OK</div></div></div>
+        <div id="vdlg"></div>
+        <div id="sdlg"></div>
+        <div id="keys"></div>
+        <div id="cur"><svg viewBox="0 0 22 22"><path d="M2 1 L2 17 L6.5 13 L9.5 20 L12.5 18.7 L9.5 12 L15 12 Z" fill="#fff" stroke="#000" stroke-width="1.3"/></svg><i class="rip"></i></div>
+        <div id="sub"></div>
+      </div>
+    </div></div>
+    <div id="bar"><b id="barfill"></b></div>
+    <div id="ctl">
+      <button class="p" id="bPlay">&#9654; Play</button>
+      <button id="bPrev">&#9198; Prev</button>
+      <button id="bNext">Next &#9197;</button>
+      <button id="bRestart">&#8635; Restart</button>
+      <label><input type="checkbox" id="voiceOn" checked> Voice</label>
+      <label>Speed <select id="rate"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label>
+    </div>
+    <div id="note"></div>
+  </main>
+</div>
+<script>
+const DATA = {"50":{"od":66,"flod":165,"flt":19,"wall":6.0,"gate":250,"wafer":43,"bflg":108,"check":230,"flap":90,"pitch":4.0},"65":{"od":82,"flod":185,"flt":19,"wall":6.0,"gate":270,"wafer":46,"bflg":112,"check":290,"flap":95,"pitch":4.0},"80":{"od":98,"flod":200,"flt":19,"wall":6.0,"gate":280,"wafer":49,"bflg":114,"check":310,"flap":100,"pitch":4.0},"100":{"od":118,"flod":220,"flt":19,"wall":6.0,"gate":300,"wafer":56,"bflg":127,"check":350,"flap":110,"pitch":6.0},"125":{"od":144,"flod":250,"flt":19,"wall":6.0,"gate":325,"wafer":64,"bflg":140,"check":400,"flap":120,"pitch":6.0},"150":{"od":170,"flod":285,"flt":19,"wall":6.0,"gate":350,"wafer":70,"bflg":140,"check":480,"flap":130,"pitch":6.0},"200":{"od":222,"flod":340,"flt":20,"wall":6.3,"gate":400,"wafer":71,"bflg":152,"check":600,"flap":150,"pitch":6.0},"250":{"od":274,"flod":405,"flt":22,"wall":6.75,"gate":450,"wafer":76,"bflg":165,"check":730,"flap":170,"pitch":8.0},"300":{"od":326,"flod":460,"flt":24.5,"wall":7.2,"gate":500,"wafer":83,"bflg":178,"check":850,"flap":190,"pitch":8.0},"350":{"od":378,"flod":520,"flt":26.5,"wall":7.6499999999999995,"gate":550,"wafer":92,"bflg":190,"check":980,"flap":210,"pitch":8.0},"400":{"od":429,"flod":580,"flt":28,"wall":8.1,"gate":600,"wafer":102,"bflg":216,"check":1100,"flap":230,"pitch":8.0},"450":{"od":480,"flod":640,"flt":30,"wall":8.549999999999999,"gate":650,"wafer":114,"bflg":222,"check":1200,"flap":250,"pitch":10.0},"500":{"od":532,"flod":715,"flt":31.5,"wall":9.0,"gate":700,"wafer":127,"bflg":229,"check":1250,"flap":270,"pitch":10.0},"600":{"od":635,"flod":840,"flt":36,"wall":9.9,"gate":800,"wafer":154,"bflg":267,"check":1450,"flap":310,"pitch":10.0},"vd":{"gate300":{"rows":[{"group":"Geometry","label":"Face-to-face","value":500,"unit":"mm","flag":null},{"group":"Geometry","label":"Flange OD / PCD","value":"460 / 410","unit":"mm","flag":null},{"group":"Geometry","label":"Bolts","value":"12 x M24","unit":"","flag":null},{"group":"Geometry","label":"Weight (approx.)","value":238.4,"unit":"kg","flag":null},{"group":"Hydraulics","label":"Flow area","value":706.9,"unit":"cm2","flag":null},{"group":"Hydraulics","label":"Velocity","value":1.5,"unit":"m/s","flag":"ok"},{"group":"Hydraulics","label":"K-factor (fully open)","value":0.15,"unit":"","flag":null},{"group":"Hydraulics","label":"Kv / Cv","value":"9292 / 10741","unit":"m3/h, gpm","flag":null},{"group":"Hydraulics","label":"Head loss h = K v2 / 2g","value":0.017,"unit":"m","flag":null},{"group":"Hydraulics","label":"Pressure drop","value":0.17,"unit":"kPa","flag":null},{"group":"Hydraulics","label":"Cavitation index sigma","value":"> 100","unit":"","flag":"ok"},{"group":"Pressure and forces","label":"Working pressure vs PN","value":"10.0 / 16","unit":"bar","flag":"ok"},{"group":"Pressure and forces","label":"End thrust F = P x A","value":70.7,"unit":"kN","flag":null},{"group":"Operation","label":"Operator","value":"Handwheel, rising stem","unit":"","flag":null},{"group":"Operation","label":"Stem travel / turns","value":"300 mm / 37.5","unit":"","flag":null},{"group":"Operation","label":"Stem torque (seat friction 0.3)","value":103.3,"unit":"N.m","flag":null},{"group":"Operation","label":"Handwheel rim force","value":431,"unit":"N","flag":"bad"},{"group":"Surge","label":"Closing time used","value":37.5,"unit":"s","flag":null},{"group":"Surge","label":"Critical time 2L / a","value":1.6,"unit":"s","flag":null},{"group":"Surge","label":"Surge head (slow (Michaud))","value":7,"unit":"m","flag":null},{"group":"Surge","label":"Pressure rise","value":0.6,"unit":"bar","flag":null},{"group":"Surge","label":"Peak pressure vs PN","value":"10.6 / 16","unit":"bar","flag":"ok"}],"warnings":[{"level":"bad","msg":"Handwheel rim force 431 N is more than one person can apply (about 250 N). Use a gearbox or an actuator."}],"q_default":381.7},"check300":{"rows":[{"group":"Geometry","label":"Face-to-face","value":850,"unit":"mm","flag":null},{"group":"Geometry","label":"Flange OD / PCD","value":"460 / 410","unit":"mm","flag":null},{"group":"Geometry","label":"Bolts","value":"12 x M24","unit":"","flag":null},{"group":"Geometry","label":"Weight (approx.)","value":190.7,"unit":"kg","flag":null},{"group":"Hydraulics","label":"Flow area","value":706.9,"unit":"cm2","flag":null},{"group":"Hydraulics","label":"Velocity","value":1.5,"unit":"m/s","flag":"ok"},{"group":"Hydraulics","label":"K-factor (fully open)","value":2.0,"unit":"","flag":null},{"group":"Hydraulics","label":"Kv / Cv","value":"2545 / 2942","unit":"m3/h, gpm","flag":null},{"group":"Hydraulics","label":"Head loss h = K v2 / 2g","value":0.229,"unit":"m","flag":null},{"group":"Hydraulics","label":"Pressure drop","value":2.25,"unit":"kPa","flag":null},{"group":"Hydraulics","label":"Cavitation index sigma","value":"> 100","unit":"","flag":"ok"},{"group":"Pressure and forces","label":"Working pressure vs PN","value":"10.0 / 16","unit":"bar","flag":"ok"},{"group":"Pressure and forces","label":"End thrust F = P x A","value":70.7,"unit":"kN","flag":null},{"group":"Operation","label":"Operator","value":"Self-acting (flow opens, reverse flow closes)","unit":"","flag":null},{"group":"Surge","label":"Closing time used","value":0.2,"unit":"s","flag":null},{"group":"Surge","label":"Critical time 2L / a","value":1.6,"unit":"s","flag":null},{"group":"Surge","label":"Surge head (rapid (Joukowsky))","value":153,"unit":"m","flag":null},{"group":"Surge","label":"Pressure rise","value":15.0,"unit":"bar","flag":null},{"group":"Surge","label":"Peak pressure vs PN","value":"25.0 / 16","unit":"bar","flag":"bad"}],"warnings":[{"level":"bad","msg":"Peak pressure 25.0 bar (rapid (Joukowsky)) exceeds PN16. Close slower, add surge protection, or raise PN."},{"level":"warn","msg":"Check valve: surge shown is for slam closing at full reverse velocity (worst case). Use a non-slam type if the line has pumps."}],"q_default":381.7},"bflg300":{"rows":[{"group":"Geometry","label":"Face-to-face","value":178,"unit":"mm","flag":null},{"group":"Geometry","label":"Flange OD / PCD","value":"460 / 410","unit":"mm","flag":null},{"group":"Geometry","label":"Bolts","value":"12 x M24","unit":"","flag":null},{"group":"Geometry","label":"Weight (approx.)","value":107.3,"unit":"kg","flag":null},{"group":"Hydraulics","label":"Flow area","value":706.9,"unit":"cm2","flag":null},{"group":"Hydraulics","label":"Velocity","value":1.5,"unit":"m/s","flag":"ok"},{"group":"Hydraulics","label":"K-factor (fully open)","value":0.5,"unit":"","flag":null},{"group":"Hydraulics","label":"Kv / Cv","value":"5089 / 5883","unit":"m3/h, gpm","flag":null},{"group":"Hydraulics","label":"Head loss h = K v2 / 2g","value":0.057,"unit":"m","flag":null},{"group":"Hydraulics","label":"Pressure drop","value":0.56,"unit":"kPa","flag":null},{"group":"Hydraulics","label":"Cavitation index sigma","value":"> 100","unit":"","flag":"ok"},{"group":"Pressure and forces","label":"Working pressure vs PN","value":"10.0 / 16","unit":"bar","flag":"ok"},{"group":"Pressure and forces","label":"End thrust F = P x A","value":70.7,"unit":"kN","flag":null},{"group":"Operation","label":"Operator","value":"Gearbox + handwheel","unit":"","flag":null},{"group":"Operation","label":"Operating torque (valve shaft)","value":199.8,"unit":"N.m","flag":null},{"group":"Operation","label":"Handwheel turns (open to close)","value":23.0,"unit":"","flag":null},{"group":"Operation","label":"Handwheel rim force (gearbox eff. 0.4)","value":38,"unit":"N","flag":"ok"},{"group":"Surge","label":"Closing time used","value":23.0,"unit":"s","flag":null},{"group":"Surge","label":"Critical time 2L / a","value":1.6,"unit":"s","flag":null},{"group":"Surge","label":"Surge head (slow (Michaud))","value":11,"unit":"m","flag":null},{"group":"Surge","label":"Pressure rise","value":1.0,"unit":"bar","flag":null},{"group":"Surge","label":"Peak pressure vs PN","value":"11.0 / 16","unit":"bar","flag":"ok"}],"warnings":[{"level":"ok","msg":"No warnings: all checks within the usual limits (screening only)."}],"q_default":381.7},"q":381.7},"sum":{"r200":{"lines":[{"id":0,"label":"Line 1: 7 parts, DN200","parts":7,"kg":555.6,"pipe_m":8.31}],"line":0,"bom":[{"item":"Pipe, flanged","size":"DN200","pn":16,"qty":4,"length_m":8.31,"kg":315.8,"unit_kg":null},{"item":"Elbow 90 deg, flanged","size":"DN200","pn":16,"qty":1,"length_m":null,"kg":33.0,"unit_kg":33.0},{"item":"Gate valve","size":"DN200","pn":16,"qty":1,"length_m":null,"kg":114.9,"unit_kg":114.9},{"item":"Swing check valve","size":"DN200","pn":16,"qty":1,"length_m":null,"kg":91.9,"unit_kg":91.9}],"joints":[{"dn":200,"pn":16,"bolt":"M20","bolts_per":12,"joints":6,"gaskets":6,"bolt_qty":72}],"terminals":[{"id":"T0","pid":2,"port":"A","kind":"open","label":"Open end DN200 PN16 at (0.0, 0.0, 0.0) m"},{"id":"T1","pid":6,"port":"B","kind":"open","label":"Open end DN200 PN16 at (6.0, 4.0, 0.0) m"}],"from":"T0","to":"T1","path":{"q":200.0,"c":130.0,"rows":[{"pid":2,"item":"Pipe, flanged","dn":200,"basis":"L = 1.8 m, di = 209.4 mm, C = 130","v":1.61,"h":0.0224,"kind":"pipe"},{"pid":1,"item":"Gate valve, fully open","dn":200,"basis":"K = 0.15","v":1.77,"h":0.0239,"kind":"fitting"},{"pid":3,"item":"Pipe, flanged","dn":200,"basis":"L = 3.455 m, di = 209.4 mm, C = 130","v":1.61,"h":0.043,"kind":"pipe"},{"pid":0,"item":"Elbow 90 deg, flanged","dn":200,"basis":"K = 0.25","v":1.77,"h":0.0398,"kind":"fitting"},{"pid":5,"item":"Pipe, flanged","dn":200,"basis":"L = 1.7 m, di = 209.4 mm, C = 130","v":1.61,"h":0.0212,"kind":"pipe"},{"pid":4,"item":"Swing check valve, fully open","dn":200,"basis":"K = 2.0","v":1.77,"h":0.3188,"kind":"fitting"},{"pid":6,"item":"Pipe, flanged","dn":200,"basis":"L = 1.355 m, di = 209.4 mm, C = 130","v":1.61,"h":0.0169,"kind":"pipe"}],"friction_m":0.104,"minor_m":0.382,"total_m":0.486,"total_kpa":4.77,"total_bar":0.048,"pipe_m":8.31,"vmax":1.77,"minor_share":78.7,"parts":7},"totals":{"parts":7,"pipe_m":8.31,"kg":555.6,"joints":6,"gaskets":6,"bolts":72},"warnings":[{"level":"ok","msg":"No warnings: velocities are within the usual limits (screening only)."}]},"r450":{"lines":[{"id":0,"label":"Line 1: 7 parts, DN200","parts":7,"kg":555.6,"pipe_m":8.31}],"line":0,"bom":[{"item":"Pipe, flanged","size":"DN200","pn":16,"qty":4,"length_m":8.31,"kg":315.8,"unit_kg":null},{"item":"Elbow 90 deg, flanged","size":"DN200","pn":16,"qty":1,"length_m":null,"kg":33.0,"unit_kg":33.0},{"item":"Gate valve","size":"DN200","pn":16,"qty":1,"length_m":null,"kg":114.9,"unit_kg":114.9},{"item":"Swing check valve","size":"DN200","pn":16,"qty":1,"length_m":null,"kg":91.9,"unit_kg":91.9}],"joints":[{"dn":200,"pn":16,"bolt":"M20","bolts_per":12,"joints":6,"gaskets":6,"bolt_qty":72}],"terminals":[{"id":"T0","pid":2,"port":"A","kind":"open","label":"Open end DN200 PN16 at (0.0, 0.0, 0.0) m"},{"id":"T1","pid":6,"port":"B","kind":"open","label":"Open end DN200 PN16 at (6.0, 4.0, 0.0) m"}],"from":"T0","to":"T1","path":{"q":450.0,"c":130.0,"rows":[{"pid":2,"item":"Pipe, flanged","dn":200,"basis":"L = 1.8 m, di = 209.4 mm, C = 130","v":3.63,"h":0.1006,"kind":"pipe"},{"pid":1,"item":"Gate valve, fully open","dn":200,"basis":"K = 0.15","v":3.98,"h":0.121,"kind":"fitting"},{"pid":3,"item":"Pipe, flanged","dn":200,"basis":"L = 3.455 m, di = 209.4 mm, C = 130","v":3.63,"h":0.1932,"kind":"pipe"},{"pid":0,"item":"Elbow 90 deg, flanged","dn":200,"basis":"K = 0.25","v":3.98,"h":0.2017,"kind":"fitting"},{"pid":5,"item":"Pipe, flanged","dn":200,"basis":"L = 1.7 m, di = 209.4 mm, C = 130","v":3.63,"h":0.095,"kind":"pipe"},{"pid":4,"item":"Swing check valve, fully open","dn":200,"basis":"K = 2.0","v":3.98,"h":1.6138,"kind":"fitting"},{"pid":6,"item":"Pipe, flanged","dn":200,"basis":"L = 1.355 m, di = 209.4 mm, C = 130","v":3.63,"h":0.0758,"kind":"pipe"}],"friction_m":0.465,"minor_m":1.937,"total_m":2.401,"total_kpa":23.55,"total_bar":0.236,"pipe_m":8.31,"vmax":3.98,"minor_share":80.7,"parts":7},"totals":{"parts":7,"pipe_m":8.31,"kg":555.6,"joints":6,"gaskets":6,"bolts":72},"warnings":[{"level":"warn","msg":"Velocity up to 3.98 m/s: above the usual 3 m/s. Check the sizes."}]},"rdef":{"lines":[{"id":0,"label":"Line 1: 7 parts, DN200","parts":7,"kg":555.6,"pipe_m":8.31}],"line":0,"bom":[{"item":"Pipe, flanged","size":"DN200","pn":16,"qty":4,"length_m":8.31,"kg":315.8,"unit_kg":null},{"item":"Elbow 90 deg, flanged","size":"DN200","pn":16,"qty":1,"length_m":null,"kg":33.0,"unit_kg":33.0},{"item":"Gate valve","size":"DN200","pn":16,"qty":1,"length_m":null,"kg":114.9,"unit_kg":114.9},{"item":"Swing check valve","size":"DN200","pn":16,"qty":1,"length_m":null,"kg":91.9,"unit_kg":91.9}],"joints":[{"dn":200,"pn":16,"bolt":"M20","bolts_per":12,"joints":6,"gaskets":6,"bolt_qty":72}],"terminals":[{"id":"T0","pid":2,"port":"A","kind":"open","label":"Open end DN200 PN16 at (0.0, 0.0, 0.0) m"},{"id":"T1","pid":6,"port":"B","kind":"open","label":"Open end DN200 PN16 at (6.0, 4.0, 0.0) m"}],"from":"T0","to":"T1","path":{"q":169.6,"c":130.0,"rows":[{"pid":2,"item":"Pipe, flanged","dn":200,"basis":"L = 1.8 m, di = 209.4 mm, C = 130","v":1.37,"h":0.0165,"kind":"pipe"},{"pid":1,"item":"Gate valve, fully open","dn":200,"basis":"K = 0.15","v":1.5,"h":0.0172,"kind":"fitting"},{"pid":3,"item":"Pipe, flanged","dn":200,"basis":"L = 3.455 m, di = 209.4 mm, C = 130","v":1.37,"h":0.0317,"kind":"pipe"},{"pid":0,"item":"Elbow 90 deg, flanged","dn":200,"basis":"K = 0.25","v":1.5,"h":0.0287,"kind":"fitting"},{"pid":5,"item":"Pipe, flanged","dn":200,"basis":"L = 1.7 m, di = 209.4 mm, C = 130","v":1.37,"h":0.0156,"kind":"pipe"},{"pid":4,"item":"Swing check valve, fully open","dn":200,"basis":"K = 2.0","v":1.5,"h":0.2292,"kind":"fitting"},{"pid":6,"item":"Pipe, flanged","dn":200,"basis":"L = 1.355 m, di = 209.4 mm, C = 130","v":1.37,"h":0.0124,"kind":"pipe"}],"friction_m":0.076,"minor_m":0.275,"total_m":0.351,"total_kpa":3.45,"total_bar":0.034,"pipe_m":8.31,"vmax":1.5,"minor_share":78.3,"parts":7},"totals":{"parts":7,"pipe_m":8.31,"kg":555.6,"joints":6,"gaskets":6,"bolts":72},"warnings":[{"level":"ok","msg":"No warnings: velocities are within the usual limits (screening only)."}]}}};
+
+/* ================= helpers ================= */
+const $ = id => document.getElementById(id);
+const sk = $('sk'), cur = $('cur');
+let fast = false, runId = 0, curTool = 'start', curStep = 0, playing = false;
+const lang = 'en';
+const CANCEL = 'cancel';
+const chk = id => { if (id !== runId) throw CANCEL; };
+const NAMES = { spool:'EVMech Spool', pipe:'EVMech Pipe', route:'EVMech Pipe Route', fitting:'EVMech Fitting', addvalve:'EVMech Add Valve',
+  edit:'EVMech Edit Line', summary:'EVMech Line Summary', vdialog:'EVMech Valve Dialog', gate:'EVMech Gate Valve', bfly:'EVMech Butterfly Valve', check:'EVMech Check / Flap Valve',
+  connect:'EVMech Connect', operate:'EVMech Valve Open / Close', manual:'EVMech User Manual' };
+
+function wait(ms, id){ return fast ? Promise.resolve() : new Promise(r => setTimeout(r, ms)).then(() => chk(id)); }
+function center(sel){
+  const e = typeof sel === 'string' ? $(sel) : sel, a = e.getBoundingClientRect(), b = sk.getBoundingClientRect(), f = (b.width/900) || 1;
+  return [(a.left - b.left + a.width/2)/f, (a.top - b.top + a.height/2)/f];
+}
+async function go(sel, id, dx=0, dy=0, dur=900){
+  const [x,y] = center(sel);
+  cur.style.transition = fast ? 'none' : `left ${dur}ms ease, top ${dur}ms ease`;
+  cur.style.left = (x+dx-2)+'px'; cur.style.top = (y+dy-2)+'px';
+  await wait(dur+60, id);
+}
+async function click(id){
+  cur.classList.remove('click'); void cur.offsetWidth;
+  if(!fast) cur.classList.add('click');
+  await wait(380, id);
+}
+async function typeInto(sel, text, id, per=100){
+  const e = $(sel); e.textContent = '';
+  for(const ch of text){ e.textContent += ch; await wait(per, id); }
+}
+function pulse(sel,on){ const e = $(sel); if(e) e.classList.toggle('pulse',on); }
+async function animate(ms, from, to, apply, id){
+  if(fast){ apply(to); return; }
+  const t0 = performance.now();
+  await new Promise(res=>{
+    (function f(now){
+      try{ chk(id); }catch(e){ res(); return; }
+      const x = Math.min(1,(now-t0)/ms), p = x<.5?2*x*x:1-2*(1-x)*(1-x);
+      apply(from+(to-from)*p);
+      if(x<1) requestAnimationFrame(f); else res();
+    })(t0);
+  });
+  chk(id);
+}
+/* like animate but linear and without ease (cursor-like constant speed) */
+async function animLin(ms, from, to, apply, id){
+  if(fast){ apply(to); return; }
+  const t0 = performance.now();
+  await new Promise(res=>{
+    (function f(now){
+      try{ chk(id); }catch(e){ res(); return; }
+      const x = Math.min(1,(now-t0)/ms);
+      apply(from+(to-from)*x);
+      if(x<1) requestAnimationFrame(f); else res();
+    })(t0);
+  });
+  chk(id);
+}
+
+/* ================= fake SketchUp pieces ================= */
+function status(t, cls){ const s = $('status'); s.textContent = t || ''; s.className = cls || ''; }
+function vcb(show, val){ $('vcb').style.display = show ? 'block' : 'none'; if(val !== undefined) $('vcbv').textContent = val; }
+async function key(labels, id){
+  const k = $('keys'); k.innerHTML = [].concat(labels).map(l => `<b>${l}</b>`).join(''); k.style.display = 'flex';
+  await wait(900, id); k.style.display = 'none';
+}
+function showIB(title, rows, hot){
+  const h = `<div class="ibt">${title}</div>` + rows.map((r,i)=>`<div class="ibr"><span>${r[0]}</span><div class="ibv ${r[2]==='sel'?'sel':''}" id="ibv${i}">${r[1]}</div></div>`).join('')
+    + `<div class="ibb"><div id="ibOK" class="${hot?'':''}">OK</div><div>Cancel</div></div>`;
+  $('ib').innerHTML = h; $('ib').style.display = 'block';
+}
+function hideIB(){ $('ib').style.display = 'none'; }
+/* fill rows of the input box: items = [[row, text, 'type'|'pick']] */
+async function ibFill(id, items){
+  for(const [r, text, mode] of items){
+    await go('ibv'+r, id, 20, 0, 600); await click(id);
+    if(mode === 'type') await typeInto('ibv'+r, text, id, 90); else { $('ibv'+r).textContent = text; await wait(350, id); }
+  }
+}
+async function ibOK(id){ await go('ibOK', id, 0, 0, 700); pulse('ibOK', true); await click(id); pulse('ibOK', false); hideIB(); }
+function msgbox(text){ $('msgt').textContent = text; $('msgbox').style.display = 'block'; }
+function hideMsg(){ $('msgbox').style.display = 'none'; }
+async function openTool(id, k, wmore){
+  await go('ic_'+k, id, 0, 0, wmore || 900); pulse('ic_'+k, true); await wait(350, id); await click(id); pulse('ic_'+k, false);
+}
+function buildMenus(){
+  $('dd2').innerHTML = Object.entries(NAMES).map(([k,n])=>`<div id="dd_${k}">${n}</div>`).join('');
+}
+async function menuPick(id, k){
+  await go('mExt', id, 0, 0, 800); pulse('mExt', true); await click(id); pulse('mExt', false);
+  $('dd').style.display = 'block'; await wait(400, id);
+  await go('ddEV', id, 0, 0, 600); $('ddEV').classList.add('hot'); await wait(300, id);
+  $('dd2').style.display = 'block'; await wait(300, id);
+  await go('dd_'+k, id, 0, 0, 700); $('dd_'+k).classList.add('hot'); await click(id);
+  $('dd').style.display = 'none'; $('dd2').style.display = 'none'; $('ddEV').classList.remove('hot'); $('dd_'+k).classList.remove('hot');
+}
+async function ctxPick(id, p3, label){
+  await go(target(p3), id, 0, 0, 800); await click(id);
+  const c = $('ctx'); const [x,y] = center('hit'); c.style.left = (x+8)+'px'; c.style.top = (y+8)+'px'; c.style.display = 'block'; await wait(500, id);
+  await go('ctxOp', id, -20, 0, 600); $('ctxOp').classList.add('hot'); await click(id); c.style.display = 'none'; $('ctxOp').classList.remove('hot');
+}
+
+/* ================= tools and steps (filled by the chapter files) ================= */
+const TOOLS = {};
+let ST = {};
+function hideAll(){
+  ['dd','dd2','ctx','ib','msgbox','vdlg','sdlg','keys'].forEach(i => $(i).style.display = 'none');
+  $('vcb').style.display = 'none';
+  Object.keys(NAMES).forEach(k => pulse('ic_'+k, false));
+  pulse('mExt', false);
+  status('');
+}
+function resetScene(){
+  hideAll();
+  cur.style.transition = 'none'; cur.style.left = '40px'; cur.style.top = '160px';
+  resetState();
+  vdReset(); sdReset();
+  renderScene();
+}
+
+/* ================= EVMech scene renderer: pseudo-3D (isometric) drawing of pipe lines ================= */
+const V = {
+  add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],
+  mul:(a,s)=>[a[0]*s,a[1]*s,a[2]*s], dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+  len:a=>Math.hypot(a[0],a[1],a[2]), unit:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l];},
+  lerp:(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]
+};
+const EZ = [0,0,1], C30 = Math.cos(Math.PI/6), D2R = Math.PI/180;
+const COL = { pipe:'#6f9bc4', pipeD:'#27415a', pipeH:'#a9c8e6', fl:'#2c63ab', valve:'#3fa56a', valveD:'#1f5a3a', steel:'#cfd5db', wheel:'#d23a3a', tee:'#6f9bc4' };
+
+function P(p){ const v = ST.view; return [v.ox + (p[0]+p[1])*C30*v.k, v.oy + (p[0]-p[1])*0.5*v.k - p[2]*v.k]; }
+function f1(n){ return Math.round(n*10)/10; }
+function pt(p){ const q = P(p); return f1(q[0])+','+f1(q[1]); }
+function target(p3){   /* places the invisible click target on a 3D point, returns its id */
+  const q = P(p3), h = $('hit'); h.style.left = q[0]+'px'; h.style.top = q[1]+'px'; return 'hit';
+}
+function sc(mm){ return mm*ST.view.k; }
+
+/* ---------- sizes (from the real EVMech tables) ---------- */
+const stub = dn => DATA[dn].flt + 25;
+const elbowF = (dn,a) => stub(dn) + 1.5*dn*Math.tan(a*Math.PI/360);
+const teeA = (dn,dn2) => Math.max(stub(dn) + DATA[dn2].od/2 + 10, DATA[dn2].flod/2 + 15);
+const teeH = (dn,dn2) => stub(dn2) + Math.max(DATA[dn].od/2 + 30, DATA[dn].flod/2 + 10);
+const redL = (d1,d2) => Math.max(150, 4*(d1-d2), stub(d1)+stub(d2)+60);
+const F2F = { gate:'gate', bfly:'wafer', lug:'wafer', bflg:'bflg', check:'check', flap:'flap' };
+function itemHalf(it, dn){
+  if(it.kind==='valve') return DATA[dn][F2F[it.vt]]/2;
+  if(it.kind==='tee') return teeA(dn, it.dn2);
+  return redL(dn, it.dn2)/2;
+}
+function branchDir(e, choice){
+  const x = V.unit(e), up = Math.abs(x[2])>.99 ? [1,0,0] : [0,0,1];
+  const y = V.unit(V.cross(up,x)), z = V.cross(x,y);
+  return { Up:z, Down:V.mul(z,-1), Left:y, Right:V.mul(y,-1) }[choice];
+}
+
+/* ---------- layout: the same rules as EVMech (elbows trim the pipes, items sit at a distance along their run) ---------- */
+function layout(L){
+  const pts = L.pts, n = pts.length, out = { pipes:[], elbows:[], items:[], ends:[], bad:[] };
+  if(n < 2) return out;
+  const dirs = [], lens = [], cls = [];
+  for(let k=0;k<n-1;k++){ dirs.push(V.unit(V.sub(pts[k+1],pts[k]))); lens.push(V.len(V.sub(pts[k+1],pts[k]))); }
+  for(let k=1;k<n-1;k++){
+    const a = Math.acos(Math.max(-1,Math.min(1,V.dot(dirs[k-1],dirs[k]))))/D2R;
+    cls[k] = Math.abs(a-90)<.6 ? 90 : Math.abs(a-45)<.6 ? 45 : (a<.6 ? 0 : -1);
+    if(cls[k] < 0) out.bad.push({k, angle:a});
+  }
+  let dn = L.dn;
+  const runItems = k => (L.items||[]).filter(i=>i.run===k).sort((a,b)=>a.s-b.s);
+  let prevF = 0;
+  for(let k=0;k<n-1;k++){
+    const f0 = prevF;
+    let prevEnd = f0, curdn = dn;
+    const its = runItems(k);
+    const pushPipe = (a,b,d)=>{ if(b-a > 1) out.pipes.push({ a:V.add(pts[k],V.mul(dirs[k],a)), b:V.add(pts[k],V.mul(dirs[k],b)), dn:d }); };
+    its.forEach(it=>{
+      const half = itemHalf(it, curdn);
+      pushPipe(prevEnd, it.s - half, curdn);
+      out.items.push({ it, c:V.add(pts[k],V.mul(dirs[k],it.s)), e:dirs[k], dn:curdn, half, run:k });
+      prevEnd = it.s + half;
+      if(it.kind==='reducer') curdn = it.dn2;
+    });
+    const last = k === n-2;
+    const fEnd = last ? 0 : (cls[k+1] > 0 ? elbowF(curdn, cls[k+1]) : 0);
+    pushPipe(prevEnd, lens[k]-fEnd, curdn);
+    if(!last && cls[k+1] > 0){
+      out.elbows.push({ at:pts[k+1], din:dirs[k], dout:dirs[k+1], a:cls[k+1], dn:curdn });
+      prevF = elbowF(curdn, cls[k+1]);
+    } else prevF = 0;
+    dn = curdn;
+  }
+  out.dn = dn;
+  const eEnd = dirs[n-2];
+  let endPt = pts[n-1], endDn = dn;
+  out.ends.push({ p:pts[0], dir:V.mul(dirs[0],-1), dn:L.dn }, { p:endPt, dir:eEnd, dn:endDn });
+  return out;
+}
+function teeC(pl){ return V.add(pl.c, V.mul(branchDir(pl.e, pl.it.dir), teeH(pl.dn, pl.it.dn2))); }
+
+/* ---------- drawing primitives ---------- */
+function polyStr(arr){ return arr.map(pt).join(' '); }
+function line2(a,b,w,col,extra){ return `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${col}" stroke-width="${f1(w)}" ${extra||'stroke-linecap="butt"'}/>`; }
+function pipeSVG(a3,b3,dn,col,wmul){
+  const a = P(a3), b = P(b3), w = Math.max(3, sc(DATA[dn].od)*(wmul||1));
+  return line2(a,b,w+2,COL.pipeD) + line2(a,b,w,col||COL.pipe) + line2(a,b,w*.28,COL.pipeH,'stroke-linecap="butt" opacity=".75"');
+}
+function flangeSVG(p3, dir3, dn){
+  const a = P(p3), b = P(V.add(p3, V.mul(dir3, 50)));
+  let ux = b[0]-a[0], uy = b[1]-a[1]; const l = Math.hypot(ux,uy) || 1; ux/=l; uy/=l;
+  const nx = -uy, ny = ux, hl = Math.max(4, sc(DATA[dn].flod)/2), th = Math.max(2.2, sc(DATA[dn].flt)*1.1);
+  const q = [[a[0]-nx*hl-ux*th/2,a[1]-ny*hl-uy*th/2],[a[0]+nx*hl-ux*th/2,a[1]+ny*hl-uy*th/2],[a[0]+nx*hl+ux*th/2,a[1]+ny*hl+uy*th/2],[a[0]-nx*hl+ux*th/2,a[1]-ny*hl+uy*th/2]];
+  return `<polygon points="${q.map(r=>f1(r[0])+','+f1(r[1])).join(' ')}" fill="${COL.fl}" stroke="#16365f" stroke-width=".8"/>`;
+}
+function circ3(c, u, v, R, n){ const o = []; n = n||28; for(let i=0;i<n;i++){ const t = 2*Math.PI*i/n; o.push(V.add(c, V.add(V.mul(u,R*Math.cos(t)), V.mul(v,R*Math.sin(t))))); } return o; }
+function circle3SVG(c,u,v,R,fill,stroke,w,n){ return `<polygon points="${polyStr(circ3(c,u,v,R,n))}" fill="${fill}" stroke="${stroke}" stroke-width="${w||1}"/>`; }
+function line3(a,b,w,col,extra){ return line2(P(a),P(b),w,col,extra); }
+function elbowSVG(el){
+  const F = elbowF(el.dn, el.a), T = 1.5*el.dn*Math.tan(el.a*Math.PI/360);
+  const pa = V.sub(el.at, V.mul(el.din,F)), t1 = V.sub(el.at, V.mul(el.din,T)), t2 = V.add(el.at, V.mul(el.dout,T)), pb = V.add(el.at, V.mul(el.dout,F));
+  const A = P(pa), T1 = P(t1), C = P(el.at), T2 = P(t2), B = P(pb);
+  const w = Math.max(3, sc(DATA[el.dn].od)), d = `M${f1(A[0])} ${f1(A[1])} L${f1(T1[0])} ${f1(T1[1])} Q${f1(C[0])} ${f1(C[1])} ${f1(T2[0])} ${f1(T2[1])} L${f1(B[0])} ${f1(B[1])}`;
+  const st = (ww,c,ex)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${f1(ww)}" stroke-linejoin="round" ${ex||''}/>`;
+  return st(w+2,COL.pipeD) + st(w,COL.pipe) + st(w*.28,COL.pipeH,'opacity=".75"') + flangeSVG(pa, el.din, el.dn) + flangeSVG(pb, V.mul(el.dout,-1), el.dn);
+}
+
+/* ---------- parts ---------- */
+function bodySVG(c,e,dn,half,col,wmul,flanges){
+  const a = V.sub(c,V.mul(e,half)), b = V.add(c,V.mul(e,half));
+  let s = pipeSVG(a,b,dn,col,wmul);
+  if(flanges) s += flangeSVG(a,V.mul(e,-1),dn) + flangeSVG(b,e,dn);
+  return s;
+}
+function gateSVG(pl){
+  const up = pl.up || EZ;
+  const { c, e, dn } = pl, f = pl.it.f||0, od = DATA[dn].od, half = pl.half, ep = V.unit(V.cross(up,e));
+  let s = bodySVG(c,e,dn,half,COL.valve,1.18,true);
+  const hb = od*.85, top = V.add(c,V.mul(up,hb)), yoke = od*1.55;
+  s += line3(c,top,Math.max(5,sc(od)*.8),COL.valveD) + line3(c,top,Math.max(3.5,sc(od)*.62),COL.valve);
+  s += line3(V.add(top,V.mul(ep,od*.28)),V.add(V.add(top,V.mul(ep,od*.28)),V.mul(up,yoke)),1.6,'#5b6670');
+  s += line3(V.add(top,V.mul(ep,-od*.28)),V.add(V.add(top,V.mul(ep,-od*.28)),V.mul(up,yoke)),1.6,'#5b6670');
+  const stemTop = V.add(top,V.mul(up,yoke*.55+f*dn));
+  s += line3(top,stemTop,2.4,COL.steel);
+  const wr = Math.min(Math.max(dn*.8,70),320), turns = dn/(DATA[dn].pitch||6), ang = f*turns*2*Math.PI;
+  const wc = V.add(stemTop,V.mul(up,25));
+  s += circle3SVG(wc,e,ep,wr,'none',COL.wheel,2.2,26);
+  for(let i=0;i<3;i++){ const t = ang + i*Math.PI/3; const d = V.add(V.mul(e,Math.cos(t)*wr),V.mul(ep,Math.sin(t)*wr)); s += line3(V.sub(wc,d),V.add(wc,d),1.3,COL.wheel); }
+  return s;
+}
+function bflySVG(pl){
+  const up = pl.up || EZ;
+  const { c, e, dn } = pl, f = pl.it.f||0, od = DATA[dn].od, ep = V.unit(V.cross(up,e)), phi = f*Math.PI/2, flg = pl.it.vt==='bflg';
+  let s = bodySVG(c,e,dn,pl.half,COL.valve,1.12,flg);
+  if(pl.it.vt==='lug') [-1,1].forEach(sg=>{ s += line3(V.add(c,V.mul(ep,sg*od*.55)),V.add(V.add(c,V.mul(ep,sg*od*.55)),V.mul(up,od*.35)),3,COL.valveD); });
+  const R = od*.42, u = V.add(V.mul(ep,Math.cos(phi)),V.mul(e,Math.sin(phi)));
+  s += circle3SVG(c,u,up,R,'#e6eaee','#4f5b67',1.4,32);
+  const stemTop = V.add(c,V.mul(up,od*.62));
+  s += line3(V.add(c,V.mul(up,od*.4)),stemTop,Math.max(4,sc(od)*.35),COL.valveD);
+  if(dn <= 150){
+    const lv = Math.min(Math.max(dn*1.2,140),380);
+    s += line3(stemTop,V.add(stemTop,V.mul(u,lv)),3.2,COL.wheel,'stroke-linecap="round"');
+  } else {
+    const gb = V.add(stemTop,V.mul(up,od*.2));
+    s += line3(stemTop,gb,Math.max(6,sc(od)*.55),'#7d8791');
+    const wr = Math.min(Math.max(dn*.6*.8,70),320), turns = 8+dn/20, ang = f*turns*2*Math.PI, wc = V.add(gb,V.mul(up,od*.22));
+    s += circle3SVG(wc,e,ep,wr,'none',COL.wheel,2.2,26);
+    for(let i=0;i<3;i++){ const t = ang + i*Math.PI/3; const d = V.add(V.mul(e,Math.cos(t)*wr),V.mul(ep,Math.sin(t)*wr)); s += line3(V.sub(wc,d),V.add(wc,d),1.3,COL.wheel); }
+  }
+  return s;
+}
+function hingeDisc(Hc, e, ep, R, arm, phi, upv){
+  const zz = upv || EZ;
+  const dirDown = V.add(V.mul(e,Math.sin(phi)), V.mul(zz,-Math.cos(phi)));
+  const D = V.add(Hc, V.mul(dirDown, arm)), up = V.mul(dirDown,-1);
+  return { D, up };
+}
+function checkSVG(pl){
+  const up = pl.up || EZ;
+  let { c, e, dn } = pl; if(pl.it.rev) e = V.mul(e,-1);
+  const f = pl.it.f||0, od = DATA[dn].od, ep = V.unit(V.cross(up,e)), R = od*.42, arm = R+10;
+  let s = `<g opacity=".62">` + bodySVG(c,e,dn,pl.half,COL.valve,1.18,false) + `</g>`;
+  const a = V.sub(c,V.mul(e,pl.half)), b = V.add(c,V.mul(e,pl.half));
+  s += flangeSVG(a,V.mul(e,-1),dn) + flangeSVG(b,e,dn);
+  const chTop = V.add(c,V.mul(up,arm+R*.5+30));
+  s += `<g opacity=".62">` + line3(c,chTop,Math.max(5,sc(od)*.8),COL.valveD) + line3(c,chTop,Math.max(3.5,sc(od)*.62),COL.valve) + `</g>`;
+  s += line3(V.add(chTop,V.mul(ep,od*.45)),V.add(chTop,V.mul(ep,-od*.45)),3,COL.fl);
+  const hinge = V.add(c,V.mul(up,arm)), phi = f*60*D2R, { D, up: upd } = hingeDisc(hinge,e,ep,R,arm,phi,up);
+  s += circle3SVG(D,ep,upd,R,'#e6eaee','#4f5b67',1.4,30);
+  s += line3(hinge,D,2,'#5b6670') + circle3SVG(hinge,e,ep,5,COL.wheel,'#7a1b1b',1,10);
+  if(pl.it.flow) s += flowArrows(c,e,pl.half+170,f);
+  return s;
+}
+function flowArrows(c,e,off,f){
+  let s = '';
+  [-1,1].forEach(sg=>{ const p = V.add(c,V.mul(e,sg*off)); s += arrowSVG(V.sub(p,V.mul(e,90)),V.add(p,V.mul(e,90)),'#1f7fd1'); });
+  return s;
+}
+function arrowSVG(a3,b3,col){
+  const a = P(a3), b = P(b3); let ux = b[0]-a[0], uy = b[1]-a[1]; const l = Math.hypot(ux,uy)||1; ux/=l; uy/=l;
+  const h = [[b[0],b[1]],[b[0]-ux*10-uy*5,b[1]-uy*10+ux*5],[b[0]-ux*10+uy*5,b[1]-uy*10-ux*5]];
+  return line2(a,b,2.4,col,'stroke-linecap="round"') + `<polygon points="${h.map(r=>f1(r[0])+','+f1(r[1])).join(' ')}" fill="${col}"/>`;
+}
+function flapSVG(L, lay){
+  const end = lay.ends[1], e = end.dir, dn = end.dn, ep = V.unit(V.cross(EZ,e)), od = DATA[dn].od, f = L.cap.f||0;
+  const f2 = DATA[dn].flap, c = V.add(end.p, V.mul(e,f2/2));
+  let s = bodySVG(c,e,dn,f2/2,COL.valve,1.18,false) + flangeSVG(end.p,V.mul(e,-1),dn);
+  const R = od/2+8, arm = R+12, phi = f*45*D2R, Hc = V.add(V.add(end.p,V.mul(e,f2+6)),V.mul(EZ,arm));
+  const { D, up } = hingeDisc(Hc,e,ep,R,arm,phi);
+  s += circle3SVG(D,ep,up,R,'#cfd5db','#4f5b67',1.4,30) + line3(Hc,D,2,'#5b6670') + circle3SVG(Hc,e,ep,5,COL.wheel,'#7a1b1b',1,10);
+  if(L.cap.flow && f>0.05) s += arrowSVG(V.add(end.p,V.mul(e,f2+250)),V.add(end.p,V.mul(e,f2+700)),'#1f7fd1');
+  return s;
+}
+function reducerSVG(pl){
+  const { c, e, dn } = pl, d2 = pl.it.dn2, a = V.sub(c,V.mul(e,pl.half)), b = V.add(c,V.mul(e,pl.half));
+  const A = P(a), B = P(b); let ux = B[0]-A[0], uy = B[1]-A[1]; const l = Math.hypot(ux,uy)||1; ux/=l; uy/=l;
+  const w1 = Math.max(3,sc(DATA[dn].od))/2, w2 = Math.max(3,sc(DATA[d2].od))/2, nx = -uy, ny = ux;
+  const q = [[A[0]+nx*w1,A[1]+ny*w1],[B[0]+nx*w2,B[1]+ny*w2],[B[0]-nx*w2,B[1]-ny*w2],[A[0]-nx*w1,A[1]-ny*w1]];
+  return `<polygon points="${q.map(r=>f1(r[0])+','+f1(r[1])).join(' ')}" fill="${COL.pipe}" stroke="${COL.pipeD}" stroke-width="1.4"/>` + line2(A,B,Math.max(2,(w1+w2)*.3),COL.pipeH,'opacity=".7"')
+    + flangeSVG(a,V.mul(e,-1),dn) + flangeSVG(b,e,d2);
+}
+function teeSVG(pl){
+  const { c, e, dn } = pl, it = pl.it, bd = branchDir(e,it.dir), H = teeH(dn,it.dn2), a = V.sub(c,V.mul(e,pl.half)), b = V.add(c,V.mul(e,pl.half)), tip = V.add(c,V.mul(bd,H));
+  let s = bodySVG(c,e,dn,pl.half,COL.tee,1.08,true) + pipeSVG(c,tip,it.dn2,COL.tee,1.08) + flangeSVG(tip,bd,it.dn2);
+  return s;
+}
+
+/* ---------- scene ---------- */
+function ground(){
+  const g = ST.view.grid || [-1000,9000,-1000,6000], o = [];
+  const poly = [[g[0],g[2],0],[g[1],g[2],0],[g[1],g[3],0],[g[0],g[3],0]];
+  o.push(`<polygon points="${polyStr(poly)}" fill="#dbe7d6" stroke="#b6c7b0" stroke-width="1"/>`);
+  for(let x=Math.ceil(g[0]/1000)*1000;x<=g[1];x+=1000) o.push(line3([x,g[2],0],[x,g[3],0],.6,'#b9c9b4'));
+  for(let y=Math.ceil(g[2]/1000)*1000;y<=g[3];y+=1000) o.push(line3([g[0],y,0],[g[1],y,0],.6,'#b9c9b4'));
+  return o.join('');
+}
+function axesSVG(){
+  const o = [18, 372], u = [[C30*34, .5*34, '#d33'],[C30*34, -.5*34, '#2a2'],[0,-34,'#33d']];
+  return u.map(a=>`<line x1="${o[0]+34}" y1="${o[1]}" x2="${o[0]+34+a[0]}" y2="${o[1]+a[1]}" stroke="${a[2]}" stroke-width="2.2"/>`).join('');
+}
+function renderScene(){
+  const out = [], dr = [], push = (d,s,a)=>dr.push({ d, s: a!==undefined && a<1 ? `<g opacity="${a}">${s}</g>` : s });
+  out.push(ground());
+  (ST.lines||[]).forEach(L=>{
+    if(L.hide) return;
+    const lay = layout(L); L._lay = lay; const a = L.a===undefined ? 1 : L.a;
+    lay.pipes.forEach(p=>push((p.a[0]-p.a[1]+p.b[0]-p.b[1])/2 - .5, pipeSVG(p.a,p.b,p.dn)+flangeSVG(p.a,V.sub(p.a,p.b),p.dn)+flangeSVG(p.b,V.sub(p.b,p.a),p.dn), a));
+    lay.elbows.forEach(el=>push(el.at[0]-el.at[1], elbowSVG(el), a));
+    lay.items.forEach(pl=>{
+      const d = pl.c[0]-pl.c[1]+(pl.it.kind==='valve'?0.5:0.2);
+      const s = pl.it.kind==='valve' ? ({ gate:gateSVG, bfly:bflySVG, lug:bflySVG, bflg:bflySVG, check:checkSVG }[pl.it.vt])(pl) : pl.it.kind==='tee' ? teeSVG(pl) : reducerSVG(pl);
+      push(d, s, a);
+    });
+    if(L.cap) push(lay.ends[1].p[0]-lay.ends[1].p[1]+1, flapSVG(L,lay), a);
+  });
+  (ST.extra||[]).forEach(x=>push(typeof x.d==='function' ? x.d() : (x.d||0), x.svg(), x.a));
+  dr.sort((p,q)=>p.d-q.d).forEach(x=>out.push(x.s));
+  if(ST.prev){
+    const pv = ST.prev, col = pv.col || (pv.ok===false ? '#e04545' : '#25b45a');
+    out.push(`<polyline points="${polyStr(pv.pts)}" fill="none" stroke="${col}" stroke-width="3.2" ${pv.dash?'stroke-dasharray="7 4"':''} stroke-linejoin="round"/>`);
+    pv.pts.forEach(p=>out.push(`<circle cx="${pt(p).split(',')[0]}" cy="${pt(p).split(',')[1]}" r="3.6" fill="${col}" stroke="#fff" stroke-width="1"/>`));
+  }
+  (ST.marks||[]).forEach(m=>{
+    const [x,y] = P(m.p);
+    if(m.kind==='port') out.push(`<rect x="${f1(x-4.5)}" y="${f1(y-4.5)}" width="9" height="9" fill="#1e5aa0" stroke="#fff" stroke-width="1.2"/>`);
+    else if(m.kind==='gray') out.push(`<rect x="${f1(x-4)}" y="${f1(y-4)}" width="8" height="8" fill="#8b949e" stroke="#fff" stroke-width="1"/>`);
+    else if(m.kind==='hover') out.push(`<rect x="${f1(x-6.5)}" y="${f1(y-6.5)}" width="13" height="13" fill="#ff8c00" stroke="#fff" stroke-width="1.4"/>`);
+    else if(m.kind==='ok') out.push(`<rect x="${f1(x-6.5)}" y="${f1(y-6.5)}" width="13" height="13" fill="#25b45a" stroke="#fff" stroke-width="1.4"/>`);
+    else if(m.kind==='bad') out.push(`<rect x="${f1(x-6.5)}" y="${f1(y-6.5)}" width="13" height="13" fill="#e04545" stroke="#fff" stroke-width="1.4"/>`);
+    else if(m.kind==='dot') out.push(`<circle cx="${f1(x)}" cy="${f1(y)}" r="5.5" fill="${m.col||'#ff8c00'}" stroke="#fff" stroke-width="1.3"/>`);
+    else if(m.kind==='cross') out.push(`<path d="M${f1(x-7)} ${f1(y)}H${f1(x+7)}M${f1(x)} ${f1(y-7)}V${f1(y+7)}" stroke="#ff8c00" stroke-width="2.4"/>`);
+  });
+  (ST.arrows||[]).forEach(a=>out.push(arrowSVG(a.a,a.b,a.col||'#e8770f')));
+  (ST.labels||[]).forEach(l=>{ const [x,y] = P(l.p); out.push(`<g><rect x="${f1(x+(l.dx||8)-3)}" y="${f1(y+(l.dy||-6)-11)}" width="${l.t.length*6.6+8}" height="15" rx="3" fill="#fff" stroke="#9aa4ad" opacity=".92"/><text x="${f1(x+(l.dx||8)+1)}" y="${f1(y+(l.dy||-6))}" font-size="11" fill="${l.col||'#1d2733'}" font-family="Segoe UI,Arial">${l.t}</text></g>`); });
+  out.push(axesSVG());
+  $('scene').innerHTML = out.join('');
+}
+function resetState(){
+  ST = { view:{ ox:260, oy:46, k:.055, grid:[-1000,9000,-1000,6000] }, lines:[], extra:[], marks:[], labels:[], arrows:[], prev:null };
+}
+/* centre the view on a world point c with scale k */
+function viewAt(k, c, cx, cy){
+  const v = ST.view; v.k = k;
+  v.ox = (cx===undefined?450:cx) - (c[0]+c[1])*C30*k;
+  v.oy = (cy===undefined?150:cy) - ((c[0]-c[1])*.5*k - c[2]*k);
+  v.grid = [-16000, 16000, -16000, 16000];
+}
+/* choose the scale so that all points fit the visible part of the viewport (above the subtitles) */
+function fitView(pts, maxW, maxH, cx, cy, kmax){
+  const v = ST.view; let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+  pts.forEach(p=>{ const sx = (p[0]+p[1])*C30, sy = (p[0]-p[1])*.5 - p[2]; a = Math.min(a,sx); b = Math.max(b,sx); c = Math.min(c,sy); d = Math.max(d,sy); });
+  const k = Math.min((maxW||760)/((b-a)||1), (maxH||250)/((d-c)||1), kmax||.3);
+  v.k = k; v.ox = (cx||450) - (a+b)/2*k; v.oy = (cy||150) - (c+d)/2*k; v.grid = [-16000, 16000, -16000, 16000];
+}
+const mkLine = (dn, pts, items, extra) => Object.assign({ dn, pts, items: items||[] }, extra||{});
+
+/* ================= fake of the real EVMech Valve Dialog (numbers are real results of the EVMech calculation) ================= */
+const VD_TYPES = [['gate','Gate valve','Rising stem, handwheel. Isolation, lowest head loss.'],['bfly_wafer','Butterfly (wafer)','Short ring between flanges. Isolation / throttling.'],
+  ['bfly_lug','Butterfly (lug)','Lugs at every bolt: can be a dead-end valve.'],['bfly_flanged','Butterfly (flanged)','Own flanges both ends. Large DN, buried / chambers.'],
+  ['check_swing','Swing check','Pump delivery. Flow opens, reverse flow closes.'],['flap','Flap valve','Sewerage outfall. Flange on one end, flap on the free end.']];
+function buildVD(){
+  const cards = VD_TYPES.map(t=>`<div class="vcard" id="vc_${t[0]}"><b>${t[1]}</b><small>${t[2]}</small></div>`).join('');
+  $('vdlg').innerHTML = `<div class="vt">EVMech Valve</div><div class="vb">
+   <div class="vl">
+    <div class="vp_"><h4>Valve type</h4><div class="vcards">${cards}</div></div>
+    <div class="vp_"><h4>Size and material</h4>
+      <div class="vtwo"><div class="vf">DN (mm)<div class="vi sel" id="vd_dn">100</div></div><div class="vf">PN (bar)<div class="vi sel" id="vd_pn">16</div></div></div>
+      <div class="vf">Body material<div class="vi sel" id="vd_mat" style="min-width:150px">Ductile iron EN-GJS-400</div></div></div>
+    <div class="vp_"><h4>Operating conditions</h4>
+      <div class="vtwo"><div class="vf">Flow Q (m3/h)<div class="vi" id="vd_q" style="min-width:60px">42.4</div></div><div class="vf">Pressure (bar g)<div class="vi" id="vd_p" style="min-width:60px">6</div></div>
+      <div class="vf">Line length L (m)<div class="vi" id="vd_len" style="min-width:60px">500</div></div><div class="vf">Wave speed a<div class="vi" id="vd_wave" style="min-width:60px">1000</div></div></div>
+      <div class="vf">Closing time (s, 0 = auto)<div class="vi" id="vd_tc" style="min-width:60px">0</div></div></div>
+   </div>
+   <div class="vr">
+    <div class="vp_"><h4>Preview <span id="vd_pt"></span></h4><svg id="vpv" viewBox="0 0 400 112"></svg>
+      <div style="display:flex;gap:8px;align-items:center"><span class="vbtn" style="background:#d9e0e7;color:#1d2733;padding:3px 10px;font-weight:400" id="vd_pause">Pause</span><div class="vsl"><b id="vd_k"></b></div><span id="vd_pct" style="width:70px;text-align:right">0% open</span></div></div>
+    <div class="vp_"><h4>Engineering checks</h4><div id="vd_warn"></div><div id="vtab"><div id="vtabin"></div></div></div>
+    <div style="text-align:right"><span class="vbtn" id="vd_place">Place valve in model</span></div>
+   </div></div>`;
+}
+const VDS = { type:'gate', f:0, rows:[], warns:[] };
+function vdPreview(){
+  const t = VDS.type, f = VDS.f, s = [];
+  s.push('<rect x="0" y="45" width="400" height="9" fill="#8a96a3"/><rect x="0" y="80" width="400" height="9" fill="#8a96a3"/>');
+  if(t==='gate'){
+    s.push('<rect x="150" y="38" width="100" height="58" rx="4" fill="#1e6e46"/><rect x="164" y="20" width="72" height="22" fill="#1e6e46"/><rect x="138" y="30" width="12" height="74" fill="#1e5aa0"/><rect x="250" y="30" width="12" height="74" fill="#1e5aa0"/>');
+    s.push(`<g transform="translate(0,${-34*f})"><rect x="193" y="44" width="14" height="50" fill="#9aa4ae" stroke="#6d7882"/><rect x="198" y="2" width="4" height="44" fill="#cfd5db"/><rect x="${200-Math.max(3,36*Math.abs(Math.cos(f*18)))}" y="6" width="${Math.max(6,72*Math.abs(Math.cos(f*18)))}" height="5" rx="2" fill="#d23a3a"/></g>`);
+  } else if(t.indexOf('bfly')===0){
+    s.push('<rect x="170" y="36" width="60" height="62" rx="3" fill="#1e6e46"/>');
+    s.push(`<ellipse cx="200" cy="67" rx="${3+22*Math.sin(f*Math.PI/2)}" ry="29" fill="#e6eaee" stroke="#4f5b67"/><rect x="195" y="14" width="10" height="26" fill="#1e5aa0"/><rect x="${200-(8+60*(1-f))/2}" y="8" width="${8+60*(1-f)}" height="6" rx="3" fill="#d23a3a"/>`);
+  } else {
+    s.push('<rect x="140" y="38" width="120" height="58" rx="4" fill="#1e6e46" opacity=".75"/><rect x="170" y="20" width="60" height="22" fill="#1e6e46" opacity=".75"/><rect x="126" y="30" width="12" height="74" fill="#1e5aa0"/><rect x="262" y="30" width="12" height="74" fill="#1e5aa0"/>');
+    s.push(`<g transform="rotate(${-(t==='flap'?45:60)*f} 181 20)"><rect x="177" y="20" width="8" height="64" fill="#e6eaee" stroke="#4f5b67"/><circle cx="181" cy="20" r="4" fill="#d23a3a"/></g>`);
+  }
+  $('vpv').innerHTML = s.join('');
+  $('vd_k').style.left = (f*95)+'%'; $('vd_pct').textContent = Math.round(f*100)+'% open';
+}
+function vdFill(rowsUpTo){
+  const rows = VDS.rows.slice(0, rowsUpTo===undefined ? VDS.rows.length : rowsUpTo); let h = '<table>', g = '';
+  rows.forEach(r=>{ if(r[0]!==g){ g = r[0]; h += `<tr class="g"><td colspan="3">${g}</td></tr>`; } h += `<tr class="${r[4]||''}"><td><span class="dot"></span>${r[1]}</td><td class="v">${r[2]}</td><td class="u">${r[3]}</td></tr>`; });
+  $('vtabin').innerHTML = h + '</table>';
+  $('vd_warn').innerHTML = VDS.warns.map(w=>`<div class="vw ${w[0]}">${w[1]}</div>`).join('');
+}
+function vdLoad(key){
+  const r = DATA.vd[key]; VDS.rows = r.rows.map(x=>[x.group,x.label,x.value,x.unit,x.flag]); VDS.warns = r.warnings.map(w=>[w.level,w.msg]);
+  vdFill();
+}
+function vdPick(type){
+  VDS.type = type;
+  VD_TYPES.forEach(t=>$('vc_'+t[0]).classList.toggle('on', t[0]===type));
+  $('vd_pt').textContent = '- ' + VD_TYPES.find(t=>t[0]===type)[1];
+  vdPreview();
+}
+function vdReset(){
+  buildVD(); VDS.type = 'gate'; VDS.f = 0; VDS.rows = []; VDS.warns = []; vdFill(0); vdPick('gate');
+}
+
+/* ================= Chapter 1: Getting started ================= */
+TOOLS.start = { name:'1. Getting started', steps: [
+ { t:'The EVMech toolbar',
+   say:'Welcome to EVMech, a piping toolkit for SketchUp. All the tools are in the EVMech toolbar. From left to right: Spool, Pipe, Pipe Route, Fitting, Add Valve, Edit Line, Valve Dialog, Gate Valve, Butterfly Valve, Check and Flap Valve, Connect, Open and Close, and this User Manual.',
+   run: async id => {
+     for(const k of Object.keys(NAMES)){ await go('ic_'+k, id, 0, 0, 380); pulse('ic_'+k, true); await wait(260, id); pulse('ic_'+k, false); }
+   } },
+ { t:'The Extensions menu',
+   say:'Every tool is also in the Extensions menu, under EVMech. Use whichever you like. In this manual we mostly click the toolbar buttons.',
+   run: async id => {
+     await go('mExt', id, 0, 0, 800); pulse('mExt', true); await click(id); pulse('mExt', false);
+     $('dd').style.display = 'block'; await wait(500, id); await go('ddEV', id, 0, 0, 600); $('ddEV').classList.add('hot'); await wait(300, id);
+     $('dd2').style.display = 'block'; await wait(1800, id);
+   } },
+ { t:'Parts have ports',
+   say:'Every EVMech part has ports. A port is a connection point at the end of a part. It knows which way it faces, its size D N, its pressure class P N, and its end type, for example flange. Here a gate valve has two ports, A and B. Ports are what let the tools join parts automatically.',
+   run: async id => {
+     hideAll(); resetState(); const c = [200,0,0];
+     viewAt(.27, [200,0,200]);
+     ST.lines = [ mkLine(200, [[0,0,0],[400,0,0]], [{ kind:'valve', vt:'gate', run:0, s:200, f:0 }]) ];
+     ST.marks = [ { p:[0,0,0], kind:'port' }, { p:[400,0,0], kind:'port' } ];
+     ST.labels = [ { p:[0,0,0], t:'Port A', dx:-70, dy:30 }, { p:[400,0,0], t:'Port B', dx:12, dy:30 } ];
+     ST.arrows = [ { a:[0,0,0], b:[-380,0,0], col:'#1e5aa0' }, { a:[400,0,0], b:[780,0,0], col:'#1e5aa0' } ];
+     renderScene(); await wait(1200, id);
+     ST.labels.push({ p:[400,0,0], t:'DN200  PN16  flange', dx:12, dy:50, col:'#1e5aa0' }); renderScene(); await wait(1500, id);
+   } },
+ { t:'Parts join face to face',
+   say:'Pipes, elbows, tees, reducers and valves are all EVMech parts. They join flange to flange with no gaps, and the tools place every part at exactly the right distance. Here is a finished line: pipe, gate valve, elbow, tee with a branch, and a reducer.',
+   run: async id => {
+     hideAll(); resetState(); fitView([[0,0,0],[5200,0,0],[5200,3600,0],[2600,2000,1600]]);
+     const L = mkLine(200, [[0,0,0],[5200,0,0],[5200,3600,0]], [
+       { kind:'valve', vt:'gate', run:0, s:2300, f:0 }, { kind:'tee', run:1, s:1600, dn2:100, dir:'Up' }, { kind:'reducer', run:1, s:2900, dn2:150 } ]);
+     ST.lines = [ L ]; renderScene();
+     const lay = L._lay; const tee = lay.items.find(i=>i.it.kind==='tee'), red = lay.items.find(i=>i.it.kind==='reducer');
+     ST.lines.push(mkLine(100, [teeC(tee), V.add(teeC(tee),[0,0,1300])]));
+     ST.labels = [ { p:[1200,0,0], t:'Pipe', dy:-26 }, { p:[2300,0,300], t:'Gate valve', dy:-34 }, { p:[5200,0,0], t:'Elbow 90', dx:-76, dy:34 },
+       { p:tee.c, t:'Tee', dx:-50, dy:26 }, { p:red.c, t:'Reducer', dx:16, dy:30 } ];
+     renderScene(); await wait(1500, id);
+   } },
+ { t:'The usual workflow',
+   say:'The usual workflow is short. Draw the line with Pipe Route. Insert valves with Add Valve and tees with Fitting. Change the line later with Edit Line. Use the Valve Dialog to check the engineering numbers of a valve. Connect joins any loose parts.',
+   run: async id => {
+     for(const k of ['route','addvalve','fitting','edit','vdialog','connect']){ await go('ic_'+k, id, 0, 0, 650); pulse('ic_'+k, true); await wait(900, id); pulse('ic_'+k, false); }
+   } },
+ { t:'Units, keys and undo',
+   say:'All sizes are in millimetres. D N runs from fifty to six hundred, and P N is ten or sixteen bar. Every tool is one undo step: press Control Z once to remove a whole line. Press Escape to leave a tool. In the drawing tools, the arrow keys lock the movement to an axis: right for red, left for green, up for blue.',
+   run: async id => {
+     status('Units: millimetres.  DN 50 to 600.  PN 10 / 16.  Ctrl+Z = one undo step.  Esc = leave the tool.');
+     await key(['Ctrl','Z'], id); await key(['Esc'], id); await key(['\u2192'], id); await key(['\u2190'], id); await key(['\u2191'], id);
+   } },
+ { t:'Done',
+   say:'That is the overview. Choose a chapter on the left. We start with Connect, then valves, the valve dialog, pipes and routes, tees and reducers, adding valves to a line, and editing a line.',
+   run: async id => { await go('ic_manual', id, 0, 40, 900); await wait(700, id); } }
+]};
+
+/* ================= Chapter 2: Connect ================= */
+const CN = {};
+function cnInit(){
+  hideAll(); resetState(); viewAt(.075, [2700,1500,200], 450, 150);
+  CN.G = { c:[4600,1800,0], e:[Math.cos(35*D2R), Math.sin(35*D2R), 0], up:EZ, f:0, dn:200 };
+  ST.lines = [ mkLine(200, [[0,0,0],[3000,0,0]]), mkLine(100, [[1000,3000,0],[2800,3000,0]]) ];
+  ST.extra = [ { d:()=>CN.G.c[0]-CN.G.c[1]+.5, svg:()=>gateSVG({ c:CN.G.c, e:CN.G.e, dn:200, half:200, it:{ f:0 }, up:CN.G.up }) } ];
+  ST.marks = []; ST.labels = []; renderScene();
+}
+function cnPorts(){ const G = CN.G; return { va:V.sub(G.c,V.mul(G.e,200)), vb:V.add(G.c,V.mul(G.e,200)), pa:[0,0,0], pb:[3000,0,0], qa:[1000,3000,0], qb:[2800,3000,0] }; }
+function cnGray(except){ const p = cnPorts(); ST.marks = Object.entries(p).filter(([k])=>k!==except).map(([k,v])=>({ p:v, kind:'gray' })); }
+TOOLS.connect = { name:'2. Connect', steps: [
+ { t:'Two loose parts',
+   say:'Here are three loose parts: a two hundred millimetre pipe, a gate valve, and a smaller one hundred millimetre pipe. Nothing is connected. The Connect tool joins two parts face to face, centreline to centreline. You never move or turn anything by hand.',
+   run: async id => { cnInit(); await go(target([3000,0,0]), id, 0, 0, 700); await wait(900, id); } },
+ { t:'Start Connect',
+   say:'Click the Connect icon. A gray square appears at every port. The status bar tells you what to do: click the port of the part you want to move.',
+   run: async id => { await openTool(id, 'connect'); cnGray(); renderScene(); status('EVMech Connect: click the port of the part you want to MOVE (gray squares are ports).'); await wait(900, id); } },
+ { t:'Pick the port to move',
+   say:'Click the port of the part you want to move. We pick port A of the gate valve. It turns orange, and an arrow shows the direction it faces.',
+   run: async id => {
+     const p = cnPorts(); await go(target(p.va), id, 0, 0, 1100); await click(id);
+     cnGray('va'); ST.marks.push({ p:p.va, kind:'hover' }); ST.arrows = [ { a:p.va, b:V.add(p.va,V.mul(CN.G.e,-450)), col:'#e8770f' } ];
+     renderScene(); status('EVMech Connect: click the port to join TO (DN200). Left/Right arrow = roll 15 deg, or type roll angle. Esc = start over.'); await wait(900, id);
+   } },
+ { t:'Green means it fits',
+   say:'Move the mouse to the port you want to join. Over the small pipe the square turns red and the status bar says: size mismatch, use a reducer. Over the end of the big pipe it turns green. That is the one we want.',
+   run: async id => {
+     const p = cnPorts();
+     await go(target(p.qb), id, 0, 0, 1000); cnGray('va'); ST.marks.push({ p:p.va, kind:'hover' }); ST.marks.push({ p:p.qb, kind:'bad' }); renderScene();
+     status('CANNOT JOIN. Size mismatch: DN200 to DN100. Use a reducer.', 'bad'); await wait(1700, id);
+     await go(target(p.pb), id, 0, 0, 1000); cnGray('va'); ST.marks.push({ p:p.va, kind:'hover' }); ST.marks.push({ p:p.pb, kind:'ok' }); renderScene();
+     status('OK. Click to join. Left/Right arrow = roll 15 deg.', 'ok'); await wait(1300, id);
+   } },
+ { t:'Roll to line up the bolts',
+   say:'Before you click, you can roll the part around the pipe axis. Press the right arrow to turn it fifteen degrees, the left arrow to turn it back. Or type an angle and press Enter. Use this to line up the bolt holes.',
+   run: async id => {
+     vcb(true, 'Roll  0'); await key(['\u2192'], id);
+     await animate(500, 0, 15, v=>{ const r = v*D2R, ep = V.unit(V.cross(EZ,CN.G.e)); CN.G.up = V.add(V.mul(EZ,Math.cos(r)), V.mul(ep,Math.sin(r))); vcb(true,'Roll  '+Math.round(v)); renderScene(); }, id);
+     await wait(500, id); await key(['\u2190'], id);
+     await animate(500, 15, 0, v=>{ const r = v*D2R, ep = V.unit(V.cross(EZ,CN.G.e)); CN.G.up = V.add(V.mul(EZ,Math.cos(r)), V.mul(ep,Math.sin(r))); vcb(true,'Roll  '+Math.round(v)); renderScene(); }, id);
+     vcb(false);
+   } },
+ { t:'Click to join',
+   say:'Click. The valve moves and turns by itself, and its flange meets the pipe flange exactly. Press Control Z to undo it. After a join, the tool is ready for the next pair of ports.',
+   run: async id => {
+     const c0 = [4600,1800,0], c1 = [3200,0,0];
+     await click(id); ST.arrows = []; ST.marks = [];
+     await animate(1800, 0, 1, p=>{ const a = 35*(1-p)*D2R; CN.G.e = [Math.cos(a), Math.sin(a), 0]; CN.G.c = V.lerp(c0,c1,p); renderScene(); }, id);
+     CN.G.e = [1,0,0]; CN.G.c = c1; CN.G.up = EZ; cnGray(); renderScene(); status('Connected. Click the next port to move.', 'ok'); await wait(1200, id);
+   } },
+ { t:'What Connect checks',
+   say:'Connect checks the size and the end types. A different size needs a reducer, which you add with the Fitting tool. Flange to plain end needs an adapter. A different pressure class is allowed with a warning: the line is rated for the lower one.',
+   run: async id => {
+     status('CANNOT JOIN. Size mismatch: DN100 to DN150. Use a reducer.', 'bad'); await wait(1700, id);
+     status('CANNOT JOIN. End types do not fit: flange to plain. Use an adapter.', 'bad'); await wait(1700, id);
+     status('OK. Pressure class differs (PN16 / PN10). Line rating = PN10.', 'ok'); await wait(1500, id);
+   } }
+]};
+
+/* ================= Chapter 3: Valves (gate, butterfly, check, flap) and Open / Close ================= */
+const VA = {};
+function vaInit(){ hideAll(); resetState(); viewAt(.2, [0,0,160], 450, 150); VA.v = null; renderScene(); }
+function vaValve(vt, dn, extra, stub){
+  const key = { gate:'gate', bfly:'wafer', lug:'wafer', bflg:'bflg', check:'check' }[vt], h = DATA[dn][key]/2, t = h + (stub||0);
+  const L = mkLine(dn, [[-t,0,0],[t,0,0]], [Object.assign({ kind:'valve', vt, run:0, s:t, f:0 }, extra||{})]);
+  VA.v = L; ST.lines = [L]; return L;
+}
+async function vaOperate(id, ms, toOpen){
+  await animate(ms, toOpen?0:1, toOpen?1:0, v=>{ VA.v.items[0].f = v; renderScene(); }, id);
+}
+TOOLS.valves = { name:'3. Valves and Open / Close', steps: [
+ { t:'Gate valve',
+   say:'Click the Gate Valve icon. A small box asks for the size and the pressure class. Choose D N two hundred and P N sixteen, then press O K.',
+   run: async id => {
+     vaInit(); await openTool(id, 'gate');
+     showIB('EVMech Gate valve', [['DN (mm)','100','sel'],['PN (bar)','16','sel']]);
+     await ibFill(id, [[0,'200','pick']]); await ibOK(id);
+     status('Click to place the valve.');
+   } },
+ { t:'Place the valve',
+   say:'Click in the drawing to put the valve down. Its ports are ready for Connect or for the line tools. The handwheel is on top, so the valve is closed and the stem is down.',
+   run: async id => {
+     vaInit(); status('Click to place the valve.'); await go(target([0,0,0]), id, 0, 0, 900); await click(id);
+     vaValve('gate', 200); ST.marks = [ { p:[-200,0,0], kind:'port' }, { p:[200,0,0], kind:'port' } ]; renderScene(); status(''); await wait(1000, id);
+   } },
+ { t:'Open and close',
+   say:'Now click the Open and Close icon, then click the valve. The handwheel turns and the stem rises smoothly until the valve is fully open. Click it again and it closes.',
+   run: async id => {
+     vaInit(); vaValve('gate', 200); ST.marks = []; renderScene();
+     await openTool(id, 'operate'); status('EVMech: click a valve to open or close it (check / flap valves: flow / no flow).');
+     await go(target([0,0,260]), id, 0, 0, 900); await click(id); await vaOperate(id, 2600, true);
+     await wait(700, id); await click(id); await vaOperate(id, 2600, false);
+   } },
+ { t:'Right-click',
+   say:'You can also right-click any EVMech valve and choose Valve Open Close from the menu. The result is the same.',
+   run: async id => {
+     vaInit(); vaValve('gate', 200); renderScene();
+     await ctxPick(id, [0,0,260]); await vaOperate(id, 2400, true);
+   } },
+ { t:'Butterfly valve: lever',
+   say:'Click the Butterfly Valve icon. Choose the type, wafer, lug or flanged, then the size and the pressure class. Up to one hundred and fifty millimetres the valve has a lever. Open and Close turns the disc a quarter turn, and the lever follows.',
+   run: async id => {
+     vaInit(); await openTool(id, 'bfly');
+     showIB('EVMech Butterfly Valve', [['Type','Wafer','sel'],['DN (mm)','100','sel'],['PN (bar)','16','sel']]);
+     await ibFill(id, [[1,'100','pick']]); await ibOK(id);
+     viewAt(.55, [0,0,110], 450, 150); vaValve('bfly', 100, null, 220); renderScene();
+     await openTool(id, 'operate'); await go(target([0,0,100]), id, 0, 0, 800); await click(id); await vaOperate(id, 1800, true);
+   } },
+ { t:'Butterfly valve: gearbox',
+   say:'From two hundred millimetres the valve has a gearbox and a handwheel. This is a flanged valve of three hundred millimetres. The handwheel needs about twenty-three turns, so the model turns it many times while the disc moves a quarter turn.',
+   run: async id => {
+     vaInit(); await openTool(id, 'bfly');
+     showIB('EVMech Butterfly Valve', [['Type','Wafer','sel'],['DN (mm)','100','sel'],['PN (bar)','16','sel']]);
+     await ibFill(id, [[0,'Flanged','pick'],[1,'300','pick']]); await ibOK(id);
+     viewAt(.2, [0,0,250], 450, 150); vaValve('bflg', 300, null, 350); renderScene();
+     await openTool(id, 'operate'); await go(target([0,0,250]), id, 0, 0, 800); await click(id); await vaOperate(id, 3200, true);
+   } },
+ { t:'Swing check valve',
+   say:'Choose the Check and Flap Valve icon, then swing check. A check valve has no handwheel. The flow opens it and reverse flow closes it. The Open and Close tool shows both positions: flow, and no flow.',
+   run: async id => {
+     vaInit(); await openTool(id, 'check');
+     showIB('EVMech Check / Flap Valve', [['Type','Swing check (flanged)','sel'],['DN (mm)','100','sel'],['PN (bar)','16','sel']]);
+     await ibFill(id, [[1,'200','pick']]); await ibOK(id);
+     viewAt(.22, [0,0,200], 450, 150); vaValve('check', 200, { flow:false }, 350); renderScene();
+     await openTool(id, 'operate'); await go(target([0,0,300]), id, 0, 0, 800); await click(id);
+     VA.v.items[0].flow = true; await vaOperate(id, 2000, true); await wait(900, id);
+     await click(id); VA.v.items[0].flow = false; await vaOperate(id, 1600, false);
+   } },
+ { t:'Flap valve',
+   say:'The flap valve is for sewerage outfalls. It has only one port, a flange on one end, and the flap closes the free end. Water pushes the flap open forty-five degrees. Place it at the end of a line, and join it with Connect.',
+   run: async id => {
+     vaInit(); await openTool(id, 'check');
+     showIB('EVMech Check / Flap Valve', [['Type','Swing check (flanged)','sel'],['DN (mm)','100','sel'],['PN (bar)','16','sel']]);
+     await ibFill(id, [[0,'Flap valve (sewerage)','pick'],[1,'200','pick']]); await ibOK(id);
+     viewAt(.14, [-700,0,150], 450, 150);
+     const L = mkLine(200, [[-1700,0,0],[0,0,0]]); L.cap = { f:0, flow:false }; ST.lines = [L]; renderScene();
+     await wait(500, id); L.cap.flow = true; await animate(2200, 0, 1, v=>{ L.cap.f = v; renderScene(); }, id);
+     await wait(800, id); L.cap.flow = false; await animate(1600, 1, 0, v=>{ L.cap.f = v; renderScene(); }, id);
+   } },
+ { t:'Using the valves',
+   say:'Valves can be joined with Connect, inserted into a pipe with Add Valve, or chosen in the Valve Dialog, where you can also check the engineering numbers. The next chapters show each of them.',
+   run: async id => { await go('ic_vdialog', id, 0, 0, 800); pulse('ic_vdialog', true); await wait(900, id); pulse('ic_vdialog', false); await go('ic_addvalve', id, 0, 0, 600); pulse('ic_addvalve', true); await wait(900, id); pulse('ic_addvalve', false); } }
+]};
+
+/* ================= Chapter 4: Valve Dialog and engineering checks ================= */
+async function vdField(id, field, text, mode){
+  await go(field, id, 20, 0, 650); await click(id);
+  if(mode === 'type') await typeInto(field, text, id, 110); else { $(field).textContent = text; await wait(300, id); }
+}
+async function vdAnimPreview(id, ms){
+  await animate(ms, 0, 1, v=>{ VDS.f = v; vdPreview(); }, id); await wait(500, id); await animate(ms*.7, 1, 0, v=>{ VDS.f = v; vdPreview(); }, id);
+}
+async function vdScroll(id, to, ms){
+  const el = $('vtab'); await animLin(ms, el.scrollTop, to, v=>{ el.scrollTop = v; }, id);
+}
+function vdOpenFast(){ $('vdlg').style.display = 'block'; }
+TOOLS.vdialog = { name:'4. Valve Dialog', steps: [
+ { t:'Open the dialog',
+   say:'The Valve Dialog is the best way to choose a valve. Click its icon. One window gives you a catalogue, a live preview, and engineering checks for the valve you pick.',
+   run: async id => { resetScene(); await openTool(id, 'vdialog'); vdOpenFast(); await wait(1500, id); } },
+ { t:'Choose the type',
+   say:'The six cards are the valve types: gate, butterfly wafer, butterfly lug, butterfly flanged, swing check and flap valve. Each card says in one line what the valve is for. Click the gate valve card.',
+   run: async id => {
+     resetScene(); vdOpenFast();
+     for(const k of ['bfly_wafer','bfly_lug','bfly_flanged','check_swing','flap']){ await go('vc_'+k, id, 0, 0, 500); await wait(250, id); }
+     await go('vc_gate', id, 0, 0, 700); await click(id); vdPick('gate');
+   } },
+ { t:'Size and material',
+   say:'Choose the size, D N three hundred, the pressure class P N sixteen, and the body material. Ductile iron is the usual choice. The flow field fills itself with the flow that gives one and a half metres per second in that size.',
+   run: async id => {
+     resetScene(); vdOpenFast(); vdPick('gate');
+     await vdField(id, 'vd_dn', '300', 'pick'); await vdField(id, 'vd_pn', '16', 'pick'); await vdField(id, 'vd_mat', 'Ductile iron EN-GJS-400', 'pick');
+     $('vd_q').textContent = String(DATA.vd.q); await go('vd_q', id, 20, 0, 600); await wait(900, id);
+   } },
+ { t:'Operating conditions',
+   say:'Now enter how the valve will work. The working pressure is ten bar. The pipe upstream is eight hundred metres long, and the pressure wave speed is one thousand metres per second. Leave the closing time at zero and EVMech estimates it.',
+   run: async id => {
+     resetScene(); vdOpenFast(); vdPick('gate'); $('vd_dn').textContent = '300'; $('vd_q').textContent = String(DATA.vd.q);
+     await vdField(id, 'vd_p', '10', 'type'); await vdField(id, 'vd_len', '800', 'type'); await go('vd_wave', id, 20, 0, 500); await wait(500, id); await go('vd_tc', id, 20, 0, 500); await wait(600, id);
+   } },
+ { t:'The engineering table',
+   say:'The table updates as you type. Velocity is one point five metres per second. The head loss is under two centimetres. The flow coefficient K v is nine thousand two hundred and ninety-two. The end thrust of the pressure on the valve is seventy kilonewtons. Further down you find the operating force and the surge.',
+   run: async id => {
+     resetScene(); vdOpenFast(); vdPick('gate'); $('vd_dn').textContent = '300'; $('vd_q').textContent = String(DATA.vd.q); $('vd_p').textContent = '10'; $('vd_len').textContent = '800';
+     vdLoad('gate300'); await vdScroll(id, 0, 10); await wait(1500, id); await vdScroll(id, 130, 3500); await wait(800, id); await vdScroll(id, 330, 3500);
+   } },
+ { t:'Read the warnings',
+   say:'Colored warnings appear above the table. Here a red one says the handwheel needs four hundred and thirty-one newtons, more than one person can apply. For a gate valve of this size and pressure you need a gearbox or an actuator. The red dot in the table marks the same line.',
+   run: async id => {
+     resetScene(); vdOpenFast(); vdPick('gate'); $('vd_dn').textContent = '300'; $('vd_q').textContent = String(DATA.vd.q); $('vd_p').textContent = '10'; $('vd_len').textContent = '800';
+     vdLoad('gate300'); await go('vd_warn', id, 0, 0, 900); $('vd_warn').firstChild.style.outline = '3px solid #ff5a36'; await wait(2200, id); $('vd_warn').firstChild.style.outline = '';
+   } },
+ { t:'Try a butterfly valve',
+   say:'Click the flanged butterfly card. The same size now has a gearbox, so the force at the handwheel is only thirty-eight newtons, and the dialog says no warnings. It is also shorter and lighter, but its head loss is higher.',
+   run: async id => {
+     resetScene(); vdOpenFast(); $('vd_dn').textContent = '300'; $('vd_q').textContent = String(DATA.vd.q); $('vd_p').textContent = '10'; $('vd_len').textContent = '800';
+     await go('vc_bfly_flanged', id, 0, 0, 800); await click(id); vdPick('bfly_flanged'); vdLoad('bflg300'); await vdScroll(id, 0, 10);
+     await wait(1200, id); await vdScroll(id, 240, 3000);
+   } },
+ { t:'Check the surge',
+   say:'Now the swing check card. A check valve closes very fast when the flow reverses, so the surge is large. The pressure rise is fifteen bar, and the peak, twenty-five bar, is above the sixteen bar rating. The red warning tells you to close slower, add surge protection, or raise the P N.',
+   run: async id => {
+     resetScene(); vdOpenFast(); $('vd_dn').textContent = '300'; $('vd_q').textContent = String(DATA.vd.q); $('vd_p').textContent = '10'; $('vd_len').textContent = '800';
+     await go('vc_check_swing', id, 0, 0, 800); await click(id); vdPick('check_swing'); vdLoad('check300'); await vdScroll(id, 330, 10);
+     $('vd_warn').firstChild.style.outline = '3px solid #ff5a36'; await wait(2600, id);
+   } },
+ { t:'Live preview',
+   say:'The preview shows how the chosen valve moves. Press Pause and drag the slider to stop it anywhere. This is a quick way to explain a valve to a colleague or a client.',
+   run: async id => {
+     resetScene(); vdOpenFast(); $('vd_dn').textContent = '300'; vdPick('check_swing'); vdLoad('check300');
+     await go('vpv', id, 0, 0, 800); await vdAnimPreview(id, 2200);
+     await go('vd_pause', id, 0, 0, 600); await click(id); await go('vd_k', id, 0, 0, 600); await animate(1500, 0, .55, v=>{ VDS.f = v; vdPreview(); }, id);
+   } },
+ { t:'Place the valve',
+   say:'When you are happy, click Place valve in model. The dialog closes, and you click in the drawing to put the valve down. The flap valve works the same way, and the dialog is also where you place it at the end of a line.',
+   run: async id => {
+     resetScene(); vdOpenFast(); vdPick('gate'); $('vd_dn').textContent = '300';
+     await go('vd_place', id, 0, 0, 900); await click(id); $('vdlg').style.display = 'none';
+     viewAt(.13, [0,0,200], 450, 150); ST.lines = [ mkLine(300, [[-250,0,0],[250,0,0]], [{ kind:'valve', vt:'gate', run:0, s:250, f:0 }]) ]; renderScene();
+     status('Click to place the valve.'); await go(target([0,0,0]), id, 0, 0, 900); await click(id); status('');
+   } }
+]};
+
+/* ================= Chapter 5: Pipe and Pipe Route ================= */
+const RT = {};
+RT.P = [[0,0,0],[6000,0,0],[6000,4000,0],[6000,4000,2000],[6000-1768,4000,2000+1768]];
+function rtView(){ fitView([...RT.P, [4232,4000,4100], [6000,0,-200]]); }
+function rtInit(){ hideAll(); resetState(); rtView(); renderScene(); }
+function rtPrev(pts, ok, dash){ ST.prev = { pts, ok, dash }; renderScene(); }
+function rtDots(n){ ST.marks = RT.P.slice(0,n).map(p=>({ p, kind:'dot', col:'#25b45a' })); }
+async function rtMove(id, from, to, ms, base, okFn){
+  const pts0 = base || [];
+  await Promise.all([
+    go(target(to), id, 0, 0, ms),
+    animLin(ms, 0, 1, t=>{ const p = V.lerp(from,to,t); rtPrev([...pts0, p], okFn?okFn(t):true, true); }, id)
+  ]);
+}
+TOOLS.route = { name:'5. Pipe and Pipe Route', steps: [
+ { t:'EVMech Pipe: one straight pipe',
+   say:'Click the Pipe icon for one straight pipe. Choose the size, the pressure class, the length in millimetres, and the ends: flanged or plain. Click in the drawing to place it. The pipe has two ports, A at the start and B at the end.',
+   run: async id => {
+     rtInit(); viewAt(.08, [1500,0,200], 450, 150); renderScene(); await openTool(id, 'pipe');
+     showIB('EVMech Pipe', [['DN (mm)','100','sel'],['PN (bar)','16','sel'],['Length (mm)','3000','type'],['Ends','Flanged','sel']]);
+     await ibFill(id, [[0,'200','pick']]); await ibOK(id);
+     status('Click to place the pipe.'); await go(target([1500,0,0]), id, 0, 0, 900); await click(id);
+     ST.lines = [ mkLine(200, [[0,0,0],[3000,0,0]]) ]; ST.marks = [ { p:[0,0,0], kind:'port' }, { p:[3000,0,0], kind:'port' } ];
+     ST.labels = [ { p:[0,0,0], t:'Port A', dx:-58, dy:22 }, { p:[3000,0,0], t:'Port B', dx:10, dy:22 } ]; renderScene(); status(''); await wait(1200, id);
+   } },
+ { t:'Start Pipe Route',
+   say:'To draw a whole line, click the Pipe Route icon. Choose the size and the pressure class. Pipe Route draws flanged pipe. The status bar asks for the start point.',
+   run: async id => {
+     rtInit(); await openTool(id, 'route');
+     showIB('EVMech Pipe Route (flanged)', [['DN (mm)','100','sel'],['PN (bar)','16','sel']]);
+     await ibFill(id, [[0,'200','pick']]); await ibOK(id);
+     status('EVMech Pipe DN200 PN16: click the start point (or an open port). Arrow keys lock X / Y / Z.');
+     await go(target(RT.P[0]), id, 0, 0, 900); await wait(500, id);
+   } },
+ { t:'The first segment',
+   say:'Click the start point. Move the mouse along the first direction, and a green line shows where the pipe will go. Click the second point. Nothing is built yet: you only draw the centreline, the middle of the pipe.',
+   run: async id => {
+     rtInit(); await go(target(RT.P[0]), id, 0, 0, 700); await click(id); rtDots(1); renderScene();
+     await rtMove(id, RT.P[0], RT.P[1], 1700); await click(id); rtDots(2); rtPrev([RT.P[0],RT.P[1]], true, false);
+     status('EVMech Pipe DN200 PN16: click the next point. Bends: 90 or 45 deg. Enter or double-click = finish, Backspace = undo point, Esc = cancel.');
+   } },
+ { t:'A 90 degree bend',
+   say:'Now move sideways and click. At every bend EVMech will add an elbow, and it cuts the straight pipes shorter by exactly the length of the elbow. For a two hundred millimetre pipe each elbow takes three hundred and forty-five millimetres from each side.',
+   run: async id => {
+     rtInit(); rtDots(2); rtPrev([RT.P[0],RT.P[1]], true, false);
+     await rtMove(id, RT.P[1], RT.P[2], 1700, [RT.P[0],RT.P[1]]); await click(id); rtDots(3); rtPrev(RT.P.slice(0,3), true, false);
+     ST.labels = [ { p:RT.P[1], t:'90 deg: elbow added automatically', dx:12, dy:26 } ]; renderScene(); await wait(900, id);
+   } },
+ { t:'Lock an axis, type a length',
+   say:'Press the up arrow. The movement locks to the blue axis, straight up. Now type the length, two thousand, and press Enter. The point is placed exactly two thousand millimetres above the last one. The right arrow locks the red axis, and the left arrow the green axis.',
+   run: async id => {
+     rtInit(); rtDots(3); rtPrev(RT.P.slice(0,3), true, false);
+     await key(['\u2191'], id); status('Locked to Z. EVMech Pipe DN200 PN16: click the next point. Bends: 90 or 45 deg.');
+     await rtMove(id, RT.P[2], V.add(RT.P[2],[0,0,1200]), 1000, RT.P.slice(0,3));
+     vcb(true, ''); await typeInto('vcbv', '2000', id, 160); await wait(400, id); await key(['Enter'], id); vcb(false);
+     rtDots(4); rtPrev(RT.P.slice(0,4), true, false); status('');
+   } },
+ { t:'Only 90 and 45 degrees',
+   say:'Only straight, forty-five and ninety degree bends are allowed. A direction twenty degrees off turns red, and the status bar says why. Within five degrees of an allowed angle the line snaps to it. Here a forty-five degree bend is green, so we click.',
+   run: async id => {
+     rtInit(); rtDots(4); rtPrev(RT.P.slice(0,4), true, false);
+     const base = RT.P.slice(0,4), a = RT.P[3], len = 2500, dirAt = deg => { const r = deg*D2R; return V.add(V.mul([0,0,1],Math.cos(r)), V.mul([-1,0,0],Math.sin(r))); };
+     await go(target(V.add(a, V.mul(dirAt(20),len))), id, 0, 0, 1000); rtPrev([...base, V.add(a,V.mul(dirAt(20),len))], false, true);
+     status('Angle 20.0 deg: only 0, 45 and 90 deg bends are available.', 'bad'); await wait(1900, id);
+     await go(target(RT.P[4]), id, 0, 0, 1000); rtPrev([...base, RT.P[4]], true, true); status('', ''); await wait(600, id);
+     await click(id); rtDots(5); rtPrev(RT.P, true, false);
+     ST.labels = [ { p:RT.P[3], t:'45 deg bend', dx:12, dy:26 } ]; renderScene(); await wait(900, id);
+   } },
+ { t:'Length rules',
+   say:'The tool also checks the lengths. Each elbow needs its own room, so a segment between two elbows must be at least twice the elbow length, six hundred and ninety millimetres here. A point that is too close turns red, and the message tells you the length you need.',
+   run: async id => {
+     rtInit(); viewAt(.06, [5500,300,0], 450, 150); const bad = [ [3000,0,0],[6000,0,0],[6000,300,0],[5000,300,0] ];
+     ST.labels = []; await go(target(bad[3]), id, 0, 0, 900);
+     rtPrev(bad, false, false); ST.marks = bad.slice(0,3).map(p=>({ p, kind:'dot', col:'#e04545' })); renderScene();
+     status('Segment 2 is 300 mm: too short for its elbows (needs at least 690 mm).', 'bad'); await wait(2800, id);
+   } },
+ { t:'Press Enter to build',
+   say:'Press Enter or double-click to finish. All pipes and elbows are created in one step, with every flange face to face. The status bar reports the totals. One Control Z removes the whole line. Press Escape to cancel a line you are still drawing.',
+   run: async id => {
+     rtInit(); rtDots(5); rtPrev(RT.P, true, false); await key(['Enter'], id);
+     const L = mkLine(200, RT.P); L.a = 0; ST.prev = null; ST.marks = []; ST.lines = [L]; renderScene();
+     await animate(900, 0, 1, v=>{ L.a = v; renderScene(); }, id);
+     const lay = layout(L), m = lay.pipes.reduce((s,p)=>s+V.len(V.sub(p.b,p.a)),0)/1000;
+     status(`EVMech: line created: ${m.toFixed(3)} m pipe, 2 x 90 deg and 1 x 45 deg elbows.`, 'ok');
+     ST.marks = [ { p:RT.P[0], kind:'port' }, { p:RT.P[4], kind:'port' } ]; renderScene(); await wait(1200, id);
+     await key(['Ctrl','Z'], id); L.hide = true; ST.marks = []; renderScene(); await wait(900, id); L.hide = false; ST.marks = [ { p:RT.P[0], kind:'port' }, { p:RT.P[4], kind:'port' } ]; renderScene();
+   } },
+ { t:'Continue from an open port',
+   say:'The blue squares are open ports, the ends of the line. Start Pipe Route on one of them to continue the line. The new pipe leaves the flange straight, and its size must match the port. To change the size, use a reducer, as shown in the next chapters.',
+   run: async id => {
+     rtInit(); const L = mkLine(200, RT.P); ST.lines = [L]; ST.marks = [ { p:RT.P[0], kind:'port' }, { p:RT.P[4], kind:'port' } ]; renderScene();
+     await openTool(id, 'route'); showIB('EVMech Pipe Route (flanged)', [['DN (mm)','200','sel'],['PN (bar)','16','sel']]); await wait(500, id); await ibOK(id);
+     await go(target(RT.P[4]), id, 0, 0, 1000); ST.marks = [ { p:RT.P[0], kind:'port' }, { p:RT.P[4], kind:'hover' } ]; renderScene();
+     status('Open port: DN200 PN16 flange. Click to continue this line.'); await wait(1200, id); await click(id);
+     const e = V.unit(V.sub(RT.P[4],RT.P[3])), to = V.add(RT.P[4], V.mul(e,1800));
+     await Promise.all([ go(target(to), id, 0, 0, 1500), animLin(1500, 0, 1, t=>{ rtPrev([RT.P[4], V.lerp(RT.P[4],to,t)], true, true); }, id) ]);
+     status('The new pipe continues straight out of the port.', 'ok'); await wait(1400, id);
+   } }
+]};
+
+/* ================= Chapter 6: Tees and reducers ================= */
+const FT = {};
+function ftInit(){ hideAll(); resetState(); fitView([[0,0,0],[8600,0,0],[3000,1600,2400],[3000,0,-300]]); FT.L = mkLine(200, [[0,0,0],[6000,0,0]]); ST.lines = [FT.L]; renderScene(); }
+function ftTee(dir){ FT.L.items = [{ kind:'tee', run:0, s:3000, dn2:100, dir:dir||'Up' }]; }
+function ftBranch(){ const lay = layout(FT.L); const tee = lay.items.find(i=>i.it.kind==='tee'); return { tee, c:teeC(tee) }; }
+TOOLS.fitting = { name:'6. Tees and reducers', steps: [
+ { t:'The Fitting tool',
+   say:'Tees and reducers come from the Fitting tool. Click its icon. Choose the fitting, the size, and for a tee the direction of the branch. For a tee, the size is the branch size. It cannot be bigger than the pipe. Here: a tee with a one hundred millimetre branch going up.',
+   run: async id => {
+     ftInit(); await openTool(id, 'fitting');
+     showIB('EVMech Fitting', [['Fitting','Tee','sel'],['Size DN (tee: branch, reducer: outlet)','100','sel'],['Branch direction (tee)','Up','sel']]);
+     await ibFill(id, [[0,'Tee','pick'],[1,'100','pick'],[2,'Up','pick']]); await ibOK(id);
+     status('EVMech Tee DN100 branch Up: click an open port, or a point on a straight pipe. Esc = stop.');
+   } },
+ { t:'Put a tee in a pipe',
+   say:'Move over a straight pipe. The status bar shows the distance from end A. Click, and the pipe is cut automatically. The tee goes in, and both pipe pieces keep their length minus half the tee. One Control Z undoes the tee and the cut together.',
+   run: async id => {
+     ftInit(); status('EVMech Tee DN100 branch Up: click an open port, or a point on a straight pipe. Esc = stop.');
+     await go(target([3000,0,0]), id, 0, 0, 1100); ST.marks = [ { p:[3000,0,0], kind:'cross' } ]; renderScene();
+     status('EVMech Tee DN100 branch Up: insert here, 3000 mm from end A of this DN200 pipe (click). Esc = stop.'); await wait(1300, id); await click(id);
+     ST.marks = []; ftTee('Up'); renderScene();
+     const lay = layout(FT.L); ST.labels = [ { p:lay.pipes[0].a, t:`Pipe piece ${lay.pipes[0].b[0].toFixed(0)} mm`, dx:60, dy:-22 }, { p:lay.pipes[1].b, t:`Pipe piece ${(6000-lay.pipes[1].a[0]).toFixed(0)} mm`, dx:-170, dy:30 } ];
+     renderScene(); status('Tee placed.', 'ok'); await wait(1500, id);
+   } },
+ { t:'Branch direction',
+   say:'The branch can go up, down, left or right. Left and right are seen looking along the flow, from end A to end B of the pipe. The tee is created already turned the way you chose, so the branch flange is ready for the next pipe.',
+   run: async id => {
+     ftInit(); ftTee('Up'); renderScene();
+     for(const d of ['Left','Down','Right','Up']){ FT.L.items[0].dir = d; ST.labels = [ { p:ftBranch().c, t:'Branch: '+d, dx:14, dy:-6 } ]; renderScene(); await wait(1500, id); }
+   } },
+ { t:'Continue the branch',
+   say:'The branch has its own open port, the blue square. Start Pipe Route there, with the branch size, one hundred millimetres. The first leg leaves the tee straight. Here we go up two metres, and then turn along the green axis.',
+   run: async id => {
+     ftInit(); ftTee('Up'); const b = ftBranch(); ST.marks = [ { p:b.c, kind:'port' } ]; renderScene();
+     await openTool(id, 'route'); showIB('EVMech Pipe Route (flanged)', [['DN (mm)','200','sel'],['PN (bar)','16','sel']]); await ibFill(id, [[0,'100','pick']]); await ibOK(id);
+     await go(target(b.c), id, 0, 0, 900); await click(id); ST.marks = [ { p:b.c, kind:'hover' } ];
+     const p1 = V.add(b.c,[0,0,2000]), p2 = V.add(p1,[0,1500,0]);
+     await Promise.all([ go(target(p1), id, 0, 0, 1200), animLin(1200, 0, 1, t=>{ rtPrev([b.c, V.lerp(b.c,p1,t)], true, true); }, id) ]); await click(id);
+     await Promise.all([ go(target(p2), id, 0, 0, 1200), animLin(1200, 0, 1, t=>{ rtPrev([b.c, p1, V.lerp(p1,p2,t)], true, true); }, id) ]); await click(id);
+     await key(['Enter'], id); ST.prev = null; ST.marks = []; const B = mkLine(100, [b.c,p1,p2]); B.a = 0; ST.lines.push(B); renderScene();
+     await animate(800, 0, 1, v=>{ B.a = v; renderScene(); }, id); status('EVMech: line created.', 'ok');
+   } },
+ { t:'Reducer at an open port',
+   say:'A reducer changes the pipe size. Choose Reducer in the Fitting tool and the size you want, here one hundred and fifty millimetres. Click an open port at the end of the line. The reducer attaches there, and the new open port has the new size.',
+   run: async id => {
+     ftInit(); ftTee('Up'); ST.marks = [ { p:[6000,0,0], kind:'port' } ]; renderScene();
+     await openTool(id, 'fitting');
+     showIB('EVMech Fitting', [['Fitting','Tee','sel'],['Size DN (tee: branch, reducer: outlet)','100','sel'],['Branch direction (tee)','Up','sel']]);
+     await ibFill(id, [[0,'Reducer','pick'],[1,'150','pick']]); await ibOK(id);
+     status('EVMech Reducer to DN150: click an open port. Esc = stop.');
+     await go(target([6000,0,0]), id, 0, 0, 1100); ST.marks = [ { p:[6000,0,0], kind:'hover' } ]; renderScene(); status('open port DN200 PN16: click to attach'); await wait(900, id); await click(id);
+     FT.L.pts[1] = [6200,0,0]; FT.L.items.push({ kind:'reducer', run:0, s:6100, dn2:150 }); renderScene();
+     ST.marks = [ { p:[6200,0,0], kind:'port' } ]; ST.labels = [ { p:[6200,0,0], t:'Open port: DN150', dx:12, dy:26 } ]; renderScene(); status('Reducer placed.', 'ok'); await wait(1300, id);
+   } },
+ { t:'Continue at the new size',
+   say:'Start Pipe Route on the new port. Its size must match, so choose one hundred and fifty. Every part that follows is one hundred and fifty millimetres. Use a reducer the other way round to go back up in size: the tool turns the same part around.',
+   run: async id => {
+     ftInit(); ftTee('Up'); FT.L.pts[1] = [6200,0,0]; FT.L.items.push({ kind:'reducer', run:0, s:6100, dn2:150 }); ST.marks = [ { p:[6200,0,0], kind:'port' } ]; renderScene();
+     await openTool(id, 'route'); showIB('EVMech Pipe Route (flanged)', [['DN (mm)','200','sel'],['PN (bar)','16','sel']]); await ibFill(id, [[0,'150','pick']]); await ibOK(id);
+     const to = [8600,0,0]; await go(target([6200,0,0]), id, 0, 0, 900); await click(id);
+     await Promise.all([ go(target(to), id, 0, 0, 1500), animLin(1500, 0, 1, t=>{ rtPrev([[6200,0,0], V.lerp([6200,0,0],to,t)], true, true); }, id) ]); await click(id); await key(['Enter'], id);
+     ST.prev = null; ST.marks = []; const C = mkLine(150, [[6200,0,0],to]); C.a = 0; ST.lines.push(C); renderScene(); await animate(800, 0, 1, v=>{ C.a = v; renderScene(); }, id);
+   } },
+ { t:'Rules for fittings',
+   say:'A few rules. The branch of a tee cannot be larger than the pipe. A reducer needs two different sizes. Fittings attach to flanged ports and to straight pipes only. If the pipe pieces left would be too short, the tool refuses and tells you how much room is missing.',
+   run: async id => {
+     ftInit(); status('Branch DN300 is larger than the run DN200: choose a branch of the same size or smaller.', 'bad'); await wait(1800, id);
+     status('A reducer needs a different size from the pipe it joins.', 'bad'); await wait(1800, id);
+     status('Fittings attach to flanged ports only (this port is plain).', 'bad'); await wait(1800, id);
+   } }
+]};
+
+/* ================= Chapter 7: Add Valve on a pipe ================= */
+const AV = {};
+function avInit(){ hideAll(); resetState(); fitView([[0,0,0],[3500,0,0],[1700,0,1100]], 760, 250, 450, 150, .2); AV.L = mkLine(200, [[0,0,0],[3200,0,0]]); ST.lines = [AV.L]; renderScene(); }
+function avGate(){ AV.L.items = [{ kind:'valve', vt:'gate', run:0, s:1000, f:0 }]; }
+function avCheck(){ AV.L.items.push({ kind:'valve', vt:'check', run:0, s:2200, f:1, flow:true, rev:true }); }
+const AV_MSG = 'EVMech Gate valve, stem Up: click an open port, or a point on a straight pipe. Esc = stop.';
+TOOLS.addv = { name:'7. Add Valve on a pipe', steps: [
+ { t:'The Add Valve tool',
+   say:'Add Valve puts a valve into a line without cutting or measuring. Click its icon. Choose the valve type, the direction of the stem, and the flow. The valve size and the pressure class follow the pipe you click.',
+   run: async id => {
+     avInit(); await openTool(id, 'addvalve');
+     showIB('EVMech Add Valve', [['Valve type','Gate valve','sel'],['Stem direction','Up','sel'],['Flow','With pipe','sel']]);
+     await ibFill(id, [[0,'Gate valve','pick'],[1,'Up','pick'],[2,'With pipe','pick']]); await ibOK(id); status(AV_MSG);
+   } },
+ { t:'Click the pipe',
+   say:'Move over a straight pipe. The status bar shows the distance from end A. Click. The pipe is cut to the length of the valve, the valve goes in, and both pipe pieces keep exactly the right length. One Control Z undoes the valve and the cut together.',
+   run: async id => {
+     avInit(); status(AV_MSG); await go(target([1000,0,0]), id, 0, 0, 1200); ST.marks = [ { p:[1000,0,0], kind:'cross' } ]; renderScene();
+     status('EVMech Gate valve, stem Up: insert here, 1000 mm from end A of this DN200 pipe (click). Esc = stop.'); await wait(1300, id); await click(id);
+     ST.marks = []; avGate(); renderScene();
+     const lay = layout(AV.L); ST.labels = [ { p:lay.pipes[0].b, t:`${lay.pipes[0].b[0].toFixed(0)} mm`, dx:-50, dy:30 }, { p:lay.pipes[1].a, t:`${(3200-lay.pipes[1].a[0]).toFixed(0)} mm`, dx:20, dy:30 } ];
+     renderScene(); status('Gate valve placed.', 'ok'); await wait(1400, id);
+   } },
+ { t:'Stem direction and flow',
+   say:'The stem can point up, down, left or right, seen along the flow. For a check valve, the flow option matters. With pipe means the valve flows from end A to end B of the pipe. Reverse turns the valve round, so the disc opens the other way. The blue arrows show the flow.',
+   run: async id => {
+     avInit(); avGate(); renderScene(); await openTool(id, 'addvalve');
+     showIB('EVMech Add Valve', [['Valve type','Gate valve','sel'],['Stem direction','Up','sel'],['Flow','With pipe','sel']]);
+     await ibFill(id, [[0,'Swing check','pick'],[2,'Reverse','pick']]); await ibOK(id);
+     await go(target([2200,0,0]), id, 0, 0, 1200); ST.marks = [ { p:[2200,0,0], kind:'cross' } ]; renderScene(); status('EVMech Swing check, stem Up: insert here, 2200 mm from end A of this DN200 pipe (click). Esc = stop.'); await wait(1000, id); await click(id);
+     ST.marks = []; avCheck(); ST.labels = [ { p:[2200,0,0], t:'Flow: reverse', dx:-30, dy:-70, col:'#1f7fd1' } ]; renderScene(); status('Swing check placed.', 'ok'); await wait(1500, id);
+   } },
+ { t:'At the end of a line',
+   say:'Click an open port, the blue square at the end of a line, and the valve is attached there. Here a flanged butterfly valve goes on the end of the pipe. The valve takes its size from the port.',
+   run: async id => {
+     avInit(); avGate(); avCheck(); ST.marks = [ { p:[3200,0,0], kind:'port' } ]; renderScene();
+     await openTool(id, 'addvalve');
+     showIB('EVMech Add Valve', [['Valve type','Gate valve','sel'],['Stem direction','Up','sel'],['Flow','With pipe','sel']]);
+     await ibFill(id, [[0,'Butterfly (flanged)','pick']]); await ibOK(id);
+     await go(target([3200,0,0]), id, 0, 0, 1100); ST.marks = [ { p:[3200,0,0], kind:'hover' } ]; renderScene(); status('open port DN200 PN16: click to attach'); await wait(900, id); await click(id);
+     AV.L.pts[1] = [3352,0,0]; AV.L.items.push({ kind:'valve', vt:'bflg', run:0, s:3276, f:0 }); ST.marks = [ { p:[3352,0,0], kind:'port' } ]; renderScene(); status('Valve attached.', 'ok'); await wait(1200, id);
+   } },
+ { t:'Room for the valve',
+   say:'The valve needs room, and the pipe pieces that are left must be zero or at least the minimum pipe length. Click too close to the end of the pipe, and a message tells you. Move the valve further along the pipe and click again.',
+   run: async id => {
+     avInit(); status(AV_MSG); await go(target([300,0,0]), id, 0, 0, 1200); ST.marks = [ { p:[300,0,0], kind:'bad' } ]; renderScene(); await wait(700, id); await click(id);
+     msgbox('Too close to the start (A) end of the pipe: the fitting needs 400 mm of room and the pipe piece left must be 0 or at least 100 mm.'); await wait(3200, id);
+   } },
+ { t:'Flap valve and undo',
+   say:'The flap valve is not in this list, because it has only one port. Place it at the end of a line from the Valve Dialog. And remember: one Control Z removes the last valve and gives the pipe back in one piece.',
+   run: async id => {
+     avInit(); avGate(); avCheck(); ST.labels = []; renderScene(); await wait(900, id);
+     await key(['Ctrl','Z'], id); AV.L.items.pop(); renderScene(); status('One undo: the swing check is gone and the pipe is whole again.', 'ok'); await wait(1500, id);
+   } }
+]};
+
+/* ================= Chapter 8: Edit Line ================= */
+const ED = {};
+function edInit(){
+  hideAll(); resetState(); fitView([[0,0,0],[6500,0,0],[6500,4000,0],[9400,2800,0],[3000,0,700]]);
+  ED.L = mkLine(200, [[0,0,0],[5000,0,0],[5000,4000,0]], [{ kind:'valve', vt:'gate', run:0, s:2000, f:0 }]); ST.lines = [ED.L]; renderScene();
+}
+function edDots(){ ST.marks = ED.L.pts.map(p=>({ p, kind:'dot' })); }
+function bendMsg(pts){
+  for(let k=1;k<pts.length-1;k++){
+    const a = Math.acos(Math.max(-1,Math.min(1,V.dot(V.unit(V.sub(pts[k],pts[k-1])),V.unit(V.sub(pts[k+1],pts[k])))))) / D2R;
+    if(Math.abs(a-90) > .5 && Math.abs(a-45) > .5 && a > .5) return `The bend at (${pts[k].map(Math.round).join(', ')}) would be ${a.toFixed(1)} deg: only 90 and 45 deg elbows are available.`;
+  }
+  return '';
+}
+function edShift(pts, which, d){ return pts.map((p,i)=> which.includes(i) ? V.add(p,d) : p); }
+const ED_MOVE = 'click the new position (arrow keys lock an axis, type a length or dx,dy,dz). Esc = cancel.';
+TOOLS.edit = { name:'8. Edit Line', steps: [
+ { t:'The Edit Line tool',
+   say:'Edit Line changes a finished line. Everything connected follows: pipes are cut to the new length, elbows are replaced, and valves, tees and reducers are carried along. Click the icon and choose what to move: a point, or a whole run. We choose run.',
+   run: async id => {
+     edInit(); await openTool(id, 'edit'); showIB('EVMech Edit Line', [['What to move','Point','sel']]);
+     await ibFill(id, [[0,'Run','pick']]); await ibOK(id); edDots(); renderScene();
+     status('EVMech Edit Line (run): click a straight pipe, then the new position of the whole run.');
+   } },
+ { t:'Pick a run',
+   say:'The orange dots are the points of the line: the elbow corner and the free ends. Move over a straight pipe and the whole run lights up in red. Click it. Now you decide where this run should go.',
+   run: async id => {
+     edInit(); edDots(); renderScene(); status('EVMech Edit Line (run): click a straight pipe, then the new position of the whole run.');
+     await go(target([5000,2000,0]), id, 0, 0, 1300); rtPrev([[5000,0,0],[5000,4000,0]], false, false);
+     await wait(900, id); await click(id); ST.prev = null; ST.marks = ED.L.pts.map(p=>({ p, kind:'dot' })); renderScene(); status(ED_MOVE);
+   } },
+ { t:'Move the run',
+   say:'Press the right arrow to lock the red axis, and move the mouse. The new centreline is green, so the move is allowed. The distance is shown at the bottom right. Click. The elbow moves, the first run stretches, and the gate valve keeps its distance from the end that did not move.',
+   run: async id => {
+     edInit(); ST.marks = ED.L.pts.map(p=>({ p, kind:'dot' })); renderScene();
+     await key(['\u2192'], id); status('Locked to X. '+ED_MOVE); const P = ED.L.pts.map(p=>p.slice());
+     await Promise.all([ go(target([6500,2000,0]), id, 0, 0, 2000), animLin(2000, 0, 1500, d=>{ vcb(true, Math.round(d)+' mm'); rtPrev(edShift(P,[1,2],[d,0,0]), true, false); }, id) ]);
+     await click(id); vcb(false); ST.prev = null; ST.marks = [];
+     await animate(900, 0, 1500, d=>{ ED.L.pts = edShift(P,[1,2],[d,0,0]); renderScene(); }, id);
+     ST.labels = [ { p:[2000,0,320], t:'Valve: still 2000 mm from the fixed end', dx:-160, dy:-40 }, { p:[6500,0,0], t:'Elbow moved', dx:14, dy:24 } ]; edDots(); renderScene(); status('EVMech: line edited (2 runs re-laid).', 'ok'); await wait(1400, id);
+   } },
+ { t:'Bends are protected',
+   say:'Now the point mode. Moving only the elbow sideways would bend the line to eighty-four degrees, which is not a standard elbow. The preview turns red, the status bar explains, and the click does nothing. To move a corner of a rectangular line, move the whole run instead.',
+   run: async id => {
+     edInit(); ED.L.pts = edShift(ED.L.pts,[1,2],[1500,0,0]); edDots(); renderScene(); await openTool(id, 'edit'); showIB('EVMech Edit Line', [['What to move','Run','sel']]);
+     await ibFill(id, [[0,'Point','pick']]); await ibOK(id);
+     await go(target(ED.L.pts[1]), id, 0, 0, 1000); ST.marks[1] = { p:ED.L.pts[1], kind:'hover' }; renderScene(); await click(id);
+     const P = ED.L.pts.map(p=>p.slice()), to = V.add(P[1],[0,700,0]);
+     await Promise.all([ go(target(to), id, 0, 0, 1500), animLin(1500, 0, 1, t=>{ rtPrev(edShift(P,[1],V.mul([0,700,0],t)), t < .02, false); }, id) ]);
+     rtPrev(edShift(P,[1],[0,700,0]), false, false); status(bendMsg(edShift(P,[1],[0,700,0])), 'bad'); await wait(2600, id);
+     ST.prev = null; renderScene(); status('');
+   } },
+ { t:'Change a bend to 45 degrees',
+   say:'A bend can change from ninety to forty-five degrees. Pick the free end and swing it round. Only the allowed angles are green. At forty-five degrees we click, and EVMech replaces the elbow with a forty-five degree elbow and re-cuts both pipes.',
+   run: async id => {
+     edInit(); ED.L.pts = edShift(ED.L.pts,[1,2],[1500,0,0]); edDots(); renderScene(); await openTool(id, 'edit'); showIB('EVMech Edit Line', [['What to move','Run','sel']]);
+     await ibFill(id, [[0,'Point','pick']]); await ibOK(id);
+     await go(target(ED.L.pts[2]), id, 0, 0, 1000); ST.marks[2] = { p:ED.L.pts[2], kind:'hover' }; renderScene(); await click(id);
+     const P = ED.L.pts.map(p=>p.slice()), el = P[1], endAt = deg => V.add(el, [4000*Math.cos(deg*D2R), 4000*Math.sin(deg*D2R), 0]);
+     ST.marks = [];
+     await Promise.all([ go(target(endAt(45)), id, 0, 0, 2400), animLin(2400, 90, 45, deg=>{ const ok = Math.abs(deg-45) < 2 || Math.abs(deg-90) < 2; rtPrev([P[0],el,endAt(deg)], ok, false); }, id) ]);
+     await click(id); ST.prev = null; ED.L.pts = [P[0], el, endAt(45)]; edDots(); ST.labels = [ { p:el, t:'45 deg elbow', dx:12, dy:26 } ]; renderScene();
+     status('EVMech: line edited (2 runs re-laid).', 'ok'); await wait(1500, id);
+   } },
+ { t:'Tees and branches follow',
+   say:'A branch follows its tee. Here we lift the whole main run by five hundred millimetres. Lock the blue axis, type five hundred and press Enter. The tee rises, the branch starts higher, and the branch pipe is five hundred millimetres shorter. The bend of the branch is untouched.',
+   run: async id => {
+     hideAll(); resetState(); fitView([[0,0,0],[6000,0,0],[3000,1500,2800],[3000,0,-200]]);
+     const M = mkLine(200, [[0,0,0],[6000,0,0]], [{ kind:'tee', run:0, s:3000, dn2:100, dir:'Up' }]); ED.M = M;
+     const tee = layout(M).items[0], c0 = teeC(tee), B = mkLine(100, [c0, V.add(c0,[0,0,2000]), V.add(c0,[0,1500,2000])]); ED.B = B; ST.lines = [M,B];
+     const upd = d => { M.pts[0] = [0,0,d]; M.pts[1] = [6000,0,d]; const t = layout(M).items[0]; B.pts[0] = teeC(t); renderScene(); };
+     upd(0); await openTool(id, 'edit'); showIB('EVMech Edit Line', [['What to move','Point','sel']]); await ibFill(id, [[0,'Run','pick']]); await ibOK(id);
+     await go(target([1500,0,0]), id, 0, 0, 1000); rtPrev([[0,0,0],[6000,0,0]], false, false); await wait(700, id); await click(id); ST.prev = null; renderScene();
+     await key(['\u2191'], id); vcb(true, ''); await typeInto('vcbv', '500', id, 170); await wait(300, id); await key(['Enter'], id); vcb(false);
+     await animate(1200, 0, 500, upd, id);
+     ST.labels = [ { p:V.add(c0,[0,0,500+800]), t:'Branch followed the tee', dx:12, dy:-10 } ]; renderScene(); status('EVMech: line edited (2 runs re-laid).', 'ok'); await wait(1600, id);
+   } },
+ { t:'What is refused',
+   say:'The tool protects the line. A branch must stay straight out of its tee, so moving the main run sideways is refused. A move that would leave a pipe piece shorter than the minimum, or make parts overlap, is refused too, and the message tells you how much room is missing.',
+   run: async id => {
+     hideAll(); resetState(); fitView([[0,0,0],[6000,0,0],[3000,1500,2800],[3000,0,-200]]);
+     const M = mkLine(200, [[0,0,500],[6000,0,500]], [{ kind:'tee', run:0, s:3000, dn2:100, dir:'Up' }]); const tee = layout(M).items[0], c0 = teeC(tee);
+     const B = mkLine(100, [c0, V.add(c0,[0,0,1500]), V.add(c0,[0,1500,1500])]); ST.lines = [M,B]; renderScene();
+     await go(target([1500,0,500]), id, 0, 0, 900); await click(id);
+     await Promise.all([ go(target([1500,800,500]), id, 0, 0, 1500), animLin(1500, 0, 1, t=>{ rtPrev([[0,800*t,500],[6000,800*t,500]], false, false); }, id) ]);
+     status('A branch would no longer run straight out of its tee (the tee moved sideways or turned). Move the branch end as well.', 'bad'); await wait(2800, id);
+     ST.prev = null; renderScene();
+     status('Run 2: a pipe piece of 50.0 mm would be left at the end of the run (minimum 100 mm). Move the point so the gap is 0 or at least 100 mm.', 'bad'); await wait(2800, id);
+   } },
+ { t:'Undo',
+   say:'Everything Edit Line does is one undo step. Press Control Z once to put the whole line back as it was. That completes the tour of EVMech. Use the written reference on the left for details and for the rules in a table.',
+   run: async id => {
+     hideAll(); resetState(); fitView([[0,0,0],[6500,0,0],[6500,4000,0],[9400,2800,0],[3000,0,700]]);
+     const L = mkLine(200, [[0,0,0],[6500,0,0],[6500,4000,0]], [{ kind:'valve', vt:'gate', run:0, s:2000, f:0 }]); ST.lines = [L]; renderScene(); await wait(800, id);
+     await key(['Ctrl','Z'], id);
+     await animate(1000, 1500, 0, d=>{ L.pts = edShift(L.pts.map((p,i)=>i>0?[5000+d,p[1],p[2]]:p),[],[0,0,0]); renderScene(); }, id);
+     status('One undo: the line is back as it was.', 'ok'); await wait(1400, id);
+   } }
+]};
+
+/* ================= Chapter 9: Line Summary (component list + head loss) =================
+   The dialog is a fake of the real EVMech Line Summary. All numbers are real results of the EVMech calculation
+   (DATA.sum, written by make_data.rb from the same Ruby code the extension uses). */
+const SD = {};
+const SDS = { rep:'rdef', hl:true, q:'', c:'130', warn:true };
+const SR = DATA.sum.r200, SW = DATA.sum.r450, SDF = DATA.sum.rdef;
+const f2 = (x, n) => Number(x).toFixed(n);
+
+function sdBuild(){
+  const r = DATA.sum.rdef;
+  $('sdlg').innerHTML = `<div class="vt">EVMech Line Summary</div><div class="sb">
+   <div class="sl">
+    <div class="vp_"><h4>Line</h4>
+      <div class="sf">Connected line in the model<div class="vi sel ell" id="sd_line">${r.lines[0].label}</div></div>
+      <div class="sbtns"><span class="sbtn" id="sd_refresh">Refresh from model</span><span class="sbtn" id="sd_select">Select in model</span></div></div>
+    <div class="vp_"><h4>Head loss path</h4>
+      <div class="sf">From (flow enters)<div class="vi sel ell" id="sd_from"></div></div>
+      <div class="sf">To (flow leaves)<div class="vi sel ell" id="sd_to"></div></div>
+      <div class="sbtns"><span class="sbtn" id="sd_swap">Swap ends</span></div>
+      <div class="vtwo"><div class="sf">Flow Q (m3/h)<div class="vi" id="sd_q"></div></div><div class="sf">Hazen-Williams C<div class="vi" id="sd_c"></div></div></div></div>
+    <div class="vp_"><span class="vbtn" id="sd_csv">Save as CSV</span></div>
+   </div>
+   <div class="sr"><div id="sright"><div id="sin"></div></div></div></div>`;
+}
+function sdRender(){
+  const r = DATA.sum[SDS.rep], p = r.path, t = r.totals;
+  const cards = [['Parts', t.parts, ''], ['Pipe length', f2(t.pipe_m, 1) + ' m', ''], ['Weight', Math.round(t.kg) + ' kg', ''], ['Head loss', f2(p.total_m, 2) + ' m', 'hl']]
+    .map(c => `<div class="sbig ${c[2]}"><b>${c[1]}</b><span>${c[0]}</span></div>`).join('');
+  const warn = r.warnings.map(w => `<div class="vw ${w.level}">${w.msg}</div>`).join('');
+  let hl = '<table><tr><th>Part</th><th class="n">DN</th><th>Basis</th><th class="n">v (m/s)</th><th class="n">h (m)</th></tr>';
+  p.rows.forEach(x => { hl += `<tr><td>${x.item}</td><td class="n">${x.dn}</td><td>${x.basis}</td><td class="n">${f2(x.v, 2)}</td><td class="n">${f2(x.h, 3)}</td></tr>`; });
+  hl += `<tr class="sub"><td colspan="4">Pipe friction</td><td class="n">${f2(p.friction_m, 3)}</td></tr>`;
+  hl += `<tr class="sub"><td colspan="4">Fittings and valves (${f2(p.minor_share, 0)}% of the total)</td><td class="n">${f2(p.minor_m, 3)}</td></tr>`;
+  hl += `<tr class="tot"><td colspan="4">Total head loss at Q = ${f2(p.q, 1)} m3/h</td><td class="n">${f2(p.total_m, 3)} m</td></tr>`;
+  hl += `<tr class="sub"><td colspan="4">Pressure drop</td><td class="n">${f2(p.total_kpa, 1)} kPa = ${f2(p.total_bar, 3)} bar</td></tr></table>`;
+  let bom = '<table><tr><th>Item</th><th>Size</th><th class="n">PN</th><th class="n">Qty</th><th class="n">Length (m)</th><th class="n">Unit (kg)</th><th class="n">Total (kg)</th></tr>';
+  r.bom.forEach(x => { bom += `<tr><td>${x.item}</td><td>${x.size}</td><td class="n">${x.pn}</td><td class="n">${x.qty}</td><td class="n">${x.length_m === null ? '' : f2(x.length_m, 3)}</td><td class="n">${x.unit_kg === null ? '' : f2(x.unit_kg, 1)}</td><td class="n">${f2(x.kg, 1)}</td></tr>`; });
+  bom += `<tr class="tot"><td colspan="3">Total</td><td class="n">${t.parts}</td><td class="n">${f2(t.pipe_m, 3)}</td><td></td><td class="n">${f2(t.kg, 1)}</td></tr></table>`;
+  let jt = '<table style="margin-top:8px"><tr><th>Flange joints</th><th class="n">Joints</th><th class="n">Gaskets</th><th class="n">Bolts + nuts</th></tr>';
+  r.joints.forEach(j => { jt += `<tr><td>DN${j.dn} PN${j.pn}, ${j.bolt}</td><td class="n">${j.joints}</td><td class="n">${j.gaskets}</td><td class="n">${j.bolt_qty} x ${j.bolt}</td></tr>`; });
+  jt += '</table>';
+  $('sin').innerHTML = `<div class="vp_" id="sp_res"><h4>Result</h4>${warn}<div class="scards">${cards}</div></div>
+    <div class="vp_" id="sp_hl"><h4>Head loss along the path</h4>${hl}</div>
+    <div class="vp_" id="sp_bom"><h4>Component list</h4>${bom}${jt}</div>`;
+  const ft = r.terminals.find(x => x.id === r.from), tt = r.terminals.find(x => x.id === r.to);
+  $('sd_from').textContent = ft.label; $('sd_to').textContent = tt.label;
+  const q = $('sd_q'); q.textContent = SDS.q === '' ? f2(p.q, 1) : SDS.q; q.classList.toggle('ph', SDS.q === '');
+  $('sd_c').textContent = SDS.c;
+}
+function sdReset(){ SDS.rep = 'rdef'; SDS.q = ''; SDS.c = '130'; sdBuild(); sdRender(); }
+function sdShow(){ $('sdlg').style.display = 'block'; }
+async function sdScroll(id, to, ms){ const el = $('sright'); await animLin(ms, el.scrollTop, to, v => { el.scrollTop = v; }, id); }
+function sdTop(sel){ return $(sel).offsetTop - 2; }
+function sdInit(){
+  hideAll(); resetState(); fitView([[0,0,0],[6500,0,0],[6000,4000,0],[3000,0,700]], 760, 250, 450, 150, .2);
+  SD.L = mkLine(200, [[0,0,0],[6000,0,0],[6000,4000,0]], [{ kind:'valve', vt:'gate', run:0, s:2000, f:0 }, { kind:'valve', vt:'check', run:1, s:2000, f:1, flow:true }]);
+  ST.lines = [SD.L]; renderScene(); sdReset(); $('sright').scrollTop = 0;
+}
+function sdSel(on){ ST.prev = on ? { pts: SD.L.pts.map(p => p.slice()), ok:true, col:'#1f7fd1', dash:true } : null; renderScene(); }
+function sdPath(on){
+  ST.prev = on ? { pts: SD.L.pts.map(p => p.slice()), ok:true } : null;
+  ST.labels = on ? [ { p:[0,0,0], t:'From (T0)', dx:-10, dy:28 }, { p:[6000,4000,0], t:'To (T1)', dx:14, dy:20 } ] : [];
+  ST.marks = on ? [ { p:[0,0,0], kind:'port' }, { p:[6000,4000,0], kind:'port' } ] : []; renderScene();
+}
+
+TOOLS.summary = { name:'9. Line Summary', steps: [
+ { t:'Open Line Summary',
+   say:`Line Summary tells you what a finished line is made of and how much pressure it loses. Click any part of the line, then click the Line Summary icon. The dialog opens already showing the line you selected.`,
+   run: async id => {
+     sdInit(); status('EVMech: select a part of the line, then open Line Summary.');
+     await go(target([3000,0,0]), id, 0, 0, 1300); await click(id); sdSel(true); await wait(500, id);
+     await openTool(id, 'summary'); sdShow(); await wait(1800, id);
+   } },
+ { t:'The line and its ends',
+   say:`A line is a group of parts joined port to port. Two separate pipe systems in the model are two lines, and you choose one here. This line has ${SDF.totals.parts} parts, all D N two hundred. Select in model selects the whole line, so you can see which one the numbers belong to. After you change the model, click Refresh.`,
+   run: async id => {
+     sdInit(); sdShow(); await go('sd_line', id, 20, 0, 1000); await click(id); await wait(900, id);
+     await go('sd_select', id, 0, 0, 800); pulse('sd_select', true); await click(id); pulse('sd_select', false); sdSel(true); await wait(1500, id);
+     await go('sd_refresh', id, 0, 0, 800); await click(id); await wait(800, id);
+   } },
+ { t:'The component list',
+   say:`The component list counts what is in the line. ${SR.bom[0].qty} flanged pipes with a total length of ${f2(SR.totals.pipe_m, 2)} metres, one elbow, a gate valve and a swing check valve. Weights are approximate: ${f2(SR.totals.kg, 0)} kilograms in all. Use this list to order material.`,
+   run: async id => {
+     sdInit(); sdShow(); await wait(900, id); await sdScroll(id, sdTop('sp_bom') - 8, 2600);
+     await wait(700, id); await go('sp_bom', id, 30, 40, 900); await wait(2200, id);
+   } },
+ { t:'Joints, gaskets and bolts',
+   say:`Under the list EVMech counts the flange joints. Every joint needs a gasket and a set of bolts. This line has ${SR.joints[0].joints} joints of D N two hundred, so ${SR.joints[0].gaskets} gaskets and ${SR.joints[0].bolt_qty} bolts with nuts, ${SR.joints[0].bolts_per} of size ${SR.joints[0].bolt} in every joint. A wafer or lug butterfly valve shares its studs between its two joints.`,
+   run: async id => {
+     sdInit(); sdShow(); $('sright').scrollTop = sdTop('sp_bom') - 8; await wait(700, id);
+     await sdScroll(id, $('sright').scrollHeight, 2200); await wait(500, id); await go($('sin').querySelectorAll('table')[2].rows[1], id, 30, 0, 900); await wait(2200, id);
+   } },
+ { t:'Choose the path',
+   say:`The head loss is calculated along a path, from one end of the line to another end. The two lists show the ends of the line. The green line in the model shows the path: from the open end at the origin, to the open end at six metres and four metres. Swap ends reverses the direction, which matters for reducers.`,
+   run: async id => {
+     sdInit(); sdShow(); await go('sd_from', id, 40, 0, 900); await click(id); await wait(500, id); await go('sd_to', id, 40, 0, 700); await click(id); sdPath(true); await wait(1500, id);
+     await go('sd_swap', id, 0, 0, 700); await click(id); await wait(900, id);
+   } },
+ { t:'Flow and roughness',
+   say:`Type the flow in cubic metres per hour. If you leave it at zero, EVMech uses one and a half metres per second in the first part. Here the flow is two hundred. C is the Hazen-Williams roughness: one hundred and thirty is right for cement-lined ductile iron. Every change updates the result at once.`,
+   run: async id => {
+     sdInit(); sdShow(); sdPath(true); await go('sd_q', id, 20, 0, 900); await click(id); await typeInto('sd_q', '200', id, 150); $('sd_q').classList.remove('ph');
+     SDS.rep = 'r200'; SDS.q = '200'; sdRender(); await wait(700, id); await go('sd_c', id, 20, 0, 700); await click(id); await wait(800, id);
+     await go('sp_res', id, 40, 40, 900); await wait(1600, id);
+   } },
+ { t:'Read the head loss',
+   say:`The table follows the path part by part. Pipes lose head by friction. Elbows, tees, reducers and valves lose head by their K factor, with the valve fully open. The total is ${f2(SR.path.total_m, 2)} metres, or ${f2(SR.path.total_kpa, 1)} kilopascals. Look at the swing check valve: it alone loses more than all the pipes together.`,
+   run: async id => {
+     sdInit(); sdShow(); sdPath(true); SDS.rep = 'r200'; SDS.q = '200'; sdRender(); await wait(600, id);
+     await sdScroll(id, sdTop('sp_hl') - 8, 1800); await wait(900, id);
+     const row = [...$('sin').querySelectorAll('#sp_hl tr')].find(r => /Swing check/.test(r.textContent));
+     await go(row, id, 60, 0, 900); row.style.outline = '2px solid #ff5a36'; await wait(2600, id); row.style.outline = '';
+     SDS.rep = 'r200'; ST.labels = [ { p:[6000,2000,330], t:'Swing check: K = 2.0', dx:16, dy:-34, col:'#b3261e' } ]; renderScene(); await wait(1600, id);
+   } },
+ { t:'Warnings',
+   say:`Colored warnings appear above the cards. Change the flow to four hundred and fifty, and the velocity rises to almost four metres per second. The yellow warning says it is above the usual three metres per second. Above five metres per second the warning turns red. Check the sizes, or use a larger pipe.`,
+   run: async id => {
+     sdInit(); sdShow(); sdPath(true); SDS.rep = 'r200'; SDS.q = '200'; sdRender();
+     await go('sd_q', id, 20, 0, 900); await click(id); await typeInto('sd_q', '450', id, 150);
+     SDS.rep = 'r450'; SDS.q = '450'; sdRender(); await go('sp_res', id, 60, 20, 900); await wait(2600, id);
+   } },
+ { t:'Save as CSV',
+   say:`Save as CSV writes the component list, the joints and the head loss table to a file. Open it in Excel to make your bill of quantities or to attach to your report. Remember: K factors and weights are typical values, so use the result for screening and not as final design.`,
+   run: async id => {
+     sdInit(); sdShow(); SDS.rep = 'r200'; SDS.q = '200'; sdRender();
+     await go('sd_csv', id, 0, 0, 1000); pulse('sd_csv', true); await click(id); pulse('sd_csv', false);
+     msgbox('Saved: C:\\Users\\Engineer\\Documents\\EVMech_line_summary.csv'); await wait(2800, id);
+   } }
+]};
+
+/* ================= UI lists ================= */
+function renderLists(){
+  $('tools').innerHTML = Object.entries(TOOLS).map(([k,t])=>`<div class="tool ${k===curTool?'on':''}" data-k="${k}">${t.name}</div>`).join('');
+  document.querySelectorAll('.tool').forEach(e=>{ e.onclick=()=>{ curTool=e.dataset.k; curStep=0; renderLists(); jump(0); }; });
+  $('steps').innerHTML = TOOLS[curTool].steps.map((s,i)=>`<li data-i="${i}" class="${i===curStep?'on':''} ${i<curStep?'done':''}">${s.t}</li>`).join('');
+  document.querySelectorAll('#steps li').forEach(li=>li.onclick=()=>jump(+li.dataset.i));
+  $('barfill').style.width = (curStep/Math.max(1,TOOLS[curTool].steps.length))*100+'%';
+}
+
+/* ================= English voice ================= */
+let voices = [];
+function loadVoices(){ voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function pickVoice(){
+  const en = voices.filter(v => v.lang && v.lang.toLowerCase().replace('_','-').startsWith('en'));
+  if(!en.length) return null;
+  const score = v => (/natural|online|neural/i.test(v.name)?4:0) + (/google/i.test(v.name)?2:0) + (/en-us/i.test(v.lang.replace('_','-'))?1:0)
+    + (/en-gb/i.test(v.lang.replace('_','-'))?.5:0) + (/aria|jenny|guy|davis|samantha|daniel|zira|david|mark|susan|hazel/i.test(v.name)?.5:0);
+  return en.slice().sort((a,b)=>score(b)-score(a))[0];
+}
+let audioEl = null;
+function stopVoice(){ try{ speechSynthesis.cancel(); }catch(e){} if(audioEl){ audioEl.pause(); audioEl = null; } }
+function speak(text, stepNo, id){
+  const est = Math.max(2500, text.length*55);
+  return new Promise(resolve=>{
+    if(fast || !$('voiceOn').checked){ setTimeout(resolve, fast?0:est); return; }
+    let finished = false; const done = ()=>{ if(!finished){ finished = true; resolve(); } };
+    /* 1) optional recorded audio: audio/en/<chapter>_<step>.mp3 (not shipped by default) */
+    const a = new Audio(`audio/en/${curTool}_${stepNo}.mp3`); audioEl = a;
+    a.onended = done; a.onerror = ()=>tts(); a.play().catch(()=>tts());
+    function tts(){
+      audioEl = null;
+      const v = pickVoice();
+      if(!window.speechSynthesis || !v){
+        $('note').textContent = 'No English voice was found on this computer. Please read the subtitles.';
+        setTimeout(done, est); return;
+      }
+      $('note').textContent = '';
+      const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = +$('rate').value; u.pitch = 1;
+      u.onend = done; u.onerror = ()=>setTimeout(done, est);
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+      setTimeout(done, est*2.5);   /* safety */
+    }
+  });
+}
+
+/* ================= player ================= */
+async function playStep(i, id){
+  const S = TOOLS[curTool].steps[i];
+  curStep = i; renderLists();
+  $('sub').textContent = S.say;
+  await Promise.all([ S.run(id), speak(S.say, i+1, id) ]);
+  chk(id);
+  await wait(500, id);
+}
+async function runFrom(i){
+  const id = ++runId; stopVoice(); playing = true; $('bPlay').innerHTML = '&#10074;&#10074; Pause';
+  try{
+    for(let k=i; k<TOOLS[curTool].steps.length; k++){ await playStep(k, id); }
+    playing = false; $('bPlay').innerHTML = '&#9654; Play'; curStep = TOOLS[curTool].steps.length-1; renderLists();
+  }catch(e){ if(e !== CANCEL) console.error(e); }
+}
+function pause(){ runId++; stopVoice(); playing = false; $('bPlay').innerHTML = '&#9654; Play'; }
+async function jump(i, autoplay=true){
+  runId++; stopVoice();
+  fast = true; resetScene();
+  const id = ++runId;
+  try{ for(let k=0;k<i;k++){ await TOOLS[curTool].steps[k].run(id); } }catch(e){ console.error(e); }
+  fast = false; curStep = i; renderLists(); $('sub').textContent = TOOLS[curTool].steps[i].say;
+  if(autoplay) runFrom(i); else { playing = false; $('bPlay').innerHTML = '&#9654; Play'; }
+}
+/* shows the final state of step i without playing (used for screenshots / checks): jumpEnd(tool, i) */
+async function jumpEnd(tool, i){
+  runId++; stopVoice(); curTool = tool; fast = true; resetScene();
+  const id = ++runId;
+  for(let k=0;k<=i;k++){ await TOOLS[tool].steps[k].run(id); }
+  fast = false; curStep = i; renderLists(); $('sub').textContent = TOOLS[tool].steps[i].say;
+}
+$('bPlay').onclick = ()=>{ if(playing) pause(); else jump(curStep); };
+$('bPrev').onclick = ()=>jump(Math.max(0,curStep-1));
+$('bNext').onclick = ()=>jump(Math.min(TOOLS[curTool].steps.length-1,curStep+1));
+$('bRestart').onclick = ()=>jump(0);
+
+function fitSk(){
+  const w = $('stage').clientWidth, sc = Math.min(1.4, Math.max(.55, w/900));
+  sk.style.transform = 'scale(' + sc + ')'; $('skw').style.width = (900*sc)+'px'; $('skw').style.height = (500*sc)+'px';
+}
+window.addEventListener('resize', fitSk); fitSk();
+buildMenus();
+resetScene(); renderLists();
+$('sub').textContent = TOOLS[curTool].steps[0].say;
+$('note').textContent = 'Press Play. The voice uses the English speech voices installed on this computer; the subtitles always show the text.';
+if(location.hash.startsWith('#shot=')){ const [t,s] = location.hash.slice(6).split(':'); jumpEnd(t, +s).then(()=>{ document.title = 'READY'; }); }
+
+</script>
+</body></html>

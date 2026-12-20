@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EVArchit User Manual</title>
+<style>
+:root{--bg:#171a1f;--panel:#232830;--line:#363d48;--txt:#e8ebef;--mut:#9aa4b2;--acc:#3ea6ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14px/1.5 "Segoe UI",Roboto,Arial,sans-serif}
+#wrap{display:grid;grid-template-columns:250px 1fr;height:100vh}
+#side{background:var(--panel);border-right:1px solid var(--line);padding:12px;overflow:auto}
+#side h1{font-size:16px;margin:0 0 10px}
+#side h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.tool{padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;margin-bottom:6px}
+.tool.on{border-color:var(--acc);background:#1b2a3a}
+.tool.soon{opacity:.45;cursor:default}
+ol{margin:0;padding-left:20px}
+ol li{padding:3px 4px;border-radius:5px;cursor:pointer;color:var(--mut)}
+ol li.on{background:#1b2a3a;color:var(--txt)}
+ol li.done{color:#7fd1a5}
+main{padding:12px;overflow:auto}
+#stage{overflow:auto;display:flex;justify-content:center}
+#sk{position:relative;width:900px;height:500px;flex:none;background:#d9dce0;border:1px solid #555;border-radius:6px;overflow:hidden;font:12px "Segoe UI",Arial,sans-serif;color:#222;box-shadow:0 8px 30px #0008}
+#title{height:26px;background:#f3f3f3;border-bottom:1px solid #ccc;padding:5px 10px;font-size:12px}
+#menubar{height:22px;background:#f7f7f7;border-bottom:1px solid #ddd;display:flex;gap:14px;padding:3px 10px}
+#menubar span{cursor:default;padding:0 3px}
+#tb{height:42px;background:#efefef;border-bottom:1px solid #ccc;display:flex;align-items:center;gap:6px;padding:0 10px}
+.gi{width:26px;height:26px;background:#d4d6da;border-radius:4px;opacity:.7}
+.sep{width:1px;height:28px;background:#bbb;margin:0 6px}
+.ic{width:30px;height:30px;border:1px solid transparent;border-radius:4px;padding:2px}
+.ic svg{width:100%;height:100%}
+.pulse{outline:3px solid #ff5a36;outline-offset:2px;animation:pl 1s infinite}
+@keyframes pl{50%{outline-color:#ffb199}}
+#tbcap{font-size:10px;color:#666;margin-left:4px}
+#vp{position:absolute;left:0;right:0;top:90px;bottom:0;background:linear-gradient(#bfe0f7 0,#dff0fb 55%,#9cb58a 55%,#7f9a6d 100%)}
+#wall{position:absolute;left:210px;top:40px;width:480px;height:330px;background:repeating-linear-gradient(0deg,#cdb7a2 0 18px,#bfa890 18px 20px);border:2px solid #8f7c69}
+#opening{position:absolute;left:185px;top:70px;width:110px;height:250px;background:#4a4540;display:none;border:7px solid var(--frame,#6b4423);transform-origin:center}
+#dwrap{position:absolute;inset:0;perspective:500px}
+#leaf{position:absolute;inset:0;background:var(--leaf,#8b5a2b);transform-origin:0 50%;transition:none;box-shadow:inset 0 0 0 2px #0003}
+#leaf i,.pvl i{position:absolute;left:14%;width:72%;height:18%;background:#0003;border:1px solid #0004}
+#leaf i:nth-child(1),.pvl i:nth-child(1){top:8%}#leaf i:nth-child(2),.pvl i:nth-child(2){top:30%}
+#leaf i:nth-child(3),.pvl i:nth-child(3){top:54%}#leaf i:nth-child(4),.pvl i:nth-child(4){top:76%}
+#knob{position:absolute;right:7px;top:52%;width:10px;height:10px;border-radius:50%;background:#e7e7e7}
+#dlg,#dlg2{position:absolute;left:18px;top:60px;width:660px;height:410px;background:#1e2227;color:#e8ebef;border:1px solid #111;border-radius:6px;display:none;box-shadow:0 10px 30px #000a;font-size:11px}
+#dlg .dt,#dlg2 .dt{height:22px;background:#2b3038;padding:3px 8px;border-radius:6px 6px 0 0;font-weight:600}
+#dlg .body,#dlg2 .body{display:grid;grid-template-columns:190px 190px 1fr;gap:8px;padding:8px;height:380px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-content:start}
+.tc{background:#272c33;border:1px solid #3a414b;border-radius:6px;text-align:center;padding:3px;font-size:10px}
+.tc svg{width:100%;height:46px}
+.tc.on{border-color:#3ea6ff;box-shadow:0 0 0 1px #3ea6ff inset}
+.fs{border:1px solid #3a414b;border-radius:6px;padding:6px;margin-bottom:6px}
+.fs b{display:block;color:#9aa4b2;font-size:9px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.fl{display:flex;justify-content:space-between;align-items:center;margin:3px 0;gap:4px}
+.inp{background:#14171b;border:1px solid #3a414b;border-radius:4px;padding:2px 5px;min-width:70px;height:20px;color:#e8ebef;font-size:11px}
+.sw{width:44px;height:20px;border-radius:4px;border:1px solid #555}
+.chk{width:14px;height:14px;border:1px solid #777;border-radius:3px;background:#14171b;text-align:center;line-height:12px;font-size:11px}
+#pal{position:absolute;display:none;background:#2b3038;border:1px solid #555;padding:6px;border-radius:6px;gap:5px;flex-wrap:wrap;width:120px;z-index:5}
+#pal span{width:22px;height:22px;border-radius:4px;border:1px solid #0006}
+.pvbox{background:#272c33;border:1px solid #3a414b;border-radius:6px;height:150px;position:relative;perspective:420px;overflow:hidden;margin-bottom:6px;background:linear-gradient(#2d333b,#20252b)}
+.pvwall{position:absolute;left:20px;top:10px;right:20px;bottom:0;background:#8d939b}
+.pvop{position:absolute;left:62px;top:24px;width:56px;height:126px;background:#333;border:5px solid var(--frame,#6b4423)}
+.pvl{position:absolute;inset:0;background:var(--leaf,#8b5a2b);transform-origin:0 50%}
+.rng{height:6px;background:#3a414b;border-radius:3px;position:relative;margin:6px 4px}
+.rng b{position:absolute;left:0;top:-4px;width:12px;height:14px;background:#3ea6ff;border-radius:3px}
+#phys,#phys2{font-size:10px}
+#phys div,#phys2 div{display:flex;justify-content:space-between;border-bottom:1px solid #333;padding:2px 0}
+.btn{background:#3ea6ff;color:#04121f;border-radius:5px;padding:6px 10px;font-weight:700;text-align:center;font-size:11px}
+.btn.sec{background:#323944;color:#e8ebef}
+#ctx{position:absolute;display:none;background:#fff;border:1px solid #999;box-shadow:2px 3px 8px #0005;padding:3px 0;min-width:190px;z-index:20}
+#ctx div{padding:4px 18px}
+#ctx div.hot{background:#cde6ff}
+#dd{position:absolute;display:none;left:236px;top:48px;background:#fff;border:1px solid #999;box-shadow:2px 3px 8px #0005;padding:3px 0;min-width:150px;z-index:20}
+#dd div{padding:4px 16px;white-space:nowrap}
+#dd div.hot{background:#cde6ff}
+#sub{position:absolute;left:0;right:0;bottom:0;background:#000b;color:#fff;font-size:15px;padding:8px 14px;min-height:40px;z-index:30}
+#cur{position:absolute;left:30px;top:130px;width:22px;height:22px;z-index:40;pointer-events:none;transition:left .9s ease,top .9s ease;filter:drop-shadow(1px 2px 2px #0007)}
+#cur .rip{position:absolute;left:-10px;top:-10px;width:22px;height:22px;border:3px solid #ff5a36;border-radius:50%;opacity:0}
+#cur.click .rip{animation:rp .45s}
+@keyframes rp{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
+#ctl{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}
+button,select{background:#2b323c;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
+button.p{background:var(--acc);color:#04121f;font-weight:700;border:0}
+#note{color:#f0a93b;font-size:12px;min-height:18px}
+#bar{height:4px;background:#2b323c;border-radius:2px;margin-bottom:8px}#bar b{display:block;height:100%;width:0;background:var(--acc);border-radius:2px}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:none}
+#hit{position:absolute;pointer-events:none}
+#tg2{position:relative;overflow:auto;height:366px;align-content:start}
+#flds{position:relative;overflow:auto;height:366px;padding-right:4px}
+.pvbox2{background:#2d333b;border:1px solid #3a414b;border-radius:6px;height:150px;overflow:hidden;margin-bottom:6px}
+#pv2{width:100%;height:150px;display:block}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <aside id="side">
+    <h1>EVArchit Manual</h1>
+    <div id="tools"></div>
+    <h3 id="stepsH">Steps</h3>
+    <ol id="steps"></ol>
+  </aside>
+  <main>
+    <div id="stage">
+      <div id="sk">
+        <div id="title">Untitled - SketchUp Pro 2024</div>
+        <div id="menubar"><span>File</span><span>Edit</span><span>View</span><span>Camera</span><span>Draw</span><span>Tools</span><span>Window</span><span id="mExt">Extensions</span><span>Help</span></div>
+        <div id="tb">
+          <div class="gi"></div><div class="gi"></div><div class="gi"></div><div class="gi"></div><div class="sep"></div>
+          <div class="ic" id="icDoor"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1" fill="#6b4423"/><rect x="6" y="4" width="12" height="18" fill="#c98a4b"/><rect x="8" y="6" width="3.6" height="6" fill="#a86f38"/><rect x="12.4" y="6" width="3.6" height="6" fill="#a86f38"/><rect x="8" y="13.5" width="3.6" height="6" fill="#a86f38"/><rect x="12.4" y="13.5" width="3.6" height="6" fill="#a86f38"/><circle cx="16.2" cy="13" r=".9" fill="#f2f2f2"/></svg></div>
+          <div class="ic" id="icWin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1" fill="#f1ece2" stroke="#8a6a48" stroke-width="1.2"/><rect x="5" y="5" width="6.2" height="6.4" fill="#9fd0ea"/><rect x="12.8" y="5" width="6.2" height="6.4" fill="#9fd0ea"/><rect x="5" y="12.6" width="6.2" height="6.4" fill="#9fd0ea"/><rect x="12.8" y="12.6" width="6.2" height="6.4" fill="#9fd0ea"/><path d="M6 10 L9 6 M13.8 10 L16.8 6" stroke="#fff" stroke-width="1" opacity=".7"/><rect x="2" y="20.5" width="20" height="2" fill="#8a6a48"/></svg></div><div class="ic" id="icBnd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="18" width="22" height="3" fill="#7a6a58"/><rect x="2" y="7" width="4" height="11" fill="#a9452f"/><rect x="10" y="7" width="4" height="11" fill="#a9452f"/><rect x="18" y="7" width="4" height="11" fill="#a9452f"/><rect x="1" y="5.5" width="6" height="1.8" fill="#b9b9b4"/><rect x="9" y="5.5" width="6" height="1.8" fill="#b9b9b4"/><rect x="17" y="5.5" width="6" height="1.8" fill="#b9b9b4"/><g stroke="#2b2f33" stroke-width="1"><path d="M7 9V16M8.6 9V16M10 9V16" transform="translate(-1 0)"/><path d="M15.2 9V16M16.8 9V16M18 9V16" transform="translate(-1 0)"/></g></svg></div><div class="ic" id="icGate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="19" width="22" height="2.5" fill="#7a6a58"/><rect x="2" y="6" width="4" height="13" fill="#a9452f"/><rect x="18" y="6" width="4" height="13" fill="#a9452f"/><rect x="1" y="4.6" width="6" height="1.8" fill="#b9b9b4"/><rect x="17" y="4.6" width="6" height="1.8" fill="#b9b9b4"/><g stroke="#2b2f33" stroke-width="1"><path d="M7.5 8V17M9.5 8V17M11.5 8V17M12.5 8V17M14.5 8V17M16.5 8V17"/></g><rect x="6.5" y="7.4" width="11" height="1.4" fill="#2b2f33"/><rect x="6.5" y="16.6" width="11" height="1.4" fill="#2b2f33"/></svg></div><div class="ic" id="icStair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="21" width="22" height="2" fill="#7a6a58"/><path d="M2 20 V16 H6 V12 H10 V8 H14 V4 H22 V20 Z" fill="#c98a4b" stroke="#6b4423" stroke-width="1"/><path d="M6 16 V20 M10 12 V20 M14 8 V20 M18 4 V20" stroke="#6b4423" stroke-width=".8"/><path d="M3 15 L21 1" stroke="#2b2f33" stroke-width="1.4"/><path d="M5 15 V12M8 13 V10M11 11 V7M14 8 V4M17 5.5 V2" stroke="#2b2f33" stroke-width=".9"/></svg></div><div class="ic" id="icWall"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="20" width="22" height="2" fill="#7a6a58"/><rect x="2" y="5" width="20" height="15" fill="#c98a6b" stroke="#7a4a35" stroke-width="1"/><path d="M2 10H22M2 15H22M7 5V10M15 5V10M11 10V15M19 10V15M7 15V20M15 15V20" stroke="#7a4a35" stroke-width=".9"/><rect x="9" y="11" width="6" height="9" fill="#e8e0d4" stroke="#7a4a35" stroke-width=".8" opacity=".9"/></svg></div><div class="ic" id="icBalcony"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="2" width="9" height="20" fill="#d8cdb8" stroke="#8a7a62" stroke-width="1"/><rect x="10" y="14" width="13" height="2.5" fill="#a8a8a4" stroke="#555" stroke-width=".8"/><rect x="10" y="7" width="13" height="1.6" fill="#2b2f33"/><path d="M11.5 8.6V14M14 8.6V14M16.5 8.6V14M19 8.6V14M21.5 8.6V14" stroke="#2b2f33" stroke-width="1"/><rect x="10" y="6.4" width="1.6" height="8" fill="#2b2f33"/><rect x="21.4" y="6.4" width="1.6" height="8" fill="#2b2f33"/></svg></div><div class="ic" id="icMan"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="#2e6fb7"/><rect x="6" y="5" width="12" height="14" fill="#f4f7fb"/><text x="12" y="16" font-size="11" font-weight="700" text-anchor="middle" fill="#2e6fb7">?</text></svg></div>
+          <div class="ic" id="icFacade"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="1.5" width="22" height="21" fill="#e4ddd0" stroke="#8a7a62" stroke-width="1"/><rect x="0.5" y="4" width="23" height="2.2" fill="#a8a8a4" stroke="#555" stroke-width=".6"/><rect x="5" y="8.5" width="6" height="9" fill="#9fd0ea" stroke="#6b5a44" stroke-width=".8"/><path d="M13 8.5V17.5M15 8.5V17.5M17 8.5V17.5M19 8.5V17.5M21 8.5V17.5" stroke="#6b7077" stroke-width="1.2"/></svg></div>
+          <div class="ic" id="icRailing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="19" width="22" height="3" fill="#a8a8a4" stroke="#555" stroke-width=".6"/><rect x="1" y="6" width="22" height="2" fill="#2b2f33"/><rect x="1.5" y="6" width="2" height="13" fill="#2b2f33"/><rect x="20.5" y="6" width="2" height="13" fill="#2b2f33"/><path d="M6 8V19M9.5 8V19M13 8V19M16.5 8V19" stroke="#2b2f33" stroke-width="1.2"/></svg></div>
+          <div class="ic" id="icOpening"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="2" width="22" height="20" fill="#c8b9a2" stroke="#6b5a44" stroke-width="1"/><path d="M5 21V12a3.5 3.5 0 0 1 7 0V21Z" fill="#dbe8f2" stroke="#6b5a44" stroke-width="1"/><circle cx="17.5" cy="8" r="3" fill="#dbe8f2" stroke="#6b5a44" stroke-width="1"/><rect x="14.5" y="14" width="6" height="5" fill="#a89a84" stroke="#6b5a44" stroke-width=".8"/></svg></div>
+          <span id="tbcap">EVArchit</span>
+        </div>
+        <div id="vp">
+          <svg id="scene" viewBox="0 0 900 410" preserveAspectRatio="none"></svg><div id="hit"></div>
+          <div id="wall">
+            <div id="opening"><div id="dwrap"><div id="leaf"><i></i><i></i><i></i><i></i><b id="knob"></b></div></div></div>
+          </div>
+        </div>
+        <div id="dd"><div>EVArchit &#9656;</div><div id="ddDoor">EV-Door</div><div id="ddOp">EV-Door Open / Close</div><div id="ddWin">EV-Window</div><div id="ddWinOp">EV-Window Open / Close</div><div id="ddBnd">EV-Boundary Wall</div><div id="ddGate">EV-Gate</div><div id="ddGateOp">EV-Gate Open / Close</div><div id="ddStair">EV-Stair</div><div id="ddStairOp">EV-Stair Open / Close</div><div id="ddWall">EV-Wall</div><div id="ddBalcony">EV-Balcony</div><div id="ddFacade">EV-Facade</div><div id="ddRailing">EV-Railing</div><div id="ddOpening">EV-Opening</div><div id="ddMan">User Manual</div></div>
+        <div id="dlg">
+          <div class="dt">EV-Door</div>
+          <div class="body">
+            <div class="tgrid" id="tg"></div>
+            <div>
+              <div class="fs"><b>Size (mm)</b>
+                <div class="fl">Width<div class="inp" id="fW">900</div></div>
+                <div class="fl">Height<div class="inp" id="fH">2100</div></div>
+                <div class="fl">Thickness<div class="inp" id="fT">45</div></div>
+              </div>
+              <div class="fs"><b>Material and color</b>
+                <div class="fl">Leaf color<div class="sw" id="fColor" style="background:#8b5a2b"></div></div>
+              </div>
+              <div class="fs"><b>Opening system</b>
+                <div class="fl">Hinge side<div class="inp" id="fHinge">Right</div></div>
+                <div class="fl">Door closer<div class="chk" id="fClose"></div></div>
+                <div class="fl">Push force (N)<div class="inp" id="fPush">20</div></div>
+              </div>
+              <div class="fl"><div class="btn" id="bPlace">Place in model</div><div class="btn sec">Open/Close tool</div></div>
+            </div>
+            <div>
+              <div class="pvbox"><div class="pvwall"></div><div class="pvop"><div class="pvl" id="pvl"><i></i><i></i><i></i><i></i></div></div></div>
+              <div class="fl">Open<div class="rng" style="flex:1"><b id="pvk"></b></div></div>
+              <div class="fs" id="physBox"><b>Engineering</b><div id="phys"></div></div>
+            </div>
+          </div>
+        </div>
+        <div id="dlg2">
+          <div class="dt" id="dt2">EV-Window</div>
+          <div class="body">
+            <div class="tgrid" id="tg2"></div>
+            <div id="flds"></div>
+            <div>
+              <div class="pvbox2"><svg id="pv2" viewBox="0 0 300 150"></svg></div>
+              <div class="fl">Open<div class="rng" style="flex:1"><b id="pvk2"></b></div></div>
+              <div class="fs" id="physBox2"><b>Engineering</b><div id="phys2"></div></div>
+            </div>
+          </div>
+        </div>
+        <div id="pal"></div>
+        <div id="ctx"><div>Erase</div><div>Hide</div><div id="ctxOp">EV-Door Open / Close</div></div>
+        <div id="cur"><svg viewBox="0 0 22 22"><path d="M2 1 L2 17 L6.5 13 L9.5 20 L12.5 18.7 L9.5 12 L15 12 Z" fill="#fff" stroke="#000" stroke-width="1.4"/></svg><div class="rip"></div></div>
+        <div id="sub"></div>
+      </div>
+    </div>
+    <div id="bar"><b id="barfill"></b></div>
+    <div id="ctl">
+      <button class="p" id="bPlay">&#9654; Play</button>
+      <button id="bPrev">&#9198; Prev</button>
+      <button id="bNext">Next &#9197;</button>
+      <button id="bRestart">&#8635; Restart</button>
+      <label><input type="checkbox" id="voiceOn" checked> Voice</label>
+      <label>Speed <select id="rate"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label>
+    </div>
+    <div id="note"></div>
+  </main>
+</div>
+
+<script src="../stair/stair_geom.js"></script>
+<script src="../wall/wall_geom.js"></script>
+<script src="../railing/railing_geom.js"></script>
+<script src="../balcony/balcony_geom.js"></script>
+<script src="../facade/facade_geom.js"></script>
+<script src="../railing/railing_geom.js"></script>
+<script>
+/* ================= helpers ================= */
+const $ = id => document.getElementById(id);
+const sk = $('sk'), cur = $('cur');
+let fast = false, runId = 0, curTool = 'door', curStep = 0, playing = false, lang = 'en';
+const CANCEL = 'cancel';
+const chk = id => { if (id !== runId) throw CANCEL; };
+
+function wait(ms, id){ return fast ? Promise.resolve() : new Promise(r => setTimeout(() => { r(); }, ms)).then(() => chk(id)); }
+function center(sel){
+  const e = typeof sel === 'string' ? $(sel) : sel, a = e.getBoundingClientRect(), b = sk.getBoundingClientRect();
+  return [a.left - b.left + a.width/2, a.top - b.top + a.height/2];
+}
+async function go(sel, id, dx=0, dy=0, dur=900){
+  const [x,y] = center(sel);
+  cur.style.transition = fast ? 'none' : `left ${dur}ms ease, top ${dur}ms ease`;
+  cur.style.left = (x+dx-2)+'px'; cur.style.top = (y+dy-2)+'px';
+  await wait(dur+60, id);
+}
+async function click(id){
+  cur.classList.remove('click'); void cur.offsetWidth;
+  if(!fast) cur.classList.add('click');
+  await wait(380, id);
+}
+async function typeInto(sel, text, id){
+  const e = $(sel); e.textContent = '';
+  for(const ch of text){ e.textContent += ch; await wait(110, id); }
+}
+function pulse(sel,on){ $(sel).classList.toggle('pulse',on); }
+
+/* mini door icons for the fake dialog */
+const NAMES = {flush:'Flush',panel:'Panel',glass:'Glass',sliding:'Sliding',double:'Double leaf',barn:'Barn',french:'French',arched:'Arched',louvered:'Louvered',fire:'Fire door'};
+const COL = {flush:'#d9c7a8',panel:'#8b5a2b',glass:'#44494f',sliding:'#44494f',double:'#7a4a24',barn:'#a8794a',french:'#f1ece2',arched:'#6b3f1f',louvered:'#e0cfae',fire:'#8a9299'};
+function mini(id){
+  const c = COL[id], d = '#0004', g = 'rgba(150,205,235,.7)';
+  let o = '';
+  const r = (x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#0005"/>`;
+  if(id==='double'||id==='french'){
+    o = r(8,2,20,46,c)+r(30,2,20,46,c);
+    if(id==='french') o = r(8,2,20,46,c)+r(11,5,14,40,g)+r(30,2,20,46,c)+r(33,5,14,40,g);
+    else o += r(11,6,14,16,d)+r(11,26,14,16,d)+r(33,6,14,16,d)+r(33,26,14,16,d);
+    return `<svg viewBox="0 0 58 50">${o}</svg>`;
+  }
+  o = r(14,2,30,46,c);
+  if(id==='panel') o += r(18,6,22,16,d)+r(18,26,22,18,d);
+  if(id==='glass'||id==='sliding') o += r(18,6,22,38,g);
+  if(id==='barn') o += `<path d="M20 12 L38 38" stroke="#0007" stroke-width="3"/>`+r(14,10,30,4,d)+r(14,36,30,4,d);
+  if(id==='arched') o = `<path d="M14 48 L44 48 L44 16 A15 15 0 0 0 14 16 Z" fill="${c}" stroke="#0005"/>`+r(19,22,20,22,d);
+  if(id==='louvered') for(let y=8;y<44;y+=5) o += r(18,y,22,3,d);
+  if(id==='fire') o += r(21,10,16,22,g);
+  if(id==='sliding') o += `<path d="M2 25 L12 25 M9 22 L12 25 L9 28" stroke="#3ea6ff" stroke-width="2" fill="none"/>`;
+  return `<svg viewBox="0 0 58 50">${o}</svg>`;
+}
+$('tg').innerHTML = Object.keys(NAMES).map(k=>`<div class="tc" id="t_${k}">${mini(k)}${NAMES[k]}</div>`).join('');
+const SW = ['#8b5a2b','#d9c7a8','#f1ece2','#44494f','#7a2d2d','#2f5d50'];
+$('pal').innerHTML = SW.map((c,i)=>`<span id="sw${i}" style="background:${c}"></span>`).join('');
+
+/* ================= scene state ================= */
+function setLeaf(hex){
+  sk.style.setProperty('--leaf',hex);
+  $('fColor').style.background = hex;
+}
+function swing(el,deg){ el.style.transform = `rotateY(${deg}deg)`; }
+function resetScene(){
+  $('dlg').style.display='none'; $('pal').style.display='none'; $('ctx').style.display='none'; $('dd').style.display='none';
+  $('opening').style.display='none'; $('opening').style.transform='none';
+  swing($('leaf'),0); swing($('pvl'),0); $('pvk').style.left='0';
+  ['icDoor','icMan','mExt','fClose','physBox','bPlace'].forEach(i=>pulse(i,false));
+  document.querySelectorAll('.tc').forEach(t=>t.classList.remove('on'));
+  $('t_flush').classList.add('on');
+  $('fW').textContent='900'; $('fH').textContent='2100'; $('fT').textContent='45'; $('fHinge').textContent='Right';
+  $('fClose').textContent=''; $('fPush').textContent='20'; $('phys').innerHTML='';
+  setLeaf('#d9c7a8'); sk.style.setProperty('--frame','#6b4423');
+  cur.style.transition='none'; cur.style.left='40px'; cur.style.top='160px';
+  $('ddOp').classList.remove('hot'); $('ctxOp').classList.remove('hot'); $('ddDoor').classList.remove('hot');
+}
+async function animate(ms, from, to, apply, id){
+  if(fast){ apply(to); return; }
+  const t0 = performance.now();
+  await new Promise(res=>{
+    (function f(now){
+      try{ chk(id); }catch(e){ res(); return; }
+      const x = Math.min(1,(now-t0)/ms), p = x<.5?2*x*x:1-2*(1-x)*(1-x);
+      apply(from+(to-from)*p);
+      if(x<1) requestAnimationFrame(f); else res();
+    })(t0);
+  });
+  chk(id);
+}
+
+/* ================= tools and steps ================= */
+const TOOLS = {
+ door: {
+  name: {en:'EV-Door'},
+  steps: [
+   { t:{en:'EVArchit toolbar'},
+     say:{en:'First, look at the toolbar at the top of SketchUp. The first EVArchit icon is EV-Door. We use it to create doors.'},
+     run: async id => { await go('icDoor',id,0,0,1100); pulse('icDoor',true); await wait(1500,id); } },
+   { t:{en:'Open EV-Door'},
+     say:{en:'Click the icon. The EV-Door dialog box opens.'},
+     run: async id => { pulse('icDoor',false); await click(id); $('dlg').style.display='block'; await wait(900,id); await go('tg',id,-40,-60,800); } },
+   { t:{en:'Choose a door type'},
+     say:{en:'On the left there are ten door types: flush, panel, glass, sliding, double leaf, barn, french, arched, louvered and fire door. We pick the panel door.'},
+     run: async id => {
+       for(const k of ['t_flush','t_glass','t_barn']){ await go(k,id,0,0,600); await wait(250,id); }
+       await go('t_panel',id,0,0,700); await click(id);
+       document.querySelectorAll('.tc').forEach(t=>t.classList.remove('on')); $('t_panel').classList.add('on');
+       setLeaf('#8b5a2b'); await wait(500,id); } },
+   { t:{en:'Set the size'},
+     say:{en:'Now set the size. Width 1000, height 2100 and thickness 45 millimetres. All sizes are in millimetres.'},
+     run: async id => { await go('fW',id); await click(id); await typeInto('fW','1000',id); await go('fH',id); await click(id); await typeInto('fH','2100',id); await go('fT',id); await click(id); await typeInto('fT','45',id); } },
+   { t:{en:'Pick a color'},
+     say:{en:'Click the color box and pick a color. The preview on the right changes immediately.'},
+     run: async id => { await go('fColor',id); await click(id); const p=$('pal'); const [x,y]=center('fColor'); p.style.left=(x-60)+'px'; p.style.top=(y+14)+'px'; p.style.display='flex'; await wait(500,id);
+       await go('sw4',id); await click(id); setLeaf('#7a2d2d'); p.style.display='none'; await wait(900,id); } },
+   { t:{en:'Opening system'},
+     say:{en:'Now the opening system. Choose the hinge side, turn on the door closer, and set the hand push force to sixty newtons.'},
+     run: async id => { await go('fHinge',id); await click(id); $('fHinge').textContent='Left'; await wait(400,id);
+       await go('fClose',id); await click(id); $('fClose').textContent='✓'; await go('fPush',id); await click(id); await typeInto('fPush','60',id); } },
+   { t:{en:'Engineering results'},
+     say:{en:'The engineering panel shows real physics. The leaf weighs about 47.9 kilograms, it needs 4 hinges, about 39 newtons at the handle to start opening, and roughly 2 seconds to open to 90 degrees.'},
+     run: async id => { await go('physBox',id,0,10,900); pulse('physBox',true);
+       const rows=[['Mass per leaf','47.9 kg'],['Hinges','4'],['Force at handle','39.3 N'],['Open time to 90°','2.1 s']];
+       for(const r of rows){ $('phys').innerHTML += `<div><span>${r[0]}</span><b>${r[1]}</b></div>`; await wait(1100,id); } pulse('physBox',false); } },
+   { t:{en:'Real view and test'},
+     say:{en:'Drag the slider on the right and the door swings open like a real one. Test it before placing it.'},
+     run: async id => { await go('pvk',id); await click(id); await animate(2200,0,1,v=>{ $('pvk').style.left=(v*95)+'%'; swing($('pvl'),-v*62); },id); await wait(500,id);
+       await animate(1500,1,0,v=>{ $('pvk').style.left=(v*95)+'%'; swing($('pvl'),-v*62); },id); } },
+   { t:{en:'Place in model'},
+     say:{en:'Now click Place in model, then click on the wall in SketchUp. The wall is cut and the door is placed.'},
+     run: async id => { await go('bPlace',id); pulse('bPlace',true); await click(id); pulse('bPlace',false); $('dlg').style.display='none';
+       await go('wall',id,-20,40,1000); await click(id);
+       const o=$('opening'); o.style.display='block'; if(!fast){ o.style.transform='scale(.2)'; await wait(50,id); o.style.transition='transform .6s'; o.style.transform='scale(1)'; await wait(700,id); o.style.transition='none'; }
+       swing($('leaf'),0); } },
+   { t:{en:'Open and close the door'},
+     say:{en:'Right-click the door and choose EV-Door Open Close. The door swings open over the calculated time.'},
+     run: async id => { await go('opening',id,0,20,900); await click(id);
+       const c=$('ctx'); const [x,y]=center('opening'); c.style.left=(x+10)+'px'; c.style.top=(y+20)+'px'; c.style.display='block'; await wait(600,id);
+       await go('ctxOp',id,-20,0,700); $('ctxOp').classList.add('hot'); await click(id); c.style.display='none';
+       await animate(2100,0,1,v=>swing($('leaf'),-v*62),id); } },
+   { t:{en:'Tool from the menu'},
+     say:{en:'You can also use the menu. Choose Extensions, EVArchit, then EV-Door Open Close, and click the door. It closes again.'},
+     run: async id => { await go('mExt',id); pulse('mExt',true); await click(id); pulse('mExt',false); const d=$('dd'); d.style.display='block'; await wait(500,id);
+       await go('ddOp',id,0,0,700); $('ddOp').classList.add('hot'); await click(id); d.style.display='none';
+       await go('opening',id,0,30,900); await click(id);
+       await animate(2100,1,0,v=>swing($('leaf'),-v*62),id); } },
+   { t:{en:'Done'},
+     say:{en:'That is how the EV-Door tool works. Next, choose EV-Window, EV-Boundary Wall or EV-Gate on the left to see how those tools work.'},
+     run: async id => { await go('icDoor',id,0,40,900); await wait(800,id); } }
+  ]
+ },
+};
+/* ================= extra chapters: Window, Boundary Wall, Gate ================= */
+const D2R = Math.PI/180;
+const ST = {};
+function resetState(){
+  ST.win  = {type:'double_casement', placed:false, show:0, f:0, mode:'turn', glass:'#bfe0ee', frame:'#f2f2ee'};
+  ST.bnd  = {type:'brick', placed:false, p:0, wall:'#e4ddd0', pil:'url(#brk)'};
+  ST.gate = {type:'double_swing', placed:false, f:0, infill:'mixed', metal:'#2b2f33', spear:true};
+  ST.stair = {type:'l_landing', placed:false, p:1, f:0};
+  ST.wall = {type:'brick10', placed:false, p:1, ops:[], mode:'iso', room:false, k:0};
+  ST.bal = {type:'glass', placed:false, p:1, mode:'iso'};
+  ST.fac = {type:'chhajja', placed:false, p:1, mode:'iso'};
+  ST.rail = {type:'iron_bar', placed:false, p:1, mode:'iso'};
+  ST.op = {list:[{kind:'door',x:500,w:1000,h:2100,sill:0},{kind:'window',x:4000,w:1200,h:1200,sill:900}], kind:'arch', mode:'front'};
+  ST.pv = 0; ST.cap = '';
+}
+resetState();
+
+const DEFS = `<defs>
+<pattern id="wbrk" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#cdb7a2"/><path d="M0 10H40M0 0V10M20 10V20" stroke="#b09a86" stroke-width="2" fill="none"/></pattern>
+<pattern id="brk" width="36" height="18" patternUnits="userSpaceOnUse"><rect width="36" height="18" fill="#a9452f"/><path d="M0 9H36M0 0V9M18 9V18" stroke="#d8cfc4" stroke-width="2" fill="none"/></pattern>
+<pattern id="blk" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#9ca0a3"/><path d="M0 10H40M0 0V10M20 10V20" stroke="#c4c4c0" stroke-width="2" fill="none"/></pattern>
+<pattern id="stn" width="46" height="30" patternUnits="userSpaceOnUse"><rect width="46" height="30" fill="#96928a"/><rect x="2" y="2" width="24" height="12" rx="3" fill="#9a8f80"/><rect x="28" y="3" width="16" height="12" rx="3" fill="#a89a88"/><rect x="2" y="17" width="14" height="11" rx="3" fill="#8e8576"/><rect x="18" y="17" width="26" height="11" rx="3" fill="#9a8f80"/></pattern>
+<pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L10 10M10 0L0 10" stroke="#8d97a3" stroke-width="1.2"/></pattern>
+<pattern id="brkmm" width="240" height="120" patternUnits="userSpaceOnUse"><rect width="240" height="120" fill="#a9452f"/><path d="M0 60H240M0 0V60M120 60V120" stroke="#d8cfc4" stroke-width="12" fill="none"/></pattern>
+</defs>`;
+
+/* ---------- dialog helpers (generic dialog #dlg2) ---------- */
+function fieldHTML(r){
+  const [id,l,v,k] = r;
+  if(k==='sw')  return `<div class="fl">${l}<div class="sw" id="${id}" style="background:${v}"></div></div>`;
+  if(k==='chk') return `<div class="fl">${l}<div class="chk" id="${id}">${v}</div></div>`;
+  return `<div class="fl">${l}<div class="inp" id="${id}">${v}</div></div>`;
+}
+function buildDialog(title, types, minifn, groups){
+  $('dt2').textContent = title;
+  $('tg2').innerHTML = types.map(([k,n])=>`<div class="tc" id="u_${k}">${minifn(k)}${n}</div>`).join('');
+  $('flds').innerHTML = groups.map(g=>`<div class="fs"><b>${g[0]}</b>${g[1].map(fieldHTML).join('')}</div>`).join('')
+    + `<div class="fl"><div class="btn" id="bPlace2">Place in model</div><div class="btn sec">Open/Close tool</div></div>`;
+  $('phys2').innerHTML = ''; $('pvk2').style.left = '0'; $('tg2').scrollTop = 0; $('flds').scrollTop = 0;
+}
+function revealIn(cid, id){ const c=$(cid), e=$(id); if(c && e && c.contains(e)) c.scrollTop = Math.max(0, e.offsetTop-70); }
+function reveal(id){ revealIn('flds', id); revealIn('tg2', id); }
+function pickType(k){ document.querySelectorAll('#tg2 .tc').forEach(t=>t.classList.remove('on')); const e=$('u_'+k); if(e) e.classList.add('on'); }
+async function typeField(fid, text, id){ reveal(fid); await go(fid,id); await click(id); await typeInto(fid,text,id); }
+async function setSel(fid, text, id){ reveal(fid); await go(fid,id); await click(id); $(fid).textContent = text; await wait(500,id); }
+async function pickColor(fid, idx, id, apply){
+  reveal(fid); await go(fid,id); await click(id);
+  const p=$('pal'), [x,y]=center(fid); p.style.left=Math.max(10,x-60)+'px'; p.style.top=(y+14)+'px'; p.style.display='flex'; await wait(500,id);
+  await go('sw'+idx,id); await click(id); $(fid).style.background = SW[idx]; apply(SW[idx]); p.style.display='none'; await wait(700,id);
+}
+async function rowsInto(box, rows, id){ $(box).innerHTML=''; for(const r of rows){ $(box).innerHTML += `<div><span>${r[0]}</span><b>${r[1]}</b></div>`; await wait(1000,id); } }
+function setHit(x,y,w,h){ const e=$('hit'); e.style.left=x+'px'; e.style.top=y+'px'; e.style.width=w+'px'; e.style.height=h+'px'; }
+function showCtx(items){
+  const c=$('ctx'), [x,y]=center('hit');
+  c.innerHTML = items.map((t,i)=>`<div id="cx${i}">${t}</div>`).join('');
+  c.style.left=(x+10)+'px'; c.style.top=(y+20)+'px'; c.style.display='block';
+}
+async function menuPick(items, idx, id){
+  await go('hit',id,0,10,800); await click(id); showCtx(items); await wait(500,id);
+  await go('cx'+idx,id,-20,0,700); $('cx'+idx).classList.add('hot'); await click(id); $('ctx').style.display='none';
+}
+
+/* ---------- mini icons ---------- */
+const WIN_T=[['fixed','Fixed'],['casement','Casement'],['double_casement','Double casement'],['sliding','Sliding'],['single_hung','Single hung'],['double_hung','Double hung'],['awning','Awning'],['tilt_turn','Tilt & turn'],['arched','Arched'],['louvered','Louvered']];
+const WIN_D={fixed:[1200,1200],casement:[700,1200],double_casement:[1300,1200],sliding:[1800,1200],single_hung:[900,1500],double_hung:[900,1500],awning:[1200,600],tilt_turn:[900,1300],arched:[800,1500],louvered:[700,1200]};
+const WIN_FIN={fixed:'Aluminium',casement:'Oak',double_casement:'Painted wood',sliding:'Aluminium',single_hung:'Pine',double_hung:'Painted wood',awning:'uPVC (white)',tilt_turn:'uPVC (white)',arched:'Walnut',louvered:'Aluminium'};
+function miniWin(k){
+  const gl='rgba(150,205,235,.85)', fr='#f1ece2';
+  const r=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#0006"/>`;
+  const tri=p=>`<polygon points="${p}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".9"/>`;
+  const ar=(d)=>`<path d="${d}" stroke="#3ea6ff" stroke-width="2" fill="none"/>`;
+  let o=r(10,2,38,46,fr);
+  switch(k){
+    case 'fixed': o+=r(14,6,30,38,gl); break;
+    case 'casement': o+=r(14,6,30,38,gl)+tri('14,6 44,25 14,44'); break;
+    case 'double_casement': o+=r(14,6,14,38,gl)+r(30,6,14,38,gl)+tri('14,6 28,25 14,44')+tri('44,6 30,25 44,44'); break;
+    case 'sliding': o+=r(14,6,14,38,gl)+r(30,6,14,38,gl)+ar('M33 25H41M38 22L41 25L38 28'); break;
+    case 'single_hung': o+=r(14,6,30,17,gl)+r(14,25,30,19,gl)+ar('M29 40V30M26 33L29 30L32 33'); break;
+    case 'double_hung': o+=r(14,6,30,17,gl)+r(14,25,30,19,gl)+ar('M29 40V30M26 33L29 30L32 33M29 10V20M26 17L29 20L32 17'); break;
+    case 'awning': o+=r(14,6,30,38,gl)+tri('14,44 29,6 44,44'); break;
+    case 'tilt_turn': o+=r(14,6,30,38,gl)+tri('14,6 44,25 14,44')+tri('14,44 29,18 44,44'); break;
+    case 'arched': o=`<path d="M10 48V18A19 16 0 0 1 48 18V48Z" fill="${fr}" stroke="#0006"/><path d="M14 44V19A15 12 0 0 1 44 19V44Z" fill="${gl}" stroke="#0006"/>`; break;
+    case 'louvered': o+=r(14,6,30,38,'#c9d3dc'); for(let y=9;y<42;y+=5) o+=`<path d="M14 ${y}H44" stroke="#6b7682" stroke-width="2"/>`; break;
+  }
+  return `<svg viewBox="0 0 58 50">${o}</svg>`;
+}
+const BND_T=[['brick','Brick wall'],['plaster','Plastered wall'],['pillar_grille','Pillar + MS grille'],['precast','Precast panel'],['stone','Stone wall'],['jali','Jali (perforated)'],['block','Block wall'],['wrought','Wrought-iron fence'],['picket','Wooden picket'],['chainlink','Chain-link fence']];
+function miniBnd(k){
+  return `<svg viewBox="-30 -225 760 260" preserveAspectRatio="xMidYMax meet"><rect x="-60" y="-300" width="860" height="300" fill="#cfe3f0"/><rect x="-60" y="0" width="860" height="40" fill="#8f9a7c"/>${bndSVG(k,1,true)}</svg>`;
+}
+const GATE_T=[['double_swing','Double swing gate'],['single_swing','Single swing gate'],['sliding','Cantilever sliding gate'],['bifold','Bi-folding gate'],['arched','Arched double gate']];
+function miniGate(k){
+  const g=gateG(k,0,'#2b2f33','mixed',true);
+  return `<svg viewBox="${g.vb}" style="background:#cfe3f0;border-radius:3px"><rect x="-9000" y="0" width="30000" height="3000" fill="#8f9a7c"/>${g.svg}</svg>`;
+}
+
+/* ---------- window drawing (px) ---------- */
+function winG(type, w, h, f, mode, glass, fc){
+  const fw=Math.max(5,Math.min(w,h)*.06), ix=fw, iy=fw, iw=w-2*fw, ih=h-2*fw, sw=Math.max(3,Math.min(w,h)*.045);
+  let o=`<rect width="${w}" height="${h}" fill="${fc}" stroke="#0006" stroke-width="1.5"/><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="#3b3631"/>`;
+  const pane=(x,y,pw,ph,tf,arch)=>{
+    const body=arch
+      ? `<path d="M${x} ${y+ph}V${y+pw*.5}A${pw/2} ${pw*.5} 0 0 1 ${x+pw} ${y+pw*.5}V${y+ph}Z" fill="${fc}" stroke="#0006"/><path d="M${x+sw} ${y+ph-sw}V${y+pw*.5}A${pw/2-sw} ${pw*.5-sw} 0 0 1 ${x+pw-sw} ${y+pw*.5}V${y+ph-sw}Z" fill="${glass}" opacity=".8"/>`
+      : `<rect x="${x}" y="${y}" width="${pw}" height="${ph}" fill="${fc}" stroke="#0006"/><rect x="${x+sw}" y="${y+sw}" width="${pw-2*sw}" height="${ph-2*sw}" fill="${glass}" opacity=".8"/><path d="M${x+sw+4} ${y+ph-sw-4}L${x+pw*.45} ${y+sw+4}" stroke="#fff" stroke-width="3" opacity=".35"/>`;
+    return `<g transform="${tf}">${body}</g>`;
+  };
+  const swing=(hx,cy,ff)=>{ const a=ff*70*D2R; return `translate(${hx},${cy}) scale(${Math.cos(a).toFixed(4)},${(1+.08*Math.sin(a)).toFixed(4)}) translate(${-hx},${-cy})`; };
+  const cy=iy+ih/2;
+  switch(type){
+    case 'fixed': o+=pane(ix+2,iy+2,iw-4,ih-4,''); break;
+    case 'casement': o+=pane(ix+2,iy+2,iw-4,ih-4,swing(ix+2,cy,f)); break;
+    case 'double_casement': { const lw=(iw-6)/2; o+=pane(ix+2,iy+2,lw,ih-4,swing(ix+2,cy,f))+pane(ix+4+lw,iy+2,lw,ih-4,swing(ix+4+2*lw,cy,f)); break; }
+    case 'sliding': { const lw=iw/2; o+=pane(ix+2,iy+2,lw-2,ih-4,'')+pane(ix+lw,iy+2,lw-2,ih-4,`translate(${-f*(lw-6)},0)`); break; }
+    case 'single_hung': { const hh=ih/2; o+=pane(ix+2,iy+2,iw-4,hh-2,'')+pane(ix+2,iy+hh,iw-4,hh-2,`translate(0,${-f*hh*.7})`); break; }
+    case 'double_hung': { const hh=ih/2; o+=pane(ix+2,iy+2,iw-4,hh-2,`translate(0,${f*hh*.55})`)+pane(ix+2,iy+hh,iw-4,hh-2,`translate(0,${-f*hh*.55})`); break; }
+    case 'awning': { const a=f*40*D2R, cx=ix+iw/2; o+=pane(ix+2,iy+2,iw-4,ih-4,`translate(${cx},${iy+2}) scale(${(1+.06*Math.sin(a)).toFixed(4)},${Math.cos(a).toFixed(4)}) translate(${-cx},${-(iy+2)})`); break; }
+    case 'tilt_turn':
+      if(mode==='tilt'){ const cx=ix+iw/2, by=iy+ih-2; o+=pane(ix+2,iy+2,iw-4,ih-4,`translate(${cx},${by}) scale(${(1-.07*f).toFixed(4)},${(1-.09*f).toFixed(4)}) translate(${-cx},${-by})`); }
+      else o+=pane(ix+2,iy+2,iw-4,ih-4,swing(ix+2,cy,f));
+      break;
+    case 'arched': o+=pane(ix+2,iy+2,iw-4,ih-4,swing(ix+2,cy,f),true); break;
+    case 'louvered': { const n=8, sh=(ih-4)/n; for(let i=0;i<n;i++){ const hh=Math.max(1.5,sh*(1-.85*f)); o+=`<rect x="${ix+2}" y="${iy+2+i*sh+(sh-hh)/2}" width="${iw-4}" height="${hh}" fill="#c9d3dc" stroke="#0006"/>`; } break; }
+  }
+  return o;
+}
+
+/* ---------- boundary wall drawing (px, ground at y = 0, up = negative) ---------- */
+function bndSVG(type, p, thumb){
+  const post = (type==='picket'||type==='chainlink'), PW = post?(type==='picket'?9:6):40, H=170, PH=post?H:H+22, PX=[0,310,620];
+  const ph=Math.min(1,p*2), wp=Math.max(0,(p-.5)*2), wallF=ST.bnd.wall, pilF=ST.bnd.pil, cap='#b9b9b4';
+  let w='', pil='';
+  PX.forEach(x=>{
+    if(post) pil+=`<rect x="${x}" y="${-PH}" width="${PW}" height="${PH}" fill="${type==='picket'?'#ddb97a':'#9aa4ae'}" stroke="#0005"/>`;
+    else pil+=`<rect x="${x}" y="${-PH}" width="${PW}" height="${PH}" fill="${pilF}" stroke="#0005"/><rect x="${x-5}" y="${-PH-8}" width="${PW+10}" height="8" fill="${cap}" stroke="#0005"/><polygon points="${x-3},${-PH-8} ${x+PW+3},${-PH-8} ${x+PW/2},${-PH-26}" fill="${cap}" stroke="#0005"/>`;
+  });
+  for(let i=0;i<2;i++){
+    const x0=PX[i]+PW, x1=PX[i+1], bw=x1-x0, R=(a,b,c,d,f)=>`<rect x="${a}" y="${-d}" width="${b-a}" height="${d-c}" fill="${f}" stroke="#0004"/>`;
+    switch(type){
+      case 'brick': w+=R(x0,x1,0,H,'url(#brk)')+R(x0,x1,H,H+8,cap); break;
+      case 'plaster': w+=R(x0,x1,0,H,wallF)+R(x0,x1,H*.6,H*.6+8,cap)+R(x0,x1,H,H+8,cap); break;
+      case 'pillar_grille': { w+=R(x0,x1,0,56,wallF)+R(x0,x1,56,62,cap); const n=Math.floor(bw/14); for(let k=0;k<n;k++){ const cx=x0+7+k*(bw-14)/(n-1); w+=`<rect x="${cx-2}" y="${-H}" width="4" height="${H-62}" fill="#2b2f33"/><polygon points="${cx-5},${-H} ${cx+5},${-H} ${cx},${-H-12}" fill="#2b2f33"/>`; } w+=R(x0,x1,H-10,H,'#2b2f33')+R(x0,x1,100,108,'#2b2f33'); break; }
+      case 'precast': for(let k=0;k<4;k++) w+=R(x0-4,x1+4,k*H/4+1,(k+1)*H/4-1,'#a8a8a4'); break;
+      case 'stone': w+=R(x0,x1,0,H-8,'url(#stn)')+R(x0,x1,H-8,H,cap); break;
+      case 'jali': { w+=R(x0,x1,0,50,'url(#brk)'); for(let a=x0;a<=x1-8;a+=(bw-8)/8) w+=R(a,a+8,50,H-14,'url(#brk)'); for(let z=50;z<=H-22;z+=(H-14-50-8)/5) w+=R(x0,x1,z,z+8,'url(#brk)'); w+=R(x0,x1,H-14,H,cap); break; }
+      case 'block': w+=R(x0,x1,0,H,'url(#blk)')+R(x0,x1,H,H+8,cap); break;
+      case 'wrought': { w+=R(x0,x1,0,22,wallF)+R(x0,x1,22,28,'#2b2f33'); const n=Math.floor(bw/13); for(let k=0;k<n;k++){ const cx=x0+6+k*(bw-12)/(n-1); w+=`<rect x="${cx-1.5}" y="${-(H-8)}" width="3" height="${H-34}" fill="#2b2f33"/><polygon points="${cx-5},${-(H-8)} ${cx+5},${-(H-8)} ${cx},${-(H+8)}" fill="#2b2f33"/>`; } w+=R(x0,x1,H-30,H-24,'#2b2f33')+R(x0,x1,60,66,'#2b2f33'); break; }
+      case 'picket': { w+=R(x0,x1,H*.18,H*.18+9,'#c69a58')+R(x0,x1,H*.62,H*.62+9,'#c69a58'); for(let a=x0+3;a<x1-9;a+=15) w+=`<polygon points="${a},${-8} ${a+9},${-8} ${a+9},${-(H-12)} ${a+4.5},${-H} ${a},${-(H-12)}" fill="#ddb97a" stroke="#0004"/>`; break; }
+      case 'chainlink': w+=`<rect x="${x0}" y="${-(H-8)}" width="${bw}" height="${H-20}" fill="url(#mesh)" stroke="#7d8793"/>`+R(x0,x1,H-8,H-3,'#9aa4ae')+R(x0,x1,8,12,'#9aa4ae'); break;
+    }
+  }
+  const clipW = 760*wp;
+  return `<clipPath id="bclip${thumb?'t':''}"><rect x="-10" y="-400" width="${clipW}" height="420"/></clipPath><g transform="scale(1,${ph})">${pil}</g><g clip-path="url(#bclip${thumb?'t':''})">${w}</g>`;
+}
+
+/* ---------- gate drawing (mm, ground at z = 0, up = negative y) ---------- */
+const GD={double_swing:{W:4000,pw:450,rise:350,maxA:100},single_swing:{W:1400,pw:400,rise:350,maxA:100},sliding:{W:4500,pw:450,rise:350,maxA:90},bifold:{W:3600,pw:450,rise:350,maxA:90},arched:{W:4200,pw:500,rise:600,maxA:100,arch:450}};
+function gateG(type, f, metal, infill, thumb){
+  const d=GD[type], W=d.W, pw=d.pw, H=1800, rise=d.rise, xr=pw+W, xm=pw+W/2, G=30, MID=6, ZB=100, ptop=H+rise;
+  const ar=d.arch||0, r_=ar?(W*W/4+ar*ar)/(2*ar):0, cz=H+ar-r_, arch=ar?(x=>cz+Math.sqrt(Math.max(r_*r_-(x-xm)**2,0))):null;
+  const L=[], ma=d.maxA;
+  if(type==='double_swing'||type==='arched'){ L.push({k:'swing',x0:pw+G,x1:xm-MID,px:pw+G,sign:1}); L.push({k:'swing',x0:xm+MID,x1:xr-G,px:xr-G,sign:-1}); }
+  else if(type==='single_swing') L.push({k:'swing',x0:pw+G,x1:xr-G,px:pw+G,sign:1});
+  else if(type==='sliding'){ const tail=Math.max(W*.5,pw+700); L.push({k:'slide',x0:pw+G,x1:xr-G+tail,sign:1,travel:W+60,tail}); }
+  else [{x0:pw+G,x1:xm-MID,left:true},{x0:xm+MID,x1:xr-G,left:false}].forEach(sd=>{ const half=(sd.x1-sd.x0)/2, xmid=sd.x0+half, sg=sd.left?1:-1, pivx=sd.left?sd.x0:sd.x1;
+    L.push({k:'fold_a',x0:sd.left?sd.x0:xmid,x1:sd.left?xmid:sd.x1,px:pivx,sign:sg}); L.push({k:'fold_b',x0:sd.left?xmid:sd.x0,x1:sd.left?sd.x1:xmid,px:pivx,hx:xmid,sign:sg}); });
+  const R=(a,b,c,dd,col)=>`<rect x="${a}" y="${-dd}" width="${b-a}" height="${dd-c}" fill="${col}"/>`;
+  const leaf=(x0,x1)=>{
+    const top=x=>arch?arch(x):H; let o=R(x0,x0+50,ZB,top(x0+25),metal)+R(x1-50,x1,ZB,top(x1-25),metal)+R(x0+50,x1-50,ZB,ZB+60,metal);
+    const ix0=x0+50, ix1=x1-50, zlo=ZB+60;
+    if(arch){ const n=Math.max(Math.ceil((ix1-ix0)/120),6), xs=Array.from({length:n+1},(_,i)=>ix0+(ix1-ix0)*i/n); o+=`<polygon points="${xs.map(x=>x+','+(-top(x))).concat(xs.slice().reverse().map(x=>x+','+(-(top(x)-60)))).join(' ')}" fill="${metal}"/>`; }
+    else o+=R(ix0,ix1,H-60,H,metal);
+    const bars=zl=>{ const cw=ix1-ix0, nb=Math.max(Math.round(cw/110),1); let b=''; for(let k=0;k<nb;k++){ const cx=ix0+cw*(k+.5)/nb, t=top(cx)+40; b+=`<rect x="${cx-9}" y="${-t}" width="18" height="${t-zl}" fill="${metal}"/>`+(ST.gate.spear||thumb?`<polygon points="${cx-22},${-t} ${cx+22},${-t} ${cx},${-t-80}" fill="${metal}"/>`:''); } return b; };
+    if(infill==='sheet') o+=(arch?'':R(ix0,ix1,zlo,H-60,metal));
+    else if(infill==='mixed'){ const zs=ZB+(H-ZB)*.42; o+=R(ix0,ix1,zlo,zs,metal)+R(ix0,ix1,zs,zs+50,metal)+bars(zs+50); }
+    else o+=R(ix0,ix1,(zlo+H-60)/2-20,(zlo+H-60)/2+20,metal)+bars(zlo);
+    return o;
+  };
+  const pilar=x=>`<rect x="${x}" y="${-ptop}" width="${pw}" height="${ptop}" fill="url(#brkmm)" stroke="rgba(0,0,0,.4)" stroke-width="6"/><rect x="${x-30}" y="${-ptop-60}" width="${pw+60}" height="60" fill="#b9b9b4" stroke="rgba(0,0,0,.4)" stroke-width="6"/><polygon points="${x-10},${-ptop-60} ${x+pw+10},${-ptop-60} ${x+pw/2},${-ptop-60-pw*.45}" fill="#b9b9b4" stroke="rgba(0,0,0,.4)" stroke-width="6"/>`;
+  let o=pilar(0)+pilar(xr), xmin=-300, xmax=2*pw+W+300;
+  if(type==='sliding'){ const l=L[0], p1=2*pw+W+120, p2=Math.max(pw+W+l.tail-300,p1+600); [p1,p2].forEach(x=>{ o+=R(x,x+100,0,H+60,'#8a9299')+R(x-40,x+140,0,ZB-5,'#555'); }); xmax=Math.max(xmax,l.x1+l.travel+300); }
+  L.forEach(lf=>{
+    let tf='';
+    if(lf.k==='swing'||lf.k==='fold_a') tf=`translate(${lf.px},0) scale(${Math.cos(lf.sign*ma*D2R*f).toFixed(4)},1) translate(${-lf.px},0)`;
+    else if(lf.k==='slide') tf=`translate(${(lf.sign*lf.travel*f).toFixed(1)},0)`;
+    else { const c=Math.cos(lf.sign*ma*D2R*f), hx2=lf.px+(lf.hx-lf.px)*c; tf=`translate(${hx2.toFixed(2)},0) scale(${c.toFixed(4)},1) translate(${-lf.hx},0)`; }
+    o+=`<g transform="${tf}">${leaf(lf.x0,lf.x1)}</g>`;
+  });
+  const top=Math.max(ptop+60+pw*.45,H+ar)+150;
+  return {svg:o, vb:`${xmin} ${-top} ${xmax-xmin} ${top+150}`};
+}
+
+/* ---------- scene + preview rendering ---------- */
+function sceneWin(){
+  const w=ST.win, d=WIN_D[w.type], k=Math.min(.2,400/d[0],270/d[1]), pw=d[0]*k, ph=d[1]*k, x=450-pw/2, y=205-ph/2;
+  let o=`<rect x="210" y="40" width="480" height="330" fill="url(#wbrk)" stroke="#8f7c69" stroke-width="2"/>`;
+  if(w.placed){ const s=.3+.7*w.show; o+=`<g transform="translate(450,205) scale(${s}) translate(${-pw/2},${-ph/2})" opacity="${Math.min(1,w.show*1.5)}">${winG(w.type,pw,ph,w.f,w.mode,w.glass,w.frame)}</g>`; }
+  setHit(x,y,pw,ph); return o;
+}
+function sceneBnd(){
+  let o=`<rect x="-5" y="318" width="910" height="100" fill="#7f9a6d"/><line x1="0" y1="318" x2="900" y2="318" stroke="#5c6650" stroke-width="3"/>`;
+  if(ST.bnd.placed) o+=`<g transform="translate(70,318) scale(1.1)">${bndSVG(ST.bnd.type,ST.bnd.p,false)}</g>`;
+  setHit(70,160,730,160); return o;
+}
+function sceneGate(){
+  let o=`<rect x="-5" y="330" width="910" height="100" fill="#7f9a6d"/>`;
+  if(ST.gate.placed){ const g=gateG(ST.gate.type,ST.gate.f,ST.gate.metal,ST.gate.infill,false); o+=`<svg x="40" y="24" width="820" height="312" viewBox="${g.vb}" preserveAspectRatio="xMidYMax meet"><rect x="-9000" y="0" width="30000" height="3000" fill="#7f9a6d"/>${g.svg}</svg>`; }
+  setHit(250,90,400,240); return o;
+}
+function renderScene(){
+  if(curTool==='door') return;
+  let o='';
+  if(curTool==='win') o=sceneWin(); else if(curTool==='bnd') o=sceneBnd(); else if(curTool==='gate') o=sceneGate(); else if(curTool==='stair') o=sceneStair(); else if(curTool==='wall') o=sceneWall(); else if(curTool==='bal') o=sceneBal(); else if(curTool==='fac') o=sceneFac(); else if(curTool==='rail') o=sceneRail(); else if(curTool==='open') o=sceneOp();
+  if(ST.cap) o+=`<text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#10202e" stroke="#fff" stroke-width="5" paint-order="stroke">${ST.cap}</text>`;
+  $('scene').innerHTML = o;
+}
+function renderPreview(){
+  const sv=$('pv2'); if(!sv) return;
+  let o='<rect width="300" height="150" fill="#2d333b"/>';
+  if(curTool==='win'){ const w=ST.win, d=WIN_D[w.type], k=Math.min(200/d[0],110/d[1]), pw=d[0]*k, ph=d[1]*k;
+    o+=`<rect x="20" y="8" width="260" height="134" fill="#8d939b"/><g transform="translate(${150-pw/2},${75-ph/2})">${winG(w.type,pw,ph,ST.pv,w.mode,w.glass,w.frame)}</g>`; }
+  else if(curTool==='bnd'){ const b=ST.bnd; o+=`<rect x="0" y="118" width="300" height="32" fill="#7f9a6d"/><svg x="8" y="6" width="284" height="116" viewBox="-20 -230 740 250" preserveAspectRatio="xMidYMax meet">${bndSVG(b.type,1,false)}</svg>`; }
+  else if(curTool==='gate'){ const g=gateG(ST.gate.type,ST.pv,ST.gate.metal,ST.gate.infill,false); o+=`<rect x="0" y="118" width="300" height="32" fill="#7f9a6d"/><svg x="4" y="4" width="292" height="142" viewBox="${g.vb}" preserveAspectRatio="xMidYMax meet"><rect x="-9000" y="0" width="30000" height="3000" fill="#7f9a6d"/>${g.svg}</svg>`; }
+  else if(curTool==='stair'){ o+=previewStair(); }
+  else if(curTool==='wall'){ o+=previewWall(); }
+  else if(curTool==='bal'){ o+=previewBal(); }
+  else if(curTool==='fac'){ o+=previewFac(); }
+  else if(curTool==='rail'){ o+=previewRail(); }
+  else if(curTool==='open'){ o+=previewOp(); }
+  sv.innerHTML = o;
+}
+
+/* ---------- step builders ---------- */
+const sToolbar=(icon,say)=>({t:{en:'EVArchit toolbar'}, say:{en:say}, run: async id=>{ await go(icon,id,0,0,1100); pulse(icon,true); await wait(1500,id); }});
+const sOpen=(icon,title,types,mini,groups,say)=>({t:{en:'Open '+title}, say:{en:say}, run: async id=>{
+  pulse(icon,false); await click(id); buildDialog(title,types,mini,groups); $('dlg2').style.display='block'; pickType(types[0][0]); renderPreview(); await wait(900,id); await go('tg2',id,-40,-60,800); }});
+async function chooseType(keys, final, id, apply){
+  for(const k of keys){ revealIn('tg2','u_'+k); await go('u_'+k,id,0,0,600); await wait(250,id); }
+  revealIn('tg2','u_'+final); await go('u_'+final,id,0,0,700); await click(id); pickType(final); apply(final); renderPreview(); renderScene(); await wait(600,id);
+}
+async function placeIt(id, setPlaced){
+  reveal('bPlace2'); await go('bPlace2',id); pulse('bPlace2',true); await click(id); pulse('bPlace2',false); $('dlg2').style.display='none';
+  renderScene(); await go('hit',id,0,20,1000); await click(id); await setPlaced();
+}
+
+TOOLS.win = {
+ name:{en:'EV-Window'},
+ steps:[
+  sToolbar('icWin','The second EVArchit icon is EV-Window. We use it to create windows.'),
+  sOpen('icWin','EV-Window',WIN_T,miniWin,[
+    ['Size (mm)',[['f_w','Overall width','1200'],['f_h','Overall height','1200']]],
+    ['Frame and sash',[['f_mat','Material','Aluminium'],['f_col','Frame color','#f2f2ee','sw']]],
+    ['Glass',[['f_gl','Glass type','Clear'],['f_bar','Horizontal bars','0']]],
+    ['Opening system',[['f_hinge','Hinge side','Left'],['f_dir','Opens toward','Front (-Y)'],['f_push','Hand push force (N)','10']]]
+  ],'Click the icon. The EV-Window dialog box opens.'),
+  { t:{en:'Choose a window type'}, say:{en:'There are ten window types: fixed, casement, double casement, sliding, single hung, double hung, awning, tilt and turn, arched and louvered. We pick the double casement window.'},
+    run: async id=>{ await chooseType(['fixed','sliding','awning','louvered'],'double_casement',id,k=>{ ST.win.type=k; $('f_w').textContent=WIN_D[k][0]; $('f_h').textContent=WIN_D[k][1]; $('f_mat').textContent=WIN_FIN[k]; $('f_push').textContent='8'; }); } },
+  { t:{en:'Size, material and color'}, say:{en:'Set the width and height in millimetres, choose the frame material, and pick a color. The real texture of the material is used.'},
+    run: async id=>{ await typeField('f_w','1300',id); await typeField('f_h','1200',id); await setSel('f_mat','Painted wood',id); await pickColor('f_col',2,id,c=>{ ST.win.frame=c; renderPreview(); }); } },
+  { t:{en:'Glass and bars'}, say:{en:'Choose the glass type. There are clear, tinted, reflective, frosted and reeded glass. You can also add horizontal and vertical bars.'},
+    run: async id=>{ await setSel('f_gl','Tinted green',id); ST.win.glass='#7fb59a'; renderPreview(); await typeField('f_bar','2',id); } },
+  { t:{en:'Opening system'}, say:{en:'Choose the hinge side, the direction it opens, and the hand push force. The tool uses these to calculate the opening time.'},
+    run: async id=>{ await setSel('f_hinge','Left',id); await setSel('f_dir','Front (-Y)',id); await typeField('f_push','8',id); } },
+  { t:{en:'Engineering results'}, say:{en:'The engineering panel shows real checks, for example the glass area, whether safety glass is advised, the U-value, the hinge loads, and how long the sash takes to open with your push force. These are example numbers.'},
+    run: async id=>{ await go('physBox2',id,0,10,900); pulse('physBox2',true); await rowsInto('phys2',[['Glass area (total)','2.34 m²'],['Safety glass','not required'],['U-value (estimate)','3.4 W/m²K'],['Hinges','3 per sash'],['Opening time, 8 N','1.9 s']],id); pulse('physBox2',false); } },
+  { t:{en:'Real view and test'}, say:{en:'Drag the slider on the right and both sashes swing open like a real window. Test it before placing it.'},
+    run: async id=>{ await go('pvk2',id); await click(id); await animate(2200,0,1,v=>{ $('pvk2').style.left=(v*95)+'%'; ST.pv=v; renderPreview(); },id); await wait(500,id); await animate(1500,1,0,v=>{ $('pvk2').style.left=(v*95)+'%'; ST.pv=v; renderPreview(); },id); } },
+  { t:{en:'Place in model'}, say:{en:'Click Place in model, then click on the wall in SketchUp. The wall is cut and the window is placed.'},
+    run: async id=>{ ST.pv=0; await placeIt(id, async()=>{ ST.win.placed=true; await animate(600,0,1,v=>{ ST.win.show=v; renderScene(); },id); ST.win.show=1; renderScene(); }); } },
+  { t:{en:'Open and close the window'}, say:{en:'Right-click the window and choose EV-Window Open Close. Both sashes swing open, and swing closed again.'},
+    run: async id=>{ await menuPick(['Erase','Hide','EV-Window Open / Close'],2,id);
+      await animate(2000,0,1,v=>{ ST.win.f=v; renderScene(); },id); await wait(700,id); await animate(1800,1,0,v=>{ ST.win.f=v; renderScene(); },id); } },
+  { t:{en:'Tilt and turn window'}, say:{en:'A tilt and turn window has three commands in the right-click menu: Open turn, Open tilt, and Close. Turn swings the sash like a door. Tilt leans it in at the top for ventilation.'},
+    run: async id=>{ ST.win.type='tilt_turn'; ST.win.f=0; ST.win.mode='turn'; renderScene();
+      const items=['EV-Window Open (turn)','EV-Window Open (tilt)','EV-Window Close'];
+      await menuPick(items,0,id); await animate(1800,0,1,v=>{ ST.win.f=v; renderScene(); },id); await wait(500,id);
+      await menuPick(items,2,id); await animate(1500,1,0,v=>{ ST.win.f=v; renderScene(); },id);
+      ST.win.mode='tilt'; await menuPick(items,1,id); await animate(1500,0,1,v=>{ ST.win.f=v; renderScene(); },id); await wait(500,id);
+      await menuPick(items,2,id); await animate(1300,1,0,v=>{ ST.win.f=v; renderScene(); },id); } },
+  { t:{en:'All ten windows move'}, say:{en:'Every window type has its own real motion: swinging, sliding, hung sashes going up and down, awning, arched, and louvers that turn like blinds. Here they are one by one.'},
+    run: async id=>{ ST.win.f=0; ST.win.mode='turn';
+      for(const [k,n] of WIN_T){ ST.win.type=k; ST.cap=n; ST.win.f=0; renderScene(); await wait(350,id);
+        await animate(1300,0,1,v=>{ ST.win.f=v; renderScene(); },id); await wait(250,id); await animate(1000,1,0,v=>{ ST.win.f=v; renderScene(); },id); }
+      ST.cap=''; ST.win.type='double_casement'; renderScene(); } },
+  { t:{en:'Done'}, say:{en:'That is how the EV-Window tool works. Next, the EV-Boundary Wall tool.'},
+    run: async id=>{ await go('icWin',id,0,40,900); await wait(800,id); } }
+ ]
+};
+
+TOOLS.bnd = {
+ name:{en:'EV-Boundary Wall'},
+ steps:[
+  sToolbar('icBnd','The third EVArchit icon is EV-Boundary Wall. We use it to create boundary walls and fences.'),
+  sOpen('icBnd','EV-Boundary Wall',BND_T,miniBnd,[
+    ['Size (mm)',[['b_len','Total length','6000'],['b_hgt','Height','2100'],['b_bay','Pillar spacing','3000']]],
+    ['Material and color',[['b_wm','Wall material','Plastered / painted'],['b_wc','Wall color','#e4ddd0','sw'],['b_pm','Pillar material','Brick']]],
+    ['Top and foundation',[['b_cap','Cap style','Pitched coping'],['b_ft','Footing depth','600']]],
+    ['Design loads',[['b_wind','Design wind speed (m/s)','45'],['b_soil','Soil pressure (kPa)','100']]]
+  ],'Click the icon. The EV-Boundary Wall dialog box opens.'),
+  { t:{en:'Choose a wall type'}, say:{en:'There are ten types: brick, plastered, pillar with grille, precast panel, stone, jali, block, wrought iron fence, wooden picket and chain link. We pick the pillar with M S grille.'},
+    run: async id=>{ await chooseType(['brick','stone','picket','chainlink'],'pillar_grille',id,k=>{ ST.bnd.type=k; }); } },
+  { t:{en:'Set the size'}, say:{en:'Set the total length, the height, and the pillar spacing. The tool works out how many pillars and bays you need.'},
+    run: async id=>{ await typeField('b_len','6000',id); await typeField('b_hgt','2100',id); await typeField('b_bay','3000',id); } },
+  { t:{en:'Material and color'}, say:{en:'Choose the wall and pillar materials. They use real textures, and you can change the color. The preview changes immediately.'},
+    run: async id=>{ await setSel('b_wm','Plastered / painted',id); await pickColor('b_wc',1,id,c=>{ ST.bnd.wall=c; renderPreview(); }); await setSel('b_pm','Brick',id); } },
+  { t:{en:'Top and foundation'}, say:{en:'Choose the cap on top of the pillars, and the footing depth. The footing is shown in the model.'},
+    run: async id=>{ await setSel('b_cap','Pitched coping',id); await typeField('b_ft','600',id); } },
+  { t:{en:'Design loads and results'}, say:{en:'Enter the design wind speed and the soil pressure. The panel checks overturning, the soil pressure under the footing and the bending of the pillar, and it lists quantities like bricks and concrete. These are example numbers.'},
+    run: async id=>{ await typeField('b_wind','45',id); await typeField('b_soil','100',id); await go('physBox2',id,0,10,900); pulse('physBox2',true);
+      await rowsInto('phys2',[['Wind pressure','1241 Pa'],['Overturning safety factor','1.9 (target 1.5)'],['Max soil pressure','62 kPa'],['Pillar base tension','0.21 MPa'],['Footing concrete','2.9 m³']],id); pulse('physBox2',false); } },
+  { t:{en:'Place in model'}, say:{en:'Click Place in model, then click the ground. The wall is built. It runs along the red axis, and its start is the left end.'},
+    run: async id=>{ ST.bnd.placed=true; ST.bnd.p=0; await placeIt(id, async()=>{ await animate(2600,0,1,v=>{ ST.bnd.p=v; renderScene(); },id); ST.bnd.p=1; renderScene(); }); } },
+  { t:{en:'All ten types'}, say:{en:'Here are all ten types built one after another, each with its own real texture and details.'},
+    run: async id=>{ for(const [k,n] of BND_T){ ST.bnd.type=k; ST.cap=n; ST.bnd.p=0; renderScene(); await wait(250,id); await animate(1400,0,1,v=>{ ST.bnd.p=v; renderScene(); },id); await wait(500,id); }
+      ST.cap=''; ST.bnd.type='pillar_grille'; ST.bnd.p=1; renderScene(); } },
+  { t:{en:'Done'}, say:{en:'That is how the EV-Boundary Wall tool works. Next, the EV-Gate tool.'},
+    run: async id=>{ await go('icBnd',id,0,40,900); await wait(800,id); } }
+ ]
+};
+
+TOOLS.gate = {
+ name:{en:'EV-Gate'},
+ steps:[
+  sToolbar('icGate','The fourth EVArchit icon is EV-Gate. We use it to create the main gate of a boundary. A gate brings its own two pillars, so you do not need a boundary wall.'),
+  sOpen('icGate','EV-Gate',GATE_T,miniGate,[
+    ['Size (mm)',[['g_w','Clear opening','4000'],['g_h','Gate height','1800'],['g_p','Pillar size','450']]],
+    ['Leaf design',[['g_inf','Infill','Sheet below + bars'],['g_col','Leaf color','#2b2f33','sw'],['g_sp','Spear tips','✓','chk']]],
+    ['Pillars',[['g_pm','Pillar material','Brick'],['g_cap','Cap style','Pitched coping']]],
+    ['Opening and motion',[['g_dir','Opens toward','Inward (+Y)'],['g_ang','Max opening angle','100'],['g_t','Open / close time (s)','6']]],
+    ['Foundation and loads',[['g_ft','Footing depth','700'],['g_wind','Design wind speed (m/s)','45']]]
+  ],'Click the icon. The EV-Gate dialog box opens.'),
+  { t:{en:'Choose a gate type'}, say:{en:'There are five gate types: double swing, single swing, cantilever sliding, bi-folding, and arched double gate. We pick the double swing gate.'},
+    run: async id=>{ await chooseType(['sliding','bifold','arched'],'double_swing',id,k=>{ ST.gate.type=k; }); } },
+  { t:{en:'Set the size'}, say:{en:'Set the clear opening between the pillars, the gate height, and the pillar size. All sizes are in millimetres.'},
+    run: async id=>{ await typeField('g_w','4000',id); await typeField('g_h','1800',id); await typeField('g_p','450',id); } },
+  { t:{en:'Leaf design and color'}, say:{en:'Design the leaf. Choose bars, a full sheet, or a sheet below with bars above. Pick the leaf color, and switch on the spear tips if you like them.'},
+    run: async id=>{ await setSel('g_inf','Sheet below + bars',id); ST.gate.infill='mixed'; renderPreview(); await pickColor('g_col',5,id,c=>{ ST.gate.metal=c; renderPreview(); }); reveal('g_sp'); await go('g_sp',id); await click(id); $('g_sp').textContent='✓'; ST.gate.spear=true; renderPreview(); await wait(500,id); } },
+  { t:{en:'Pillars'}, say:{en:'The two main pillars are part of the gate. Choose their material and the cap on top. They use the same real textures as the boundary wall.'},
+    run: async id=>{ await setSel('g_pm','Brick',id); await setSel('g_cap','Pitched coping',id); } },
+  { t:{en:'Opening and motion'}, say:{en:'Choose the direction the gate opens, the maximum angle, and the time it takes to open. The sliding gate asks for the slide direction and the tail length instead of an angle.'},
+    run: async id=>{ await setSel('g_dir','Inward (+Y)',id); await typeField('g_ang','100',id); await typeField('g_t','6',id); } },
+  { t:{en:'Foundation and results'}, say:{en:'Set the footing depth and the design wind speed. The panel shows the leaf weight, the wind force, the hand push needed, the hinge loads, and whether the pillar footing is safe. These are example numbers.'},
+    run: async id=>{ await typeField('g_ft','700',id); await typeField('g_wind','45',id); await go('physBox2',id,0,10,900); pulse('physBox2',true);
+      await rowsInto('phys2',[['Moving mass','2 × 61 kg'],['Wind on one leaf','1.9 kN'],['Hand push at free edge','9 N'],['Peak edge speed','1.1 m/s'],['Hinge pillar safety factor','1.9 (target 1.5)']],id); pulse('physBox2',false); } },
+  { t:{en:'Animated preview'}, say:{en:'Press Open, or drag the slider, and the preview moves the gate with the same motion the model will use. Test it before placing.'},
+    run: async id=>{ await go('pvk2',id); await click(id); await animate(2600,0,1,v=>{ $('pvk2').style.left=(v*95)+'%'; ST.pv=v; renderPreview(); },id); await wait(500,id); await animate(1800,1,0,v=>{ $('pvk2').style.left=(v*95)+'%'; ST.pv=v; renderPreview(); },id); } },
+  { t:{en:'Place in model'}, say:{en:'Click Place in model, then click the ground. The gate is placed with its two pillars. No boundary wall is needed.'},
+    run: async id=>{ ST.pv=0; await placeIt(id, async()=>{ ST.gate.placed=true; ST.gate.f=0; renderScene(); await wait(700,id); }); } },
+  { t:{en:'Open and close the gate'}, say:{en:'Right-click the gate and choose EV-Gate Open Close. Both leaves swing open over the set time, with a smooth start and stop. Choose it again and the gate closes.'},
+    run: async id=>{ await menuPick(['Erase','Hide','EV-Gate Open / Close'],2,id);
+      await animate(3000,0,1,v=>{ ST.gate.f=v; renderScene(); },id); await wait(800,id);
+      await menuPick(['Erase','Hide','EV-Gate Open / Close'],2,id); await animate(2600,1,0,v=>{ ST.gate.f=v; renderScene(); },id); } },
+  { t:{en:'Tool from the menu'}, say:{en:'You can also use the menu. Choose Extensions, EVArchit, then EV-Gate Open Close, and click the gate.'},
+    run: async id=>{ await go('mExt',id); pulse('mExt',true); await click(id); pulse('mExt',false); const d=$('dd'); d.style.display='block'; await wait(500,id);
+      await go('ddGateOp',id,0,0,700); $('ddGateOp').classList.add('hot'); await click(id); d.style.display='none';
+      await go('hit',id,0,30,900); await click(id); await animate(3000,0,1,v=>{ ST.gate.f=v; renderScene(); },id); await wait(600,id); await animate(2600,1,0,v=>{ ST.gate.f=v; renderScene(); },id); } },
+  { t:{en:'All five gates move'}, say:{en:'Every gate type has its own real motion. The double swing and arched gates swing on their pillars, the single gate swings on one hinge, the cantilever gate slides sideways on rollers, and the bi-folding gate folds like an accordion. Here they are one by one.'},
+    run: async id=>{ ST.gate.placed=true;
+      for(const [k,n] of GATE_T){ ST.gate.type=k; ST.cap=n; ST.gate.f=0; renderScene(); await wait(450,id);
+        await animate(2400,0,1,v=>{ ST.gate.f=v; renderScene(); },id); await wait(500,id); await animate(2000,1,0,v=>{ ST.gate.f=v; renderScene(); },id); await wait(300,id); }
+      ST.cap=''; ST.gate.type='double_swing'; renderScene(); } },
+  { t:{en:'Done'}, say:{en:'That is how the EV-Gate tool works. Next, the EV-Stair tool.'},
+    run: async id=>{ await go('icGate',id,0,40,900); await wait(800,id); } }
+ ]
+};
+
+
+/* ---------- EV-Stair (geometry comes from ../stair/stair_geom.js) ---------- */
+const SG = StairGeom, STC = {};
+const SCOL = {tread:'#B98B5A',riser:'#F2F2EE',struct:'#A8A8A4',rail:'#2B2F33',glass:'#BFE0EE',wall:'#E4DDD0'};
+function stairData(type){
+  if(!STC[type]){ const res=SG.generate({type}); STC[type]={res, iso:SG.boxOf(res,'iso',type==='loft'?[0,.25,.5,.75,1]:[0])}; }
+  return STC[type];
+}
+function stairSVG(type, p, f, mw, mh, sw){
+  const d=stairData(type), b=d.iso, pad=Math.max(b[2]-b[0],b[3]-b[1])*.04, w=b[2]-b[0]+2*pad, h=b[3]-b[1]+2*pad;
+  const cnt=type==='loft'?null:Math.round(p*d.res.solids.length);
+  const r=SG.render(d.res,SCOL,{f,count:cnt,sw:Math.max(w/sw,2)});
+  return {vb:`${b[0]-pad} ${b[1]-pad} ${w} ${h}`, svg:r.svg};
+}
+function miniStair(k){ const s=stairSVG(k,1,k==='loft'?.7:0,300); return `<svg viewBox="${s.vb}" style="background:#dbe8f2;border-radius:3px">${s.svg}</svg>`; }
+function sceneStair(){
+  let o='<rect x="-5" y="330" width="910" height="100" fill="#7f9a6d"/>';
+  if(ST.stair.placed){ const s=stairSVG(ST.stair.type,ST.stair.p,ST.stair.f,420); o+=`<svg x="30" y="14" width="840" height="340" viewBox="${s.vb}" preserveAspectRatio="xMidYMid meet">${s.svg}</svg>`; }
+  setHit(250,110,400,230); return o;
+}
+function previewStair(){
+  const s=stairSVG(ST.stair.type,ST.stair.type==='loft'?1:Math.max(ST.pv,0.0001),ST.stair.type==='loft'?ST.pv:0,260);
+  return `<rect x="0" y="122" width="300" height="28" fill="#7f9a6d"/><svg x="4" y="4" width="292" height="142" viewBox="${s.vb}" preserveAspectRatio="xMidYMid meet">${s.svg}</svg>`;
+}
+const STAIR_T = SG.TYPES;
+TOOLS.stair = {
+ name:{en:'EV-Stair'},
+ steps:[
+  sToolbar('icStair','The fifth EVArchit icon is EV-Stair. We use it to create stairs of many types.'),
+  sOpen('icStair','EV-Stair',STAIR_T,miniStair,[
+    ['Size (mm)',[['s_h','Floor-to-floor height','3000'],['s_w','Stair width','1000'],['s_t','Tread going','280']]],
+    ['Shape and structure',[['s_turn','Turns to the','Left'],['s_sup','Support','Side stringers'],['s_riser','Risers','Closed']]],
+    ['Railing',[['s_rail','Style','Balusters'],['s_rcol','Rail color','#2b2f33','sw'],['s_hh','Handrail height','900']]],
+    ['Materials',[['s_tf','Tread','Oak'],['s_tcol','Tread color','#8b5a2b','sw'],['s_sf','Structure','Concrete']]],
+    ['Loads',[['s_live','Design live load (kN/m²)','3']]]
+  ],'Click the icon. The EV-Stair dialog box opens.'),
+  { t:{en:'Choose a stair type'}, say:{en:'There are eight stair types: straight, L-shape with landing, U-shape with landing, L-shape with winders, spiral, helical or curved, floating, and a folding loft ladder. We pick the L-shape with landing.'},
+    run: async id=>{ await chooseType(['spiral','helical','floating','loft'],'l_landing',id,k=>{ ST.stair.type=k; ST.stair.p=1; ST.stair.f=0; }); } },
+  { t:{en:'Size and steps'}, say:{en:'Enter the floor to floor height, the stair width and the tread depth. The tool works out the number of risers and the exact riser height, so every step is the same.'},
+    run: async id=>{ await typeField('s_h','3000',id); await typeField('s_w','1000',id); await typeField('s_t','280',id); } },
+  { t:{en:'Shape and structure'}, say:{en:'Choose which way the stair turns, and how it is supported: side stringers, a concrete waist slab, or a steel center beam. Risers can be closed or open.'},
+    run: async id=>{ await setSel('s_turn','Left',id); await setSel('s_sup','Side stringers',id); await setSel('s_riser','Closed',id); } },
+  { t:{en:'Railing and materials'}, say:{en:'Choose the railing style, balusters, glass or steel rods, and its color. Then choose the tread material and color. Treads can be oak, pine, walnut, stone, concrete or steel.'},
+    run: async id=>{ await setSel('s_rail','Balusters',id); await pickColor('s_rcol',3,id,()=>{}); await typeField('s_hh','900',id); await setSel('s_tf','Oak',id); await pickColor('s_tcol',0,id,()=>{}); await setSel('s_sf','Concrete',id); } },
+  { t:{en:'Engineering results'}, say:{en:'The panel checks the stair. It shows the riser height, the Blondel comfort rule, the slope, the floor opening needed for headroom, the bending of the treads under a person, and the weight and quantities. These are example numbers.'},
+    run: async id=>{ await typeField('s_live','3',id); await go('physBox2',id,0,10,900); pulse('physBox2',true);
+      await rowsInto('phys2',[['Steps','18 × 166.7 mm'],['Blondel rule 2R + going','613 mm (ok)'],['Slope','30.8° (ok)'],['Floor opening for headroom','1420 mm'],['Tread bending, 1.5 kN','4.2 MPa (ok)'],['Self weight','12.4 kN']],id); pulse('physBox2',false); } },
+  { t:{en:'Watch it build'}, say:{en:'Drag the slider, or press Play, and the preview builds the stair step by step. For the loft ladder, the same slider folds and unfolds it.'},
+    run: async id=>{ ST.pv=0; renderPreview(); await go('pvk2',id); await click(id); await animate(2600,0,1,v=>{ $('pvk2').style.left=(v*95)+'%'; ST.pv=v; renderPreview(); },id); await wait(600,id); ST.pv=1; renderPreview(); } },
+  { t:{en:'Place in model'}, say:{en:'Click Place in model, then click the ground. The stair is placed with its first riser at the click, and it climbs along the green axis.'},
+    run: async id=>{ ST.stair.type='l_landing'; await placeIt(id, async()=>{ ST.stair.placed=true; ST.stair.p=0; await animate(3200,0,1,v=>{ ST.stair.p=v; renderScene(); },id); ST.stair.p=1; renderScene(); }); } },
+  { t:{en:'All the fixed stairs'}, say:{en:'Here are the seven fixed stair types, built one after another: straight, L, U, winders, spiral, helical and floating. Each has its own treads, supports and railing.'},
+    run: async id=>{ for(const [k,n] of STAIR_T){ if(k==='loft') continue; ST.stair.type=k; ST.stair.placed=true; ST.cap=n; ST.stair.p=0; renderScene(); await wait(250,id);
+        await animate(2200,0,1,v=>{ ST.stair.p=v; renderScene(); },id); await wait(700,id); }
+      ST.cap=''; ST.stair.type='l_landing'; ST.stair.p=1; renderScene(); } },
+  { t:{en:'Folding loft ladder'}, say:{en:'The loft ladder is the animated one. It has three sections that fold above the ceiling hatch. Right-click it and choose EV-Stair Open Close. The ladder unfolds and hangs down to the floor. Choose it again and it folds back up.'},
+    run: async id=>{ ST.stair.type='loft'; ST.stair.placed=true; ST.stair.p=1; ST.stair.f=0; ST.cap='Folding loft ladder'; renderScene();
+      await menuPick(['Erase','Hide','EV-Stair Open / Close'],2,id); await animate(3600,0,1,v=>{ ST.stair.f=v; renderScene(); },id); await wait(900,id);
+      await menuPick(['Erase','Hide','EV-Stair Open / Close'],2,id); await animate(3200,1,0,v=>{ ST.stair.f=v; renderScene(); },id); ST.cap=''; renderScene(); } },
+  { t:{en:'Tool from the menu'}, say:{en:'You can also use the menu. Choose Extensions, EVArchit, then EV-Stair Open Close, and click the loft ladder.'},
+    run: async id=>{ ST.stair.type='loft'; ST.stair.placed=true; ST.stair.p=1; ST.stair.f=0; renderScene();
+      await go('mExt',id); pulse('mExt',true); await click(id); pulse('mExt',false); const d=$('dd'); d.style.display='block'; await wait(500,id);
+      await go('ddStairOp',id,0,0,700); $('ddStairOp').classList.add('hot'); await click(id); d.style.display='none';
+      await go('hit',id,0,30,900); await click(id); await animate(3600,0,1,v=>{ ST.stair.f=v; renderScene(); },id); await wait(600,id); await animate(3200,1,0,v=>{ ST.stair.f=v; renderScene(); },id); } },
+  { t:{en:'Done'}, say:{en:'That is how the EV-Stair tool works. Next, the EV-Wall tool.'},
+    run: async id=>{ await go('icStair',id,0,40,900); await wait(800,id); } }
+ ]
+};
+
+
+/* ---------- EV-Wall (geometry comes from ../wall/wall_geom.js) ---------- */
+const WG = WallGeom;
+const WALL_BASE = {plinthH:400, beltZ:2500, top:'coping', outerHex:'#D8CDB8'};
+const WALL_OPS = [{kind:'door',x:500,w:1000,h:2100,sill:0},{kind:'window',x:2200,w:1200,h:1200,sill:900},{kind:'arch',x:3200,w:600,h:2200,sill:0}];
+function wallRes(type, ops, extra){ return WG.generate(Object.assign({type, L:type==='tile'?3000:type==='curtain'?5000:4000, openings:type==='curtain'?[]:ops}, WALL_BASE, type==='curtain'?{plinthH:0,beltZ:0,top:'none'}:{}, extra||{})); }
+function xfSolids(S,ang,tx,ty){ const c=Math.cos(ang),s=Math.sin(ang),f=q=>[tx+q[0]*c-q[1]*s,ty+q[0]*s+q[1]*c];
+  return S.map(o=>o.k==='plan'?Object.assign({},o,{poly:o.poly.map(f)}):Object.assign({},o,{p0:f(o.p0),p1:f(o.p1)})); }
+/* four chained walls around a room, drawn counter-clockwise (outside on the right), corners filled */
+const ROOM = [{ang:0,start:[0,0],L:4000,ops:[{kind:'door',x:600,w:1000,h:2100,sill:0},{kind:'window',x:2400,w:1200,h:1200,sill:900}]},
+  {ang:Math.PI/2,start:[4000,0],L:3000,ops:[{kind:'window',x:900,w:1200,h:1200,sill:900}]},
+  {ang:Math.PI,start:[4000,3000],L:4000,ops:[{kind:'window',x:1400,w:1200,h:1200,sill:900}]},
+  {ang:-Math.PI/2,start:[0,3000],L:3000,ops:[]}];
+let ROOMC=null;
+function roomData(){
+  if(!ROOMC){ const S=[],cum=[0]; let mats=null;
+    ROOM.forEach((w,i)=>{ const r=WG.generate(Object.assign({type:'brick10',L:w.L,openings:w.ops,e0:i?137.5:0,e1:i===3?137.5:0},WALL_BASE)); mats=r.mats; S.push(...xfSolids(r.solids,w.ang,w.start[0],w.start[1])); cum.push(S.length); });
+    const res={solids:S,info:{},mats}; ROOMC={res,cum,box:SG.boxOf(res,'iso',[0])}; }
+  return ROOMC;
+}
+function wallView(res, box, cnt, mode, swDiv){
+  const b=box, pad=Math.max(b[2]-b[0],b[3]-b[1])*.05, w=b[2]-b[0]+2*pad, h=b[3]-b[1]+2*pad;
+  const r=SG.render(res,WG.colors(res),{mode,count:cnt,sw:Math.max(w/swDiv,2)});
+  return {vb:`${b[0]-pad} ${b[1]-pad} ${w} ${h}`, svg:r.svg, b, pad, w, h};
+}
+function roomPointToScreen(x,y,vw){ /* screen position of a room corner (z = 0) inside the 840 x 340 scene box at (30,14) */
+  const k=Math.min(840/vw.w,340/vw.h), ox=30+(840-vw.w*k)/2, oy=14+(340-vw.h*k)/2, px=(x+y)*.866, py=(x-y)*.5;
+  return [ox+(px-(vw.b[0]-vw.pad))*k, oy+(py-(vw.b[1]-vw.pad))*k];
+}
+function sceneWall(){
+  const W_=ST.wall; let o='<rect x="-5" y="335" width="910" height="100" fill="#7f9a6d"/>';
+  if(W_.placed){
+    if(W_.room){ const d=roomData(), f=Math.min(3,Math.floor(W_.k)), a=d.cum[f], b=d.cum[Math.min(4,f+1)], cnt=W_.k>=4?d.res.solids.length:Math.round(a+(b-a)*(W_.k-f));
+      const v=wallView(d.res,d.box,cnt,'iso',520); o+=`<svg x="30" y="14" width="840" height="340" viewBox="${v.vb}" preserveAspectRatio="xMidYMid meet">${v.svg}</svg>`; }
+    else { const r=wallRes(W_.type,WALL_OPS), box=SG.boxOf(r,'iso',[0]), cnt=Math.round(W_.p*r.solids.length), v=wallView(r,box,cnt,'iso',420);
+      o+=`<svg x="30" y="14" width="840" height="340" viewBox="${v.vb}" preserveAspectRatio="xMidYMid meet">${v.svg}</svg>`; }
+  }
+  setHit(250,110,400,230); return o;
+}
+function previewWall(){
+  const W_=ST.wall, r=wallRes(W_.type,W_.ops,{}), box=SG.boxOf(r,W_.mode,[0]), v=wallView(r,box,null,W_.mode,300);
+  return `<rect x="0" y="122" width="300" height="28" fill="#7f9a6d" opacity=".6"/><svg x="4" y="4" width="292" height="142" viewBox="${v.vb}" preserveAspectRatio="xMidYMid meet">${v.svg}</svg>`;
+}
+function miniWall(k){ const r=wallRes(k,[{kind:'door',x:400,w:900,h:2100,sill:0},{kind:'window',x:1800,w:1000,h:1200,sill:900}],{L:k==='curtain'?3000:3600,plinthH:0,beltZ:0,top:'none'}), box=SG.boxOf(r,'iso',[0]), v=wallView(r,box,null,'iso',200);
+  return `<svg viewBox="${v.vb}" style="background:#dbe8f2;border-radius:3px">${v.svg}</svg>`; }
+const WALL_T = WG.TYPES;
+TOOLS.wall = {
+ name:{en:'EV-Wall'},
+ steps:[
+  sToolbar('icWall','The sixth EVArchit icon is EV-Wall. We use it to draw the walls of a building.'),
+  sOpen('icWall','EV-Wall',WALL_T,miniWall,[
+    ['Size (mm)',[['w_len','Wall length','4000'],['w_h','Wall height','3000'],['w_t','Total thickness','275']]],
+    ['Materials and finish',[['w_core','Wall body','Brick'],['w_out','Outer finish','Plaster'],['w_ocol','Outer color','#d8cdb8','sw'],['w_in','Inner finish','Plaster']]],
+    ['Details on the outside',[['w_pl','Plinth band height','400'],['w_belt','Belt band height','2500'],['w_top','Top of the wall','Coping slab']]],
+    ['Openings',[['w_o1','Door','x 500 · 1000 × 2100'],['w_o2','Window','x 2200 · 1200 × 1200 · sill 900'],['w_o3','Arch','x 3200 · 600 × 2200']]]
+  ],'Click the icon. The EV-Wall dialog box opens.'),
+  { t:{en:'Choose a wall type'}, say:{en:'There are ten wall types: brick ten inch, brick five inch partition, exposed brick, concrete block, cavity wall with insulation, R C C wall, stone clad, tiled wet wall, glass curtain wall, and drywall partition. We pick the ten inch plastered brick wall.'},
+    run: async id=>{ await chooseType(['cavity','stone','curtain','drywall'],'brick10',id,k=>{ ST.wall.type=k; ST.wall.ops=[]; ST.wall.p=1; }); } },
+  { t:{en:'Size'}, say:{en:'Enter the wall length, the height, and the total thickness. For brick, ten inch means two hundred and seventy five millimetres with plaster. The tool keeps the layers inside that thickness.'},
+    run: async id=>{ await typeField('w_len','4000',id); await typeField('w_h','3000',id); await typeField('w_t','275',id); } },
+  { t:{en:'Materials and finish'}, say:{en:'Choose the wall body, the outer finish and the inner finish. They use real textures, and you can change the color of the paint.'},
+    run: async id=>{ await setSel('w_core','Brick',id); await setSel('w_out','Plaster',id); await pickColor('w_ocol',1,id,()=>{}); await setSel('w_in','Plaster',id); } },
+  { t:{en:'Plinth, belt band and coping'}, say:{en:'Add a plinth band at the bottom, a belt band at lintel height, and a coping slab on top. These details run along the outside face and stop at the doors.'},
+    run: async id=>{ await typeField('w_pl','400',id); await typeField('w_belt','2500',id); await setSel('w_top','Coping slab',id); } },
+  { t:{en:'Openings'}, say:{en:'Add openings: a door, a window, an arch and a vent. Give the position from the start of the wall, the width, the height and the sill. Each opening is cut through every layer, and windows get a sill slab. You then place the EV-Door or EV-Window in the hole.'},
+    run: async id=>{ ST.wall.ops=[]; renderPreview(); for(let i=0;i<3;i++){ reveal('w_o'+(i+1)); await go('w_o'+(i+1),id); await click(id); ST.wall.ops.push(WALL_OPS[i]); renderPreview(); await wait(900,id); } } },
+  { t:{en:'Quantities and performance'}, say:{en:'The panel lists the wall area with and without openings, the weight, the U-value for heat, the number of bricks, and the plaster and paint area. These are the real numbers for this wall.'},
+    run: async id=>{ const i=wallRes('brick10',WALL_OPS).info; await go('physBox2',id,0,10,900); pulse('physBox2',true);
+      await rowsInto('phys2',[['Wall area gross / net',`${i.gross.toFixed(1)} / ${i.net.toFixed(1)} m²`],['Weight',`${i.weight.toFixed(2)} kN/m²`],['U-value',`${i.U.toFixed(2)} W/m²K`],['Bricks',`${i.bricks.toLocaleString()} pcs`],['Plaster',`${i.plasterA.toFixed(1)} m²`]],id); pulse('physBox2',false); } },
+  { t:{en:'Three views'}, say:{en:'The preview shows the wall in three views: 3D, front, and plan. In the plan view you can see every layer from the outside to the inside.'},
+    run: async id=>{ for(const m of ['iso','front','plan','iso']){ ST.wall.mode=m; renderPreview(); await wait(1300,id); } ST.wall.mode='iso'; renderPreview(); } },
+  { t:{en:'Draw walls'}, say:{en:'Click Draw walls, then click in SketchUp. Click the start, then click the end of the first wall. Keep clicking to chain the walls. The outside is on the right, so draw counter-clockwise around the building. The corners are filled automatically, and the last wall closes the loop.'},
+    run: async id=>{ ST.wall.type='brick10'; const d=roomData(); const vw=wallView(d.res,d.box,null,'iso',520); const C=[[0,0],[4000,0],[4000,3000],[0,3000],[0,0]];
+      reveal('bPlace2'); $('bPlace2').textContent='Draw walls'; await go('bPlace2',id); pulse('bPlace2',true); await click(id); pulse('bPlace2',false); $('dlg2').style.display='none';
+      ST.wall.placed=true; ST.wall.room=true; ST.wall.k=0; renderScene();
+      for(let i=0;i<5;i++){ const [sx,sy]=roomPointToScreen(C[i][0],C[i][1],vw); setHit(sx-3,sy-3,6,6); await go('hit',id,0,0,800); await click(id);
+        if(i>0){ await animate(900,i-1,i,v=>{ ST.wall.k=v; renderScene(); },id); ST.wall.k=i; renderScene(); } }
+      ST.wall.k=4; renderScene(); await wait(900,id); } },
+  { t:{en:'Single wall'}, say:{en:'You can also place one wall with Place one wall. It is placed at the click, with the length you entered.'},
+    run: async id=>{ ST.wall.room=false; ST.wall.type='brick10'; ST.wall.placed=true; ST.wall.p=0; renderScene(); await wait(300,id); await animate(2200,0,1,v=>{ ST.wall.p=v; renderScene(); },id); ST.wall.p=1; renderScene(); await wait(500,id); } },
+  { t:{en:'All ten wall types'}, say:{en:'Here are all ten wall types built one after another, each with its own layers, door, window, and details.'},
+    run: async id=>{ ST.wall.room=false; ST.wall.placed=true; for(const [k,n] of WALL_T){ ST.wall.type=k; ST.cap=n; ST.wall.p=0; renderScene(); await wait(250,id); await animate(1700,0,1,v=>{ ST.wall.p=v; renderScene(); },id); await wait(600,id); }
+      ST.cap=''; ST.wall.type='brick10'; ST.wall.p=1; renderScene(); } },
+  { t:{en:'Done'}, say:{en:'That is how the EV-Wall tool works. Next, the EV-Balcony tool.'},
+    run: async id=>{ await go('icWall',id,0,40,900); await wait(800,id); } }
+ ]
+};
+
+
+/* ---------- EV-Balcony (geometry comes from ../balcony/balcony_geom.js) ---------- */
+const BG = BalconyGeom;
+function xfT(S,tx,ty,tz){ const f=q=>[q[0]+tx,q[1]+ty];
+  return S.map(o=>o.k==='plan'?Object.assign({},o,{poly:o.poly.map(f),z0:o.z0+tz,z1:o.z1+tz}):Object.assign({},o,{p0:f(o.p0),p1:f(o.p1),prof:o.prof.map(q=>[q[0],q[1]+tz])})); }
+const BAL_FLOOR=3000, BAL_X=1500;
+let BALWALL=null;
+function balWall(){
+  if(!BALWALL){ const r=WG.generate({type:'brick10',L:6000,H:6000,plinthH:400,beltZ:0,top:'none',outerHex:'#D8CDB8',
+    openings:[{kind:'door',x:2500,w:1000,h:2100,sill:0},{kind:'window',x:600,w:1200,h:1200,sill:900},{kind:'window',x:4200,w:1200,h:1200,sill:900},
+              {kind:'door',x:2250,w:1500,h:2100,sill:BAL_FLOOR},{kind:'window',x:500,w:1200,h:1200,sill:BAL_FLOOR+900},{kind:'window',x:4300,w:1200,h:1200,sill:BAL_FLOOR+900}]});
+    BALWALL=r; }
+  return BALWALL;
+}
+function balRes(type){ return BG.generate({type}); }
+function balCombined(type){
+  const w=balWall(), b=balRes(type), yOut=w.info.yOut;
+  const bs=xfT(b.solids,BAL_X,yOut,BAL_FLOOR);
+  const mats=Object.assign({},w.mats,b.mats); const col=Object.assign({},WG.colors(w)); Object.keys(b.mats).forEach(k=>{ col[k]=b.mats[k].hex; });
+  return {res:{solids:w.solids.concat(bs),info:{},mats}, nWall:w.solids.length, nBal:bs.length, colors:col, bal:b};
+}
+function isoPt(x,y,z){ return [(x+y)*.866,(x-y)*.5-z]; }
+function balView(c, cnt, mode, swDiv){
+  const box=SG.boxOf(c.res,'iso',[0]), pad=Math.max(box[2]-box[0],box[3]-box[1])*.04, w=box[2]-box[0]+2*pad, h=box[3]-box[1]+2*pad;
+  const r=SG.render(c.res,c.colors,{mode:'iso',count:cnt,sw:Math.max(w/swDiv,2)});
+  return {vb:`${box[0]-pad} ${box[1]-pad} ${w} ${h}`, svg:r.svg, box, pad, w, h};
+}
+function balToScreen(x,y,z,v){ const k=Math.min(840/v.w,340/v.h), ox=30+(840-v.w*k)/2, oy=14+(340-v.h*k)/2, p=isoPt(x,y,z); return [ox+(p[0]-(v.box[0]-v.pad))*k, oy+(p[1]-(v.box[1]-v.pad))*k]; }
+function sceneBal(){
+  const B_=ST.bal; let o='<rect x="-5" y="338" width="910" height="100" fill="#7f9a6d"/>';
+  const c=balCombined(B_.type), cnt=c.nWall+Math.round((B_.placed?B_.p:0)*c.nBal), v=balView(c,cnt,'iso',520);
+  o+=`<svg x="30" y="14" width="840" height="340" viewBox="${v.vb}" preserveAspectRatio="xMidYMid meet">${v.svg}</svg>`;
+  setHit(250,110,400,230); return o;
+}
+function previewBal(){
+  const B_=ST.bal, r=balRes(B_.type), box=SG.boxOf(r,B_.mode,[0]), pad=Math.max(box[2]-box[0],box[3]-box[1])*.06, w=box[2]-box[0]+2*pad, h=box[3]-box[1]+2*pad;
+  const out=SG.render(r,BG.colors(r),{mode:B_.mode,sw:Math.max(w/300,2)});
+  return `<rect x="0" y="122" width="300" height="28" fill="#7f9a6d" opacity=".6"/><svg x="4" y="4" width="292" height="142" viewBox="${box[0]-pad} ${box[1]-pad} ${w} ${h}" preserveAspectRatio="xMidYMid meet">${out.svg}</svg>`;
+}
+function miniBal(k){ const r=balRes(k), box=SG.boxOf(r,'iso',[0]), pad=Math.max(box[2]-box[0],box[3]-box[1])*.06, w=box[2]-box[0]+2*pad, h=box[3]-box[1]+2*pad;
+  return `<svg viewBox="${box[0]-pad} ${box[1]-pad} ${w} ${h}" style="background:#dbe8f2;border-radius:3px">${SG.render(r,BG.colors(r),{sw:Math.max(w/160,3)}).svg}</svg>`; }
+const BAL_T = BG.TYPES;
+TOOLS.bal = {
+ name:{en:'EV-Balcony'},
+ steps:[
+  sToolbar('icBalcony','The seventh EVArchit icon is EV-Balcony. We use it to create balconies and verandas.'),
+  sOpen('icBalcony','EV-Balcony',BAL_T,miniBal,[
+    ['Size (mm)',[['b_shape','Balcony shape','Straight balcony'],['b_w','Width along the wall','3000'],['b_d','Projection (depth)','1500'],['b_t','Slab thickness','150'],['b_h','Railing height','1000']]],
+    ['Railing',[['b_sides','Railing on','All open edges'],['b_rail','Rail material','Steel'],['b_rcol','Rail color','#2b2f33','sw'],['b_gap','Largest gap in the guard','100']]],
+    ['Slab and floor',[['b_slab','Slab finish','Concrete'],['b_floor','Floor finish','Stone'],['b_fcol','Floor color','#8b5a2b','sw']]],
+    ['Placing on a wall',[['b_anchor','Click point is at the','Left end'],['b_dz','Floor level offset','0']]]
+  ],'Click the icon. The EV-Balcony dialog box opens.'),
+  { t:{en:'Choose a balcony type'}, say:{en:'There are twenty modern balcony railing designs: glass, stainless steel, aluminium glass, decorative panel, aluminium slat, steel with glass, vertical bar, mixed wood and glass, cable, bamboo style, stone pillar, curved, mesh, rope, tinted glass, geometric, planter, frosted glass, double horizontal, and minimalist. We pick the glass railing.'},
+    run: async id=>{ await chooseType(['ss_tube','curved','geometric','planter'],'glass',id,k=>{ ST.bal.type=k; }); } },
+  { t:{en:'Size'}, say:{en:'Enter the width along the wall, the projection, the slab thickness and the guard height. You can also choose the shape, a straight balcony, a corner wrap-around or a shallow Juliet ledge, and tick Covered to add columns and a roof.'},
+    run: async id=>{ await setSel('b_shape','Straight balcony',id); await typeField('b_w','3000',id); await typeField('b_d','1500',id); await typeField('b_t','150',id); await typeField('b_h','1000',id); } },
+  { t:{en:'Railing'}, say:{en:'Choose where the railing goes. All open edges, or only the front when the sides touch another wall. Choose the material and color of each part of the railing. Types with bars or slats also have a largest gap, which is kept at one hundred millimetres or less so a child cannot pass.'},
+    run: async id=>{ await setSel('b_sides','All open edges',id); await setSel('b_rail','Steel',id); await pickColor('b_rcol',3,id,()=>{}); await typeField('b_gap','100',id); } },
+  { t:{en:'Slab and floor'}, say:{en:'Choose the slab finish and the floor finish, tile or stone, with its color. They use the same real textures as the other tools.'},
+    run: async id=>{ await setSel('b_slab','Concrete',id); await setSel('b_floor','Stone',id); await pickColor('b_fcol',0,id,()=>{}); } },
+  { t:{en:'Checks and quantities'}, say:{en:'The panel checks the balcony. It shows the floor area, the clear depth, the railing height, the largest gap, the length of the railing, the glass area, the concrete and the weight. These are the real numbers for this balcony.'},
+    run: async id=>{ const r=balRes('glass'), i=r.info, V=SG.volumes(r); await go('physBox2',id,0,10,900); pulse('physBox2',true);
+      await rowsInto('phys2',[['Floor area',`${i.area.toFixed(2)} m²`],['Clear depth','1500 mm (ok)'],['Guard height','1000 mm (ok)'],['Largest gap',`${i.gapMax.toFixed(0)} mm (ok)`],['Railing length',`${i.railLenM.toFixed(1)} m`],['Slab concrete',`${(V.slab||0).toFixed(2)} m³`]],id); pulse('physBox2',false); } },
+  { t:{en:'Three views'}, say:{en:'The preview shows the balcony in 3D, front, and plan view.'},
+    run: async id=>{ for(const m of ['iso','front','plan','iso']){ ST.bal.mode=m; renderPreview(); await wait(1300,id); } ST.bal.mode='iso'; renderPreview(); } },
+  { t:{en:'Place on wall'}, say:{en:'Click Place on wall. Then click the outside face of a wall at floor level. The balcony is placed on the wall and turns to follow it. You can click again to place more balconies.'},
+    run: async id=>{ ST.bal.type='glass'; const c=balCombined('glass'), v=balView(c,c.nWall,'iso',520), yOut=balWall().info.yOut;
+      reveal('bPlace2'); $('bPlace2').textContent='Place on wall'; await go('bPlace2',id); pulse('bPlace2',true); await click(id); pulse('bPlace2',false); $('dlg2').style.display='none';
+      ST.bal.placed=false; ST.bal.p=0; renderScene(); await wait(500,id);
+      const [sx,sy]=balToScreen(BAL_X,yOut,BAL_FLOOR,v); setHit(sx-3,sy-3,6,6); await go('hit',id,0,0,1000); await click(id);
+      ST.bal.placed=true; await animate(2600,0,1,q=>{ ST.bal.p=q; renderScene(); },id); ST.bal.p=1; renderScene(); await wait(700,id); } },
+  { t:{en:'All twenty railing designs'}, say:{en:'Here are all twenty modern railing designs on a balcony, one after another.'},
+    run: async id=>{ ST.bal.placed=true; for(const [k,n] of BAL_T){ ST.bal.type=k; ST.cap=n; ST.bal.p=0; renderScene(); await wait(250,id); await animate(900,0,1,q=>{ ST.bal.p=q; renderScene(); },id); await wait(350,id); }
+      ST.cap=''; ST.bal.type='glass'; ST.bal.p=1; renderScene(); } },
+  { t:{en:'Done'}, say:{en:'That is how the EV-Balcony tool works. Next, the EV-Facade tool.'},
+    run: async id=>{ await go('icBalcony',id,0,40,900); await wait(800,id); } }
+ ]
+};
+
+/* ---------- EV-Facade (geometry comes from ../facade/facade_geom.js) ---------- */
+const FG = FacadeGeom, FAC_T = FG.TYPES;
+const FAC_H = 4000;
+/* where each element is shown on the demo wall: [x from the wall start, z above the wall base] */
+const FAC_POS = {chhajja:[0,2100], fins:[3600,0], louvers:[0,100], jali:[600,100], brise:[0,0], cladding:[0,0], band:[0,3500], pilasters:[0,0], surround:[450,900], colonnade:[750,0]};
+let FACWALL=null;
+function facWall(){
+  if(!FACWALL){ FACWALL=WG.generate({type:'brick10',L:6000,H:FAC_H,plinthH:0,beltZ:0,top:'none',outerHex:'#D8CDB8',
+    openings:[{kind:'window',x:600,w:1200,h:1200,sill:900},{kind:'door',x:2500,w:1000,h:2100,sill:0},{kind:'window',x:4200,w:1200,h:1200,sill:900}]}); }
+  return FACWALL;
+}
+function facRes(type){ return FG.generate({type}); }
+function facCombined(type){
+  const w=facWall(), b=facRes(type), yOut=w.info.yOut, pos=FAC_POS[type];
+  const bs=xfT(b.solids,pos[0],yOut,pos[1]);
+  const mats=Object.assign({},w.mats,b.mats); const col=Object.assign({},WG.colors(w)); Object.keys(b.mats).forEach(k=>{ col[k]=b.mats[k].hex; });
+  return {res:{solids:w.solids.concat(bs),info:{},mats}, nWall:w.solids.length, nFac:bs.length, colors:col, fac:b, pos};
+}
+function sceneFac(){
+  const F_=ST.fac; let o='<rect x="-5" y="338" width="910" height="100" fill="#7f9a6d"/>';
+  const c=facCombined(F_.type), cnt=c.nWall+Math.round((F_.placed?F_.p:0)*c.nFac), v=balView(c,cnt,'iso',520);
+  o+=`<svg x="30" y="14" width="840" height="340" viewBox="${v.vb}" preserveAspectRatio="xMidYMid meet">${v.svg}</svg>`;
+  setHit(250,110,400,230); return o;
+}
+function previewFac(){
+  const F_=ST.fac, r=facRes(F_.type), box=SG.boxOf(r,F_.mode,[0]), pad=Math.max(box[2]-box[0],box[3]-box[1])*.06, w=box[2]-box[0]+2*pad, h=box[3]-box[1]+2*pad;
+  const out=SG.render(r,FG.colors(r),{mode:F_.mode,sw:Math.max(w/300,2)});
+  return `<rect x="0" y="122" width="300" height="28" fill="#7f9a6d" opacity=".6"/><svg x="4" y="4" width="292" height="142" viewBox="${box[0]-pad} ${box[1]-pad} ${w} ${h}" preserveAspectRatio="xMidYMid meet">${out.svg}</svg>`;
+}
+function miniFac(k){ const r=facRes(k), box=SG.boxOf(r,'iso',[0]), pad=Math.max(box[2]-box[0],box[3]-box[1])*.06, w=box[2]-box[0]+2*pad, h=box[3]-box[1]+2*pad;
+  return `<svg viewBox="${box[0]-pad} ${box[1]-pad} ${w} ${h}" style="background:#dbe8f2;border-radius:3px">${SG.render(r,FG.colors(r),{sw:Math.max(w/160,3)}).svg}</svg>`; }
+TOOLS.fac = {
+ name:{en:'EV-Facade'},
+ steps:[
+  sToolbar('icFacade','The eighth EVArchit icon is EV-Facade. We use it to add elements to the outside face of a building: sunshades, fins, screens, cornices and more.'),
+  sOpen('icFacade','EV-Facade',FAC_T,miniFac,[
+    ['Size (mm)',[['f_w','Width along the wall','2400'],['f_h','Bracket height','600'],['f_d','Projection','600'],['f_t','Slab thickness at the wall','150']]],
+    ['Details',[['f_n','Number of brackets','3'],['f_tip','Slab thickness at the tip','60']]],
+    ['Material',[['f_fin','Slab finish','Concrete'],['f_col','Slab colour','#a8a8a4','sw']]],
+    ['Placing on a wall',[['f_anchor','Click point is at the','Left end'],['f_dz','Height offset','0']]]
+  ],'Click the icon. The EV-Facade dialog box opens.'),
+  { t:{en:'Choose a facade type'}, say:{en:'There are ten facade types: chhajja or sunshade slab, vertical fins, horizontal louvers, jali screen, brise-soleil frame, cladding panel grid, decorative cornice band, pilasters, window surround, and arched colonnade. We pick the chhajja.'},
+    run: async id=>{ await chooseType(['jali','colonnade','surround','louvers'],'chhajja',id,k=>{ ST.fac.type=k; }); } },
+  { t:{en:'Size'}, say:{en:'Enter the width along the wall, the projection, and the thickness. Each type shows its own sizes. A chhajja has the number of brackets, a jali has the cell size and the pattern, a colonnade has the number of bays and the column size.'},
+    run: async id=>{ await typeField('f_w','2400',id); await typeField('f_h','600',id); await typeField('f_d','600',id); await typeField('f_t','150',id); await typeField('f_n','3',id); } },
+  { t:{en:'Material and colour'}, say:{en:'Choose the finish and the colour of each part. They use the same real textures as the other tools: concrete, stone, plaster, brick, steel, aluminium and wood.'},
+    run: async id=>{ await setSel('f_fin','Concrete',id); await pickColor('f_col',2,id,()=>{}); } },
+  { t:{en:'Checks and quantities'}, say:{en:'The panel shows the real numbers for this element. For a chhajja it shows the shade depth, and how far below the slab the shadow falls when the sun is high. Other types show the open area, the gap between fins, the number of panels, or the clear height under an arcade.'},
+    run: async id=>{ const r=facRes('chhajja'), i=r.info, V=SG.volumes(r); await go('physBox2',id,0,10,900); pulse('physBox2',true);
+      await rowsInto('phys2',[['Overall size',`${(i.totalW/1000).toFixed(2)} × ${(i.H/1000).toFixed(2)} m`],['Shade depth','600 mm'],['Shadow at 60° sun',`${Math.round(i.dropAt60)} mm below`],['Concrete',`${((V.main||0)+(V.frame||0)).toFixed(2)} m³`]],id); pulse('physBox2',false); } },
+  { t:{en:'Three views'}, say:{en:'The preview shows the element in 3D, front, and plan view.'},
+    run: async id=>{ for(const m of ['iso','front','plan','iso']){ ST.fac.mode=m; renderPreview(); await wait(1300,id); } ST.fac.mode='iso'; renderPreview(); } },
+  { t:{en:'Place on wall'}, say:{en:'Click Place on wall. Then click the outside face of a wall at the height you want. For a chhajja, click under the window head. The element is placed on the wall and turns to follow it. You can click again to place more.'},
+    run: async id=>{ ST.fac.type='chhajja'; const c=facCombined('chhajja'), v=balView(c,c.nWall,'iso',520), yOut=facWall().info.yOut, pos=FAC_POS.chhajja;
+      reveal('bPlace2'); $('bPlace2').textContent='Place on wall'; await go('bPlace2',id); pulse('bPlace2',true); await click(id); pulse('bPlace2',false); $('dlg2').style.display='none';
+      ST.fac.placed=false; ST.fac.p=0; renderScene(); await wait(500,id);
+      const [sx,sy]=balToScreen(pos[0],yOut,pos[1],v); setHit(sx-3,sy-3,6,6); await go('hit',id,0,0,1000); await click(id);
+      ST.fac.placed=true; await animate(2600,0,1,q=>{ ST.fac.p=q; renderScene(); },id); ST.fac.p=1; renderScene(); await wait(700,id); } },
+  { t:{en:'All ten facade types'}, say:{en:'Here are all ten facade types on the wall, one after another. Each one sits at its own height: the chhajja over the window, the fins and louvers over the openings, the cornice at the top, and the colonnade at the ground.'},
+    run: async id=>{ ST.fac.placed=true; for(const [k,n] of FAC_T){ ST.fac.type=k; ST.cap=n; ST.fac.p=0; renderScene(); await wait(250,id); await animate(1800,0,1,q=>{ ST.fac.p=q; renderScene(); },id); await wait(600,id); }
+      ST.cap=''; ST.fac.type='chhajja'; ST.fac.p=1; renderScene(); } },
+  { t:{en:'Done'}, say:{en:'That is how the EV-Facade tool works. Next, the EV-Railing tool.'},
+    run: async id=>{ await go('icFacade',id,0,40,900); await wait(800,id); } }
+ ]
+};
+
+/* ---------- EV-Railing (geometry comes from ../railing/railing_geom.js) ---------- */
+const RG = RailingGeom, RAIL_T = RG.TYPES, RAIL_X = 300, RAIL_L = 3000;
+function railRes(type){ return RG.generate({type, L:RAIL_L}); }
+function railCombined(type){
+  const b=railRes(type), bs=xfT(b.solids,RAIL_X,0,0);
+  const slab={k:'plan',poly:[[0,0],[RAIL_L+600,0],[RAIL_L+600,1800],[0,1800]],z0:-200,z1:0,m:'slab'};
+  const mats=Object.assign({slab:{hex:'#B9B9B4'}},b.mats); const col=RG.colors(b); col.slab='#B9B9B4';
+  return {res:{solids:[slab].concat(bs),info:{},mats}, nWall:1, nFac:bs.length, colors:col, rail:b};
+}
+function sceneRail(){
+  const R_=ST.rail; let o='<rect x="-5" y="338" width="910" height="100" fill="#7f9a6d"/>';
+  const c=railCombined(R_.type), cnt=c.nWall+Math.round((R_.placed?R_.p:0)*c.nFac), v=balView(c,cnt,'iso',520);
+  o+=`<svg x="30" y="14" width="840" height="340" viewBox="${v.vb}" preserveAspectRatio="xMidYMid meet">${v.svg}</svg>`;
+  setHit(250,110,400,230); return o;
+}
+function previewRail(){
+  const R_=ST.rail, r=railRes(R_.type), box=SG.boxOf(r,R_.mode,[0]), pad=Math.max(box[2]-box[0],box[3]-box[1])*.06, w=box[2]-box[0]+2*pad, h=box[3]-box[1]+2*pad;
+  const out=SG.render(r,RG.colors(r),{mode:R_.mode,sw:Math.max(w/300,2)});
+  return `<rect x="0" y="122" width="300" height="28" fill="#7f9a6d" opacity=".6"/><svg x="4" y="4" width="292" height="142" viewBox="${box[0]-pad} ${box[1]-pad} ${w} ${h}" preserveAspectRatio="xMidYMid meet">${out.svg}</svg>`;
+}
+function miniRail(k){ const r=RG.generate({type:k,L:1800}), box=SG.boxOf(r,'iso',[0]), pad=Math.max(box[2]-box[0],box[3]-box[1])*.06, w=box[2]-box[0]+2*pad, h=box[3]-box[1]+2*pad;
+  return `<svg viewBox="${box[0]-pad} ${box[1]-pad} ${w} ${h}" style="background:#dbe8f2;border-radius:3px">${SG.render(r,RG.colors(r),{sw:Math.max(w/160,3)}).svg}</svg>`; }
+TOOLS.rail = {
+ name:{en:'EV-Railing'},
+ steps:[
+  sToolbar('icRailing','The ninth EVArchit icon is EV-Railing. We use it to draw railings for balconies, terraces, stairs and roofs.'),
+  sOpen('icRailing','EV-Railing',RAIL_T,miniRail,[
+    ['Size (mm)',[['r_h','Railing height','1000'],['r_post','Post size','50'],['r_span','Largest post spacing','1500'],['r_gap','Largest clear gap','100']]],
+    ['Details',[['r_bar','Bar size','20']]],
+    ['Material',[['r_fin','Rail and post material','Steel'],['r_col','Colour','#2b2f33','sw']]],
+    ['Placing',[['r_mode','Place with','Draw railing']]]
+  ],'Click the icon. The EV-Railing dialog box opens.'),
+  { t:{en:'Choose a railing type'}, say:{en:'There are twenty modern railing types: glass, stainless steel tube, iron bars, aluminium, wood, wrought iron scroll, concrete with slots, stone balustrade, cable, bamboo, mesh, chain, rope, decorative laser-cut panel, horizontal slats, vertical slats, curved, glass in a metal frame, double handrail for stairs, and minimalist. We pick the iron bar railing.'},
+    run: async id=>{ await chooseType(['glass_clamp','stone_balustrade','bamboo','chain'],'iron_bar',id,k=>{ ST.rail.type=k; }); } },
+  { t:{en:'Size'}, say:{en:'Enter the railing height, the post size, the largest spacing between posts, and the largest clear gap. A child must not pass, so the gap is kept at one hundred millimetres or less. Each type shows its own sizes, like the glass thickness, the number of pipes or the jali pattern.'},
+    run: async id=>{ await typeField('r_h','1000',id); await typeField('r_post','50',id); await typeField('r_span','1500',id); await typeField('r_gap','100',id); await typeField('r_bar','20',id); } },
+  { t:{en:'Material and colour'}, say:{en:'Choose the material and the colour of the posts, the rails and the infill. Wood, steel, aluminium, stone and painted finishes use the same real textures as the other tools.'},
+    run: async id=>{ await setSel('r_fin','Steel',id); await pickColor('r_col',3,id,()=>{}); } },
+  { t:{en:'Checks and quantities'}, say:{en:'The panel checks the railing. It shows the height, the largest gap, the number of posts, the weight, and warns when horizontal rails can be climbed by children.'},
+    run: async id=>{ const r=railRes('iron_bar'), i=r.info; await go('physBox2',id,0,10,900); pulse('physBox2',true);
+      await rowsInto('phys2',[['Length','3.00 m'],['Height','1000 mm (ok)'],['Largest gap',`${i.gapMax.toFixed(0)} mm (ok)`],['Posts',`${i.posts}`],['Bars',`${i.bars}`]],id); pulse('physBox2',false); } },
+  { t:{en:'Three views'}, say:{en:'The preview shows the railing in 3D, front, and plan view.'},
+    run: async id=>{ for(const m of ['iso','front','plan','iso']){ ST.rail.mode=m; renderPreview(); await wait(1300,id); } ST.rail.mode='iso'; renderPreview(); } },
+  { t:{en:'Draw the railing'}, say:{en:'Click Draw railing. Then click the start of the railing on the edge of the floor, and click the end. The railing is built for the exact length you draw. If the two points have different heights, like two stair nosings, the railing follows the slope and the posts stay vertical. Keep clicking to continue, and press Escape to finish. Keep the dialog open while you draw.'},
+    run: async id=>{ ST.rail.type='iron_bar'; const c=railCombined('iron_bar'), v=balView(c,c.nWall,'iso',520);
+      reveal('bPlace2'); $('bPlace2').textContent='Draw railing'; await go('bPlace2',id); pulse('bPlace2',true); await click(id); pulse('bPlace2',false); $('dlg2').style.display='none';
+      ST.rail.placed=false; ST.rail.p=0; renderScene(); await wait(500,id);
+      let [sx,sy]=balToScreen(RAIL_X,0,0,v); setHit(sx-3,sy-3,6,6); await go('hit',id,0,0,1000); await click(id);
+      [sx,sy]=balToScreen(RAIL_X+RAIL_L,0,0,v); setHit(sx-3,sy-3,6,6); await go('hit',id,0,0,1200); await click(id);
+      ST.rail.placed=true; await animate(2200,0,1,q=>{ ST.rail.p=q; renderScene(); },id); ST.rail.p=1; renderScene(); await wait(700,id); } },
+  { t:{en:'All twenty railings'}, say:{en:'Here are all twenty modern railing types on the edge of a floor, one after another. The vertical slat and the double handrail types are shown on a stair slope.'},
+    run: async id=>{ ST.rail.placed=true; for(const [k,n] of RAIL_T){ ST.rail.type=k; ST.cap=n; ST.rail.p=0; renderScene(); await wait(150,id); await animate(900,0,1,q=>{ ST.rail.p=q; renderScene(); },id); await wait(350,id); }
+      ST.cap=''; ST.rail.type='iron_bar'; ST.rail.p=1; renderScene(); } },
+  { t:{en:'Done'}, say:{en:'That is how the EV-Railing tool works. Last, the EV-Opening tool.'},
+    run: async id=>{ await go('icRailing',id,0,40,900); await wait(800,id); } }
+ ]
+};
+
+/* ---------- EV-Opening (edits the openings of an EV-Wall; geometry comes from ../wall/wall_geom.js) ---------- */
+const OP_NAMES={door:'Door',window:'Window',arch:'Arch',segmental:'Segmental arch',pointed:'Pointed arch',round:'Round / oval',slot:'Slot',vent:'Vent',niche:'Niche',jali:'Jali opening'};
+const OP_T = WG.KINDS.map(k=>[k,OP_NAMES[k]]);
+const OP_DEF={door:{w:1000,h:2100,sill:0},window:{w:1200,h:1200,sill:900},arch:{w:1000,h:2400,sill:0},segmental:{w:1400,h:1500,sill:900},pointed:{w:900,h:2200,sill:300},round:{w:900,h:900,sill:1200},slot:{w:1800,h:350,sill:2300},vent:{w:600,h:400,sill:2400},niche:{w:700,h:1000,sill:900,nd:230,side:'in'},jali:{w:1000,h:1200,sill:900}};
+function opWall(list,L){ return WG.generate({type:'brick10',L:L||6000,H:3200,plinthH:0,beltZ:0,top:'none',outerHex:'#D8CDB8',openings:list}); }
+function opCombined(list){ const w=opWall(list); return {res:{solids:w.solids,info:{},mats:w.mats}, nWall:w.solids.length, nFac:0, colors:WG.colors(w), wall:w}; }
+function sceneOp(){
+  let o='<rect x="-5" y="338" width="910" height="100" fill="#7f9a6d"/>';
+  const c=opCombined(ST.op.list), v=balView(c,c.nWall,'iso',520);
+  o+=`<svg x="30" y="14" width="840" height="340" viewBox="${v.vb}" preserveAspectRatio="xMidYMid meet">${v.svg}</svg>`;
+  setHit(250,110,400,230); return o;
+}
+function previewOp(){
+  const w=opWall(ST.op.list), box=SG.boxOf(w,ST.op.mode,[0]), pad=Math.max(box[2]-box[0],box[3]-box[1])*.05, ww=box[2]-box[0]+2*pad, hh=box[3]-box[1]+2*pad;
+  const out=SG.render(w,WG.colors(w),{mode:ST.op.mode,sw:Math.max(ww/300,2)});
+  return `<rect x="0" y="122" width="300" height="28" fill="#7f9a6d" opacity=".6"/><svg x="4" y="4" width="292" height="142" viewBox="${box[0]-pad} ${box[1]-pad} ${ww} ${hh}" preserveAspectRatio="xMidYMid meet">${out.svg}</svg>`;
+}
+function miniOp(k){ const d=OP_DEF[k], w=WG.generate({type:'brick10',L:2400,H:2700,plinthH:0,beltZ:0,top:'none',openings:[Object.assign({kind:k,x:(2400-d.w)/2},d)]}), box=SG.boxOf(w,'front',[0]), pad=60, ww=box[2]-box[0]+2*pad, hh=box[3]-box[1]+2*pad;
+  return `<svg viewBox="${box[0]-pad} ${box[1]-pad} ${ww} ${hh}" style="background:#dbe8f2;border-radius:3px">${SG.render(w,WG.colors(w),{mode:'front',sw:Math.max(ww/160,3)}).svg}</svg>`; }
+TOOLS.open = {
+ name:{en:'EV-Opening'},
+ steps:[
+  sToolbar('icOpening','The tenth EVArchit icon is EV-Opening. We use it to change the openings of a wall you already made with EV-Wall: add a door, an arch, a round window, a niche, and move or remove the ones that are there.'),
+  sOpen('icOpening','EV-Opening',OP_T,miniOp,[
+    ['Wall',[['o_wall','Wall','EV-Wall brick10, 6.00 m']]],
+    ['Opening (mm)',[['o_x','Position x','3000'],['o_w','Width','1000'],['o_h','Height','2400'],['o_sill','Sill','0']]]
+  ],'Click the icon. The EV-Opening dialog box opens. If a wall is selected in the model, it is loaded at once.'),
+  { t:{en:'Pick the wall'}, say:{en:'Click Pick wall in model, then click the wall you want to change. The wall is loaded with all its layers and all its openings, and you see it in the preview. Only walls made with EV-Wall can be picked.'},
+    run: async id=>{ ST.op.list=[{kind:'door',x:500,w:1000,h:2100,sill:0},{kind:'window',x:4000,w:1200,h:1200,sill:900}]; renderScene();
+      reveal('bPlace2'); $('bPlace2').textContent='Pick wall in model'; await go('bPlace2',id); pulse('bPlace2',true); await click(id); pulse('bPlace2',false); $('dlg2').style.display='none'; renderScene(); await wait(400,id);
+      const c=opCombined(ST.op.list), v=balView(c,c.nWall,'iso',520), yO=c.wall.info.yOut; const [sx,sy]=balToScreen(2600,yO,1600,v); setHit(sx-3,sy-3,6,6); await go('hit',id,0,0,1000); await click(id); $('dlg2').style.display=''; renderPreview(); await wait(500,id); } },
+  { t:{en:'Choose an opening type'}, say:{en:'There are ten kinds of openings: door, window, arch, segmental arch, pointed arch, round or oval, slot, vent, niche, and jali opening. A niche is a blind recess that does not go through the wall. A jali opening is filled with a lattice. We pick the arch.'},
+    run: async id=>{ await chooseType(['window','round','niche','jali'],'arch',id,k=>{ ST.op.kind=k; }); } },
+  { t:{en:'Size and position'}, say:{en:'Enter the position from the start of the wall, the width, the height, and the height of the sill. A niche also has a depth and a side, inside or outside. You can also change the numbers of the openings that are already in the list.'},
+    run: async id=>{ await typeField('o_x','3000',id); await typeField('o_w','1000',id); await typeField('o_h','2400',id); await typeField('o_sill','0',id); } },
+  { t:{en:'Add by clicking on the wall'}, say:{en:'Or click Add by clicking on the wall, and click the place on the wall where the opening should be. Its centre goes exactly where you click.'},
+    run: async id=>{ $('dlg2').style.display='none'; renderScene(); const c=opCombined(ST.op.list), v=balView(c,c.nWall,'iso',520), yO=c.wall.info.yOut; const [sx,sy]=balToScreen(3000+500,yO,1200,v); setHit(sx-3,sy-3,6,6); await go('hit',id,0,0,1100); await click(id);
+      ST.op.list=ST.op.list.concat([Object.assign({kind:'arch',x:2400},OP_DEF.arch)]); renderScene(); await wait(700,id); $('dlg2').style.display=''; renderPreview(); } },
+  { t:{en:'Checks'}, say:{en:'The panel checks the wall. It shows how much of the wall the openings take, and warns about a pier that is too narrow, an opening too close to the end of the wall, a flat head that needs a lintel, and an opening that overlaps the one before it.'},
+    run: async id=>{ const w=opWall(ST.op.list), i=w.info; await go('physBox2',id,0,10,900); pulse('physBox2',true);
+      await rowsInto('phys2',[['Openings',`${i.openings}`],['Wall area (gross / net)',`${i.gross.toFixed(1)} / ${i.net.toFixed(1)} m²`],['Openings share',`${Math.round(100*i.openingsArea/i.gross)} %`],['Checks','all good']],id); pulse('physBox2',false); } },
+  { t:{en:'Three views'}, say:{en:'The preview shows the wall in front view, in 3D, and in plan.'},
+    run: async id=>{ for(const m of ['iso','plan','front']){ ST.op.mode=m; renderPreview(); await wait(1300,id); } } },
+  { t:{en:'Apply to wall'}, say:{en:'Click Apply to wall. The wall in the model is rebuilt with the new openings. Only the wall you picked changes, copies of it stay as they were. Then you can Undo in SketchUp if you want the old one back.'},
+    run: async id=>{ ST.op.list=[{kind:'door',x:500,w:1000,h:2100,sill:0},{kind:'window',x:4000,w:1200,h:1200,sill:900}]; renderScene(); await wait(400,id);
+      reveal('bPlace2'); $('bPlace2').textContent='Apply to wall'; await go('bPlace2',id); pulse('bPlace2',true); await click(id); pulse('bPlace2',false); $('dlg2').style.display='none';
+      ST.op.list=ST.op.list.concat([Object.assign({kind:'arch',x:2400},OP_DEF.arch)]); renderScene(); await wait(1200,id); } },
+  { t:{en:'All ten openings'}, say:{en:'Here are all ten kinds of openings in a wall, one after another.'},
+    run: async id=>{ $('dlg2').style.display='none'; for(const [k,n] of OP_T){ ST.cap=n; ST.op.list=[Object.assign({kind:k,x:(6000-OP_DEF[k].w)/2},OP_DEF[k])]; renderScene(); await wait(900,id); }
+      ST.cap=''; ST.op.list=[{kind:'door',x:500,w:1000,h:2100,sill:0},{kind:'window',x:2200,w:1200,h:1200,sill:900},{kind:'arch',x:4200,w:1000,h:2400,sill:0}]; renderScene(); } },
+  { t:{en:'Done'}, say:{en:'That is how the EV-Opening tool works. You now know all ten EVArchit tools: door, window, boundary wall, gate, stair, wall, balcony, facade, railing and opening.'},
+    run: async id=>{ await go('icOpening',id,0,40,900); await wait(800,id); } }
+ ]
+};
+
+document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute">'+DEFS+'</svg>');
+const _rs0 = resetScene;
+resetScene = function(){
+  $('ctx').innerHTML = '<div>Erase</div><div>Hide</div><div id="ctxOp">EV-Door Open / Close</div>';
+  _rs0();
+  resetState();
+  const door = curTool==='door';
+  $('wall').style.display = door ? 'block' : 'none';
+  $('scene').style.display = door ? 'none' : 'block';
+  $('dlg2').style.display = 'none';
+  ['icWin','icBnd','icGate','icStair','icWall','icBalcony','icFacade','icRailing','icOpening','physBox2','bPlace2'].forEach(i=>{ const e=$(i); if(e) e.classList.remove('pulse'); });
+  ['ddWinOp','ddGateOp','ddStairOp'].forEach(i=>$(i).classList.remove('hot'));
+  $('scene').innerHTML = '';
+  renderScene();
+};
+
+
+/* ================= UI lists ================= */
+function renderLists(){
+  $('tools').innerHTML = Object.entries(TOOLS).map(([k,t])=>`<div class="tool ${k===curTool?'on':''} ${t.soon?'soon':''}" data-k="${k}">${t.name[lang]}</div>`).join('');
+  document.querySelectorAll('.tool').forEach(e=>{ if(!TOOLS[e.dataset.k].soon) e.onclick=()=>{ curTool=e.dataset.k; curStep=0; renderLists(); jump(0); }; });
+  $('steps').innerHTML = TOOLS[curTool].steps.map((s,i)=>`<li data-i="${i}" class="${i===curStep?'on':''} ${i<curStep?'done':''}">${s.t[lang]}</li>`).join('');
+  document.querySelectorAll('#steps li').forEach(li=>li.onclick=()=>jump(+li.dataset.i));
+  $('stepsH').textContent = 'Steps';
+  $('barfill').style.width = (curStep/Math.max(1,TOOLS[curTool].steps.length))*100+'%';
+}
+
+/* ================= voice ================= */
+let voices = [];
+function loadVoices(){ voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function pickVoice(l){ return voices.find(v=>v.lang && v.lang.toLowerCase().startsWith(l)); }
+function stopVoice(){ try{ speechSynthesis.cancel(); }catch(e){} if(audioEl){ audioEl.pause(); audioEl=null; } }
+let audioEl = null;
+function speak(text, stepNo, id){
+  const est = Math.max(2500, text.length*55);
+  return new Promise(resolve=>{
+    if(fast || !$('voiceOn').checked){ setTimeout(resolve, fast?0:est); return; }
+    let finished=false; const done=()=>{ if(!finished){ finished=true; resolve(); } };
+    // 1) optional recorded audio: audio/<lang>/<tool>_<step>.mp3
+    const a = new Audio(`audio/${lang}/${curTool}_${stepNo}.mp3`); audioEl = a;
+    a.onended = done;
+    a.onerror = ()=>tts();
+    a.play().catch(()=>tts());
+    function tts(){
+      audioEl = null;
+      const v = pickVoice(lang);
+      if(!window.speechSynthesis || !v){
+        $('note').textContent = 'No English voice found on this computer. Please read the subtitles.';
+        setTimeout(done, est); return;
+      }
+      $('note').textContent='';
+      const u = new SpeechSynthesisUtterance(text); u.voice=v; u.lang=v.lang; u.rate=+$('rate').value;
+      u.onend=done; u.onerror=()=>setTimeout(done,est);
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+      setTimeout(done, est*2.5); // safety
+    }
+  });
+}
+
+/* ================= player ================= */
+async function playStep(i, id){
+  const S = TOOLS[curTool].steps[i];
+  curStep = i; renderLists();
+  $('sub').textContent = S.say[lang];
+  await Promise.all([ S.run(id), speak(S.say[lang], i+1, id) ]);
+  chk(id);
+  await wait(500,id);
+}
+async function runFrom(i){
+  const id = ++runId; stopVoice(); playing = true; $('bPlay').innerHTML='&#10074;&#10074; Pause';
+  try{
+    for(let k=i; k<TOOLS[curTool].steps.length; k++){ await playStep(k,id); }
+    playing=false; $('bPlay').innerHTML='&#9654; Play'; curStep=TOOLS[curTool].steps.length-1; renderLists();
+  }catch(e){ if(e!==CANCEL) console.error(e); }
+}
+function pause(){ runId++; stopVoice(); playing=false; $('bPlay').innerHTML='&#9654; Play'; }
+async function jump(i, autoplay=true){
+  runId++; stopVoice();
+  fast = true; resetScene();
+  const id = ++runId;
+  try{
+    for(let k=0;k<i;k++){ await TOOLS[curTool].steps[k].run(id); }
+  }catch(e){ console.error(e); }
+  fast = false; curStep=i; renderLists(); $('sub').textContent = TOOLS[curTool].steps[i].say[lang];
+  if(autoplay) runFrom(i); else { playing=false; $('bPlay').innerHTML='&#9654; Play'; }
+}
+$('bPlay').onclick = ()=>{ if(playing) pause(); else jump(curStep); };
+$('bPrev').onclick = ()=>jump(Math.max(0,curStep-1));
+$('bNext').onclick = ()=>jump(Math.min(TOOLS[curTool].steps.length-1,curStep+1));
+$('bRestart').onclick = ()=>jump(0);
+
+resetScene(); renderLists();
+$('sub').textContent = TOOLS.door.steps[0].say[lang];
+$('note').textContent = 'Press Play. Voice uses the speech voices installed on this computer; the subtitles always show the text.';
+</script>
+</body>
+</html>

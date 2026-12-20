@@ -1,1 +1,258 @@
-{"autocad-helper":{"id":"autocad-helper","name":"AutoCAD Helper","description":"EVLab's all-in-one AutoCAD productivity plugin — one install unlocks 24 category-wise organized tools for survey/point work, text & annotation, layer selection, and layout & sheet management. No setup beyond APPLOAD; type AH anytime for the full command menu.","hostSoftware":["AutoCAD","Civil 3D"],"version":"1.0","author":"EVLab Tools","price":"Free","downloadUrl":"/downloads/autocad-helper.zip","fileName":"autocad-helper.zip","fileSize":"9 KB","installNote":"APPLOAD দিয়ে AutoCAD_Helper.lsp লোড করুন, তারপর AH টাইপ করলেই সব কমান্ডের লিস্ট দেখা যাবে।","tags":["AutoCAD","AutoLISP","Survey","Drafting","Productivity","Combined Plugin"],"categories":[{"title":"Survey & Point Tools","titleBn":"সার্ভে ও পয়েন্ট টুলস","commands":[{"command":"FPOINT","description":"Places a donut marker (survey point) at a picked location with a chosen diameter."},{"command":"FPSTYLE","description":"Switches the drawing's point style to a filled circle."},{"command":"PFILL","description":"Turns selected POINT entities into filled, colored survey markers."},{"command":"PCT","description":"Places text (RL, chainage, etc.) at each selected POINT location."},{"command":"PTB","description":"Inserts a chosen block at every selected POINT location, with progress feedback."},{"command":"PTBL","description":"Fast, no-dialog version of block-at-point insertion."}]},{"title":"Text & Annotation Tools","titleBn":"টেক্সট ও অ্যানোটেশন টুলস","commands":[{"command":"T110","description":"Changes the picked text/mtext content to \"110\"."},{"command":"CH110","description":"Finds \"90\" inside a selection of text/mtext and replaces it with \"110\"."},{"command":"UL","description":"Underlines the selected text or mtext."},{"command":"JTO","description":"Builds an underlined \"A to B\" label from two picked text values."},{"command":"LPEP","description":"Writes a chosen label into every selected circle."}]},{"title":"Layer Tools","titleBn":"লেয়ার টুলস","commands":[{"command":"SDLW","description":"Lists the layers found in a selection and lets you isolate objects on one of them."}]},{"title":"Layout & Sheet Management Tools","titleBn":"লেআউট ও শীট ম্যানেজমেন্ট টুলস","commands":[{"command":"ACAD","description":"Sets every layout except Model to the DWG To PDF.pc3 / acad.ctb plot style."},{"command":"CTBACA","description":"Sets every layout, including Model, to the DWG To PDF.pc3 / acad.ctb plot style."},{"command":"CLRLAYTXT","description":"Deletes stray text/mtext across all layouts (block text is left untouched)."},{"command":"FFFVPFIND","description":"Finds a text string anywhere in the drawing, zooms to it, and selects it."},{"command":"LAYREN","description":"Renames layouts with a chosen prefix and running serial number."},{"command":"LAYSORTNUM","description":"Reorders layout tabs by the number embedded in each layout name."},{"command":"NEXTLAY","description":"Jumps to the next layout tab, wrapping back to the first at the end."},{"command":"NSYNC","description":"Rotates a north-sign block to match its viewport's twist angle."},{"command":"SSSCOPY","description":"Duplicates the current numbered layout (e.g. (01)) as the next serial."},{"command":"SHNO","description":"Drops in a dynamic sheet-number field tied to the current layout name."},{"command":"SNO-DRWNO","description":"Combines a sheet serial and drawing number into one label."},{"command":"VPLOCKALL","description":"Locks or unlocks every viewport across all layouts at once."}]}]},"surveypro-autolisp-suite":{"id":"surveypro-autolisp-suite","name":"SurveyPro AutoLISP Suite","description":"20 production-grade AutoLISP tools for land surveying & drafting automation — point auto-labeling, CSV coordinate import, spot levels, contour prep & labeling, closed traverse with Bowditch adjustment, bearing/distance COGO, road chainage & cross-sections, boundary area, coordinate tables, point QC, and one-click SURVEYPRO master menu with DCL dialog.","hostSoftware":["AutoCAD","Civil 3D"],"version":"2.0","author":"EVLab Tools","price":"Free","downloadUrl":"/downloads/surveypro-autolisp-suite.zip","fileName":"surveypro-autolisp-suite.zip","fileSize":"26 KB","installNote":"APPLOAD দিয়ে সব .lsp ফাইল (বা শুধু 20_surveypro_master.lsp) লোড করুন, DCL ও MNU ফাইল একই ফোল্ডারে রাখুন, তারপর SURVEYPRO টাইপ করলেই মাস্টার মেনু চালু হবে।","tags":["AutoCAD","AutoLISP","Survey","Traverse","COGO","Road Chainage","Bowditch"],"categories":[{"title":"Points","commands":[{"command":"AUTOLABEL","description":"Batch labels POINT entities with Point No, Easting, Northing, and Elevation with anti-collision offset."},{"command":"XYZ2PT","description":"Creates 3D AutoCAD POINT objects from manually entered or pasted Easting, Northing, and Elevation coordinates."},{"command":"CSV2SURV","description":"Imports thousands of survey points from CSV/TXT with automatic column detection and layered annotation."},{"command":"RENUMBERPT","description":"Batch renumbers survey points sorted by geometric position (Left-Right, Right-Left, Top-Bottom, Bottom-Top)."}]},{"title":"Topography","commands":[{"command":"SPOTLVL","description":"Generates formatted spot height and reduced level (RL) annotations from survey points with customizable prefix."},{"command":"CONTOURPREP","description":"Extracts XYZ mesh data, builds terrain TIN intervals, and separates Major and Minor contour layers."},{"command":"CONTOURLBL","description":"Labels contour polylines with their true elevation oriented along polyline tangents."}]},{"title":"Traverse & COGO","commands":[{"command":"TRAVERSE","description":"Closed traverse solver with Bowditch/Compass rule adjustment, linear misclosure, precision, and formatted AutoCAD table."},{"command":"SURVBD","description":"Calculates Horizontal Distance, Slope Distance, Bearing (DMS), Azimuth, Delta E, and Delta N between two points."},{"command":"SURVDIM","description":"Automatically creates aligned survey dimensions along boundary lines and polylines with smart offset sides."}]},{"title":"Road & Corridor","commands":[{"command":"ROADCH","description":"Generates road stationing, chainage ticks, and formatted labels (CH 0+000, CH 0+020) along alignment polylines."},{"command":"CHOFFSET","description":"Calculates exact stationing and Left/Right offset of survey points relative to an alignment centerline polyline."},{"command":"XSECTION","description":"Generates road survey cross-section ground profiles, datum RL, offsets, and level labels in clean sheet tiles."},{"command":"LPROFILE","description":"Plots road alignment longitudinal ground profile with horizontal/vertical grids, chainage axis, and RL bands."}]},{"title":"Parcel & Tables","commands":[{"command":"BNDRYINFO","description":"Analyzes closed cadastral boundary polylines, calculates Area (m², Hectares, Acres), Perimeter, and vertex tables."},{"command":"COORDTBL","description":"Generates professional AutoCAD TABLE entities with Point No, Easting, Northing, Elevation, and Description."}]},{"title":"QC & Suite","commands":[{"command":"QCPOINTS","description":"Scans drawing for duplicate coordinates, co-located points within tolerance, zero elevations, and outliers."},{"command":"SURVLAYERS","description":"Creates and manages standard civil survey CAD layers with standard ACI colors, linetypes, and lineweights."},{"command":"SURVEYQC","description":"Deep drawing audit identifying zero-length lines, unclosed boundaries, overlapping text, and unreferenced survey objects."},{"command":"SURVEYPRO","description":"The ultimate all-in-one suite command presenting an interactive menu & DCL dialog to run all 19 survey tools seamlessly."}]}]},"civil3d-booster":{"id":"civil3d-booster","name":"Civil 3D Booster","description":"Productivity toolkit for Civil 3D to automate surface labeling, alignment offsets, and pipe corridor editing.","hostSoftware":["Civil 3D"],"version":"2.4","author":"EVLab Tools","price":"Free / Open Source","tags":["Civil 3D","Automation","Productivity"]},"autolisp-toolkit":{"id":"autolisp-toolkit","name":"AutoLISP Toolkit for Water Utilities","description":"Collection of specialized AutoLISP routines to speed up pipe drafting and node numbering in AutoCAD.","hostSoftware":["AutoCAD"],"version":"1.1","author":"EVLab Tools","price":"Free","tags":["AutoCAD","AutoLISP","Drafting"]},"gis-connector-plugin":{"id":"gis-connector-plugin","name":"CAD to Enterprise GIS Vector Connector","description":"Bi-directional bridge plugin converting AutoCAD/Civil 3D utility vector drawings directly into enterprise ArcGIS/QGIS geodatabase features.","hostSoftware":["AutoCAD","Civil 3D"],"version":"1.8","author":"EVLab Tools","price":"Free","tags":["AutoCAD","GIS","Geodatabase","Utility Mapping"]},"hec-ras-controller-plugin":{"id":"hec-ras-controller-plugin","title":"HEC-RAS Controller Automation & Python Scripting Tool","summary":"Automation script library and COM interface for batch running HEC-RAS 1D/2D models, Monte Carlo sensitivity runs, and GIS output exporting.","category":"Modelling Plugin","tags":["HEC-RAS Controller","Python","Automation","Monte Carlo"]},"qgis-geoprocessing-python-plugin":{"id":"qgis-geoprocessing-python-plugin","title":"QGIS GeoProcessing & Survey Data Import Python Plugin","summary":"Custom PyQGIS plugin for direct import of total station field raw files, automated traverse plotting, and coordinate transformation.","category":"GIS Plugins","tags":["QGIS Plugin","PyQGIS","Traverse Import","Python"]},"bridge-section-property-calculator":{"id":"bridge-section-property-calculator","title":"Bridge Composite Section Property & Prestress Loss Calculator","summary":"Utility plugin for calculating composite section properties, cracked section properties, and prestress losses.","category":"Bridge Analysis Plugins","tags":["Section Properties","Prestress Loss","Composite Action","Calculator"]},"tunnel-parametric-bim-plugin":{"id":"tunnel-parametric-bim-plugin","name":"Parametric Tunnel Alignment & Lining Generator Plugin","description":"Civil 3D / Revit plugin for automated generation of 3D parametric tunnel segment rings along complex 3D alignment profiles.","hostSoftware":["Civil 3D","Revit"],"version":"1.5","author":"EVLab Tools","price":"Free / Open Source","tags":["Civil 3D","Revit","Automation","Segment Ring"]}}
+{
+  "evarchit": {
+    "id": "evarchit",
+    "name": "EVArchit",
+    "tagline": "Architectural elements for SketchUp: doors, windows, walls, stairs, railings and more",
+    "description": "A SketchUp extension for architectural drawings. Each tool has a dialog with a live preview, ready-made types, material choices and placement on a wall or freely in the model. Doors, windows and gates can be animated open and closed. Includes an animated, voiced user manual with a chapter for every tool.",
+    "version": "0.14.0",
+    "author": "EVLab",
+    "hostSoftware": [
+      "SketchUp"
+    ],
+    "category": "Architecture",
+    "tags": [
+      "Doors",
+      "Windows",
+      "Walls",
+      "Stairs",
+      "Railings",
+      "Facade"
+    ],
+    "downloadUrl": "downloads/EVArchit.rbz",
+    "fileName": "EVArchit.rbz",
+    "fileSize": "2.6 MB",
+    "manualUrl": "plugins/evarchit/EVArchit/manual/manual.html",
+    "installSteps": [
+      "Download the .rbz file below.",
+      "In SketchUp open Extensions > Extension Manager > Install Extension.",
+      "Pick the downloaded .rbz file and confirm.",
+      "Restart SketchUp. The tools appear under the Extensions menu and on a new toolbar."
+    ],
+    "menuName": "EVArchit",
+    "tools": [
+      {
+        "name": "EV-Door",
+        "detail": "10 door types with open/close animation"
+      },
+      {
+        "name": "EV-Window",
+        "detail": "10 window types with animation"
+      },
+      {
+        "name": "EV-Boundary Wall",
+        "detail": "10 boundary wall and fence types"
+      },
+      {
+        "name": "EV-Gate",
+        "detail": "5 main gate types (double swing, single swing, sliding, bi-fold, arched), all animated"
+      },
+      {
+        "name": "EV-Stair",
+        "detail": "8 stair types, including an animated loft ladder"
+      },
+      {
+        "name": "EV-Wall",
+        "detail": "10 building wall types with openings and an interactive Draw tool"
+      },
+      {
+        "name": "EV-Opening",
+        "detail": "Edit the openings of an existing EV-Wall, 10 opening kinds"
+      },
+      {
+        "name": "EV-Facade",
+        "detail": "10 facade element types, placed on a wall"
+      },
+      {
+        "name": "EV-Balcony",
+        "detail": "20 modern balcony railing designs with shape and roof options, placed on a wall"
+      },
+      {
+        "name": "EV-Railing",
+        "detail": "20 modern railing types, sloped stair railing, Draw tool and free placement"
+      }
+    ],
+    "comingNext": [],
+    "notes": [
+      "Tested with automated geometry and dialog tests and a mock SketchUp. Not yet verified inside a real SketchUp session, so please report anything that looks odd."
+    ]
+  },
+  "evfurniture": {
+    "id": "evfurniture",
+    "name": "EVFurniture",
+    "tagline": "Modern furniture for SketchUp, starting with 20 chair types",
+    "description": "A SketchUp extension for furniture. The first tool, EV-Chair, offers 20 modern chair types with a preview dialog, ergonomic checks, quantities, textured materials, and placement against a wall or freely. Every piece is a reusable component. An animated user manual explains the tool step by step.",
+    "version": "0.1.0",
+    "author": "EVLab",
+    "hostSoftware": [
+      "SketchUp"
+    ],
+    "category": "Furniture",
+    "tags": [
+      "Furniture",
+      "Chair",
+      "Interior"
+    ],
+    "downloadUrl": "downloads/EVFurniture.rbz",
+    "fileName": "EVFurniture.rbz",
+    "fileSize": "1.7 MB",
+    "manualUrl": "plugins/evfurniture/EVFurniture/manual/manual.html",
+    "installSteps": [
+      "Download the .rbz file below.",
+      "In SketchUp open Extensions > Extension Manager > Install Extension.",
+      "Pick the downloaded .rbz file and confirm.",
+      "Restart SketchUp. The tools appear under the Extensions menu and on a new toolbar."
+    ],
+    "menuName": "EVFurniture",
+    "tools": [
+      {
+        "name": "EV-Chair",
+        "detail": "20 modern chair types, preview dialog, ergonomic checks, quantities, wall placement and free placement"
+      }
+    ],
+    "comingNext": [
+      "EV-Table",
+      "EV-Sofa",
+      "EV-Bed",
+      "EV-Storage",
+      "EV-Office",
+      "EV-Outdoor"
+    ],
+    "notes": [
+      "Tested with automated geometry, dialog and manual tests and a mock SketchUp. Not yet run in a real SketchUp session, so dialog layout, wall placement and textures still need checking there."
+    ]
+  },
+  "evmech": {
+    "id": "evmech",
+    "name": "EVMech",
+    "tagline": "Mechanical piping tools for SketchUp: valves, pipes, fittings and a connect tool",
+    "description": "A SketchUp extension for mechanical and water-supply engineering. Parts carry ports, and the Connect tool snaps one part onto another with a green/red preview. Includes animated valves with engineering data, pipes built from a centreline, fittings, an Add Valve on pipe tool, editing that regenerates the whole run, and a line summary. Includes an animated user manual.",
+    "version": "0.13.0",
+    "author": "EVLab",
+    "hostSoftware": [
+      "SketchUp"
+    ],
+    "category": "Mechanical and piping",
+    "tags": [
+      "Valves",
+      "Piping",
+      "Water supply"
+    ],
+    "downloadUrl": "downloads/EVMech.rbz",
+    "fileName": "EVMech.rbz",
+    "fileSize": "119 KB",
+    "manualUrl": "plugins/evmech/EVMech/manual/manual.html",
+    "installSteps": [
+      "Download the .rbz file below.",
+      "In SketchUp open Extensions > Extension Manager > Install Extension.",
+      "Pick the downloaded .rbz file and confirm.",
+      "Restart SketchUp. The tools appear under the Extensions menu and on a new toolbar."
+    ],
+    "menuName": "EVMech",
+    "tools": [
+      {
+        "name": "Connect",
+        "detail": "Join two parts port to port with preview, arrow keys and roll, fully undoable"
+      },
+      {
+        "name": "Valves",
+        "detail": "Gate valve, butterfly valve (wafer, lug, flanged), swing check valve and flap valve, animated open/close"
+      },
+      {
+        "name": "Valve dialog",
+        "detail": "DN, PN, material and operating inputs with engineering values (K-factor, head loss, thrust, operating torque) and an animated preview"
+      },
+      {
+        "name": "Pipe",
+        "detail": "Pipe built from a centreline, with 90 and 45 degree elbows and automatic connection"
+      },
+      {
+        "name": "Add Valve on pipe",
+        "detail": "Cut a straight pipe and insert a valve in one step"
+      },
+      {
+        "name": "Tee and reducer",
+        "detail": "Tee, concentric reducer, and an insert/attach tool"
+      },
+      {
+        "name": "Edit",
+        "detail": "Change the centreline and the connected run updates"
+      },
+      {
+        "name": "Line summary",
+        "detail": "Summary of the parts and joints in a line"
+      }
+    ],
+    "comingNext": [
+      "More valves (globe, ball, knife gate, plug, air release, pressure reducing)",
+      "Other bend angles and flange adapters",
+      "Sewerage: gravity slope and invert levels"
+    ],
+    "notes": [
+      "The DN 50 to 600 and PN 10/16 tables were typed from memory. Check them against EN 1092-1 and ISO 2531 before real use.",
+      "Tested with automated tests and a mock SketchUp. Not yet verified inside a real SketchUp session."
+    ]
+  },
+  "evmep": {
+    "id": "evmep",
+    "name": "EVMEP",
+    "tagline": "MEP tools for SketchUp: pipes, fittings and routing inside buildings",
+    "description": "A SketchUp extension for building services (MEP) in houses, commercial buildings and factories. This first release covers piping: systems with their own colour and tag (cold water, hot water, drain, vent, fire), materials with sizes read from editable data files, a Connect tool, a fittings library, a pipe route tool and Edit Line. Includes a step-by-step user manual.",
+    "version": "0.6.0",
+    "author": "EVLab",
+    "hostSoftware": [
+      "SketchUp"
+    ],
+    "category": "MEP",
+    "tags": [
+      "MEP",
+      "Plumbing",
+      "Pipes"
+    ],
+    "downloadUrl": "downloads/EVMEP.rbz",
+    "fileName": "EVMEP.rbz",
+    "fileSize": "49 KB",
+    "manualUrl": "plugins/evmep/EVMEP/manual/manual.html",
+    "installSteps": [
+      "Download the .rbz file below.",
+      "In SketchUp open Extensions > Extension Manager > Install Extension.",
+      "Pick the downloaded .rbz file and confirm.",
+      "Restart SketchUp. The tools appear under the Extensions menu and on a new toolbar."
+    ],
+    "menuName": "EVMEP",
+    "tools": [
+      {
+        "name": "Pipe",
+        "detail": "Place straight pipes by system, material and size, with system colour and tag"
+      },
+      {
+        "name": "Connect",
+        "detail": "Join open pipe ends with a green/red preview and a plain-English reason"
+      },
+      {
+        "name": "Fittings",
+        "detail": "Elbows (90 and 45 degrees), tees, reducers, couplings and caps, plus inserting a tee or coupling into the middle of a pipe"
+      },
+      {
+        "name": "Route",
+        "detail": "Click points and press Enter to build pipes and elbows with exact joints"
+      },
+      {
+        "name": "Edit Line",
+        "detail": "Move points or whole runs and the connected pipes follow"
+      }
+    ],
+    "comingNext": [
+      "Small valves and fixtures",
+      "Plumbing sizing",
+      "Drainage with slope",
+      "Fire fighting",
+      "HVAC",
+      "Electrical",
+      "Quantity list"
+    ],
+    "notes": [
+      "Pipe sizes and wall thicknesses were typed from memory. Check them against DIN 8077, EN 1057, EN 10255 and your local drainage code before real use.",
+      "Tested with automated tests and a mock SketchUp. Not yet verified inside a real SketchUp session."
+    ]
+  }
+}

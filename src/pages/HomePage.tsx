@@ -8,7 +8,7 @@ import { Link } from '@/components/shared/Link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { EVLAB_SITE_URL, GITHUB_URL } from '@/config'
 import toolsJson from '@/data/evlab-tools.json'
-import plugins from '@/data/registries/plugins.json'
+import { PLUGINS } from '@/plugin-hub/plugins'
 
 interface Tool {
   id: string
@@ -31,7 +31,6 @@ const ACCENTS: Record<string, string> = {
   cyan: '#22d3ee', emerald: '#34d399', warning: '#f59e0b', blue: '#60a5fa', purple: '#a78bfa',
 }
 const TOOLS = Object.values(toolsJson) as Tool[]
-const PLUGIN_COUNT = Object.keys(plugins).length
 
 /** Static tools are separate pages at /<route>/ (plain link); the others are routes inside this app. */
 function ToolLink({ tool, children }: { tool: Tool; children: React.ReactNode }) {
@@ -129,37 +128,28 @@ export function HomePage() {
           </div>
 
           <h2 className="mt-14 font-display text-xl font-bold text-[var(--text-primary)]">Plugins</h2>
-          <div className="mt-4 grid gap-5 sm:grid-cols-2">
-            <Link to="/plugins" className="group block">
-              <Card padding="md" hoverable className="h-full">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: '#f9731622', color: '#f97316' }}>
-                  <Puzzle size={22} />
-                </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-[var(--text-primary)]">Plugin Hub</h3>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  Plugins for SketchUp, AutoCAD, Civil 3D and Revit. Live previews and downloads.
-                </p>
-                <p className="mt-3 text-xs text-[var(--text-muted)]">{PLUGIN_COUNT} plugin groups</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: '#f97316' }}>
-                  Browse plugins
-                  <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-                </span>
-              </Card>
-            </Link>
-            <Link to="/plugins/packs" className="group block">
-              <Card padding="md" hoverable className="h-full">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: '#f9731622', color: '#f97316' }}>
-                  <Box size={22} />
-                </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-[var(--text-primary)]">Plugin packs</h3>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">Ready-made packs and command lists, grouped by host software.</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: '#f97316' }}>
-                  Open packs
-                  <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-                </span>
-              </Card>
-            </Link>
+          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PLUGINS.map((p) => (
+              <Link key={p.id} to={`/plugins/${p.id}`} className="group block">
+                <Card padding="md" hoverable className="h-full">
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: '#f9731622', color: '#f97316' }}>
+                      <Puzzle size={22} />
+                    </span>
+                    <span className="rounded-full border border-[var(--border-color)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-[var(--text-muted)]">
+                      v{p.version}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-display text-lg font-bold text-[var(--text-primary)]">{p.name}</h3>
+                  <p className="mt-1 text-sm text-[var(--text-secondary)]">{p.tagline}</p>
+                  <p className="mt-3 text-xs text-[var(--text-muted)]">{p.hostSoftware.join(', ')}</p>
+                </Card>
+              </Link>
+            ))}
           </div>
+          <Link to="/plugins" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-blue)] hover:underline">
+            All plugins <ArrowRight size={15} />
+          </Link>
         </Container>
       </main>
       <footer className="border-t border-[var(--border-color)] py-6 text-xs text-[var(--text-muted)]">

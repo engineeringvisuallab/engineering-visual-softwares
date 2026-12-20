@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>EVMech Written Manual</title>
+<style>
+:root{--bg:#171a1f;--panel:#232830;--line:#363d48;--txt:#e8ebef;--mut:#9aa4b2;--acc:#3ea6ff;--ok:#7fd1a5}
+@media (prefers-color-scheme:light){:root{--bg:#f4f6f9;--panel:#fff;--line:#d5dbe3;--txt:#1d2430;--mut:#5b6675;--acc:#1d6fd1;--ok:#1f8a55}}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14px/1.55 "Segoe UI",Roboto,Arial,sans-serif}
+#wrap{display:grid;grid-template-columns:230px 1fr;height:100vh}
+#side{background:var(--panel);border-right:1px solid var(--line);padding:12px;overflow:auto}
+#side h1{font-size:16px;margin:0 0 2px}#side small{color:var(--mut)}
+#side h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
+.nav{padding:7px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;margin-bottom:6px}
+.nav.on{border-color:var(--acc)}.nav.soon{opacity:.45;cursor:default}
+main{padding:18px 26px;overflow:auto}
+h2{margin:0 0 4px}.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;border:1px solid var(--ok);color:var(--ok);margin-left:8px}
+section{display:none;max-width:760px}section.on{display:block}
+ol.steps{padding-left:20px}ol.steps li{margin:8px 0}
+.note{border-left:3px solid var(--acc);background:var(--panel);padding:8px 12px;border-radius:0 6px 6px 0;margin:12px 0;color:var(--mut)}
+code,kbd{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+svg.demo{width:100%;max-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:10px 0}
+@keyframes slide{0%,15%{transform:translateX(0)}60%,100%{transform:translateX(-95px)}}
+#mv{animation:slide 3.5s ease-in-out infinite alternate}
+</style></head><body>
+<div style="padding:8px 16px;background:#1b2a3a;font:13px Segoe UI,Arial,sans-serif"><a href="manual.html" style="color:#7fc4ff">&#9654; Open the animated, voiced manual</a></div>
+<div id="wrap">
+<div id="side"><h1>EVMech</h1><small>Written Manual v0.13.0</small>
+<h3>Steps</h3>
+<div class="nav on" data-s="s1">1. Parts and Ports</div>
+<div class="nav" data-s="s2">2. Connect tool</div>
+<div class="nav" data-s="s3">3. Valve base</div>
+<div class="nav" data-s="s4">4. Gate valve and Open / Close</div>
+<div class="nav" data-s="s5">5. Butterfly valve</div>
+<div class="nav" data-s="s6">6. Check valve and flap valve</div>
+<div class="nav" data-s="s7">7. Valve dialog and engineering</div>
+<div class="nav" data-s="s8">8. Pipe component</div>
+<div class="nav" data-s="s9">9. Pipe draw tool and auto bends</div>
+<div class="nav" data-s="s10">10. Tees and reducers</div>
+<div class="nav" data-s="s11">11. Add valve on pipe</div>
+<div class="nav" data-s="s12">12. Edit a line</div>
+<div class="nav" data-s="s13">13. Line summary</div>
+</div>
+<main>
+
+<section id="s1" class="on"><h2>1. Parts and Ports <span class="tag">available</span></h2>
+<p>Every EVMech part (valve, fitting, pipe) has <b>ports</b>. A port is a connection point on the centerline: where the part ends, which way it faces, its size (DN), pressure class (PN) and end type (flange etc.).</p>
+<p>To try the system, EVMech has a test part: <b>EVMech Spool</b> (a short flanged pipe).</p>
+<ol class="steps">
+<li>Open <b>Extensions &gt; EVMech &gt; EVMech Spool</b> (or the toolbar button).</li>
+<li>Pick <b>DN</b>, <b>PN</b> and <b>Length</b> (mm), press OK.</li>
+<li>Click in the model to place it. Place a second spool (different DN or PN if you want to test the warnings).</li>
+</ol>
+<div class="note">Spool length must be longer than two flange thicknesses plus 60 mm. The tool tells you the minimum.</div>
+</section>
+
+<section id="s2"><h2>2. Connect tool <span class="tag">available</span></h2>
+<p>Joins two parts centerline to centerline, face to face. You do not rotate or move anything by hand.</p>
+<svg class="demo" viewBox="0 0 640 150"><rect x="30" y="55" width="200" height="40" fill="#788490"/><rect x="215" y="35" width="18" height="80" fill="#1e5aa0"/>
+<g id="mv"><rect x="415" y="55" width="200" height="40" fill="#788490"/><rect x="397" y="35" width="18" height="80" fill="#1e5aa0"/></g>
+<line x1="30" y1="75" x2="615" y2="75" stroke="#f08c14" stroke-dasharray="6 4"/></svg>
+<ol class="steps">
+<li>Open <b>Extensions &gt; EVMech &gt; EVMech Connect</b>. Gray squares show every port.</li>
+<li>Click the port of the part you want to <b>move</b> (it turns orange, an arrow shows its direction).</li>
+<li>Move the mouse to the port of the other part. <b>Green</b> = can join, <b>red</b> = cannot (read the status bar: size mismatch or end types do not fit).</li>
+<li>Press <kbd>Left</kbd> / <kbd>Right</kbd> arrow to roll the part by 15 degrees (to line up bolt holes), or type an angle and press Enter.</li>
+<li>Click. The first part moves and turns so both ports meet. <kbd>Ctrl+Z</kbd> undoes it.</li>
+</ol>
+<div class="note">Different PN is allowed with a warning: the line rating is the lower PN. Different DN needs a reducer (coming later). <kbd>Esc</kbd> starts over.</div>
+</section>
+
+<section id="s3"><h2>3. Valve base <span class="tag">available</span></h2>
+<p>The valve base is the shared foundation of every EVMech valve: flanged body, bonnet, stem and handwheel, with the right <b>face-to-face length</b>, <b>flange size and bolt holes</b> for the chosen DN and PN, and two ports (A and B) on the pipe centerline. Real valve types (gate, butterfly, check...) are built on it in the next steps.</p>
+<ol class="steps">
+<li>You do not place the base directly. Every valve type (Gate valve now; Butterfly, Check and more later) is built from it.</li>
+<li>So all valves share the same look of flanges, the same DN / PN choices and the same two ports, and all of them join with <b>EVMech Connect</b>.</li>
+</ol>
+<div class="note">The valve axis is X, the stem points up (+Z). Port A is on the left end, port B on the right end. Face-to-face lengths follow EN 558 gate-valve series (check against the standard before real design).</div>
+</section>
+
+<section id="s4"><h2>4. Gate valve and Open / Close <span class="tag">available</span></h2>
+<p>A flanged <b>OS&amp;Y gate valve</b> (outside screw and yoke, rising stem): when you turn the handwheel the stem rises, which lifts the gate inside. Stem up = valve open.</p>
+<ol class="steps">
+<li>Open <b>Extensions &gt; EVMech &gt; EVMech Gate Valve</b>. Pick <b>DN</b> (50 to 600) and <b>PN</b> (10 or 16), press OK, click to place.</li>
+<li>Join it to pipes or spools with <b>EVMech Connect</b> (ports A and B).</li>
+<li>Open <b>EVMech Valve Open / Close</b>, then click the valve. The handwheel turns and the stem rises (or goes down) with smooth start and stop. Click again to reverse. You can also right-click a valve and choose <b>EVMech Valve Open / Close</b>.</li>
+</ol>
+<div class="note">Travel = DN (stem rise in mm). Handwheel turns = travel / thread pitch (for DN100: about 17 turns). Each valve animates on its own, even if you placed several of the same size. Engineering results (head loss, torque, closing time) come with the valve dialog in a later step.</div>
+</section>
+
+<section id="s5"><h2>5. Butterfly valve <span class="tag">available</span></h2>
+<p>A quarter-turn valve: the disc turns 90&deg; on a vertical stem. <b>Closed</b> = disc across the pipe, <b>open</b> = disc along the pipe. Three body types:</p>
+<ul>
+<li><b>Wafer</b>: a short ring that sits between two pipe flanges, inside the bolt circle.</li>
+<li><b>Lug</b>: like wafer, but with a lug at every bolt position so it can be bolted from each side.</li>
+<li><b>Flanged</b>: its own flanges at both ends (longer face-to-face).</li>
+</ul>
+<ol class="steps">
+<li>Open <b>Extensions &gt; EVMech &gt; EVMech Butterfly Valve</b>. Choose <b>Type</b>, <b>DN</b>, <b>PN</b>, press OK, click to place.</li>
+<li>Join it to the pipe flanges with <b>EVMech Connect</b>. Wafer and lug ports fit flanged ports directly.</li>
+<li>Use <b>EVMech Valve Open / Close</b> and click the valve: the disc and the lever turn 90&deg;.</li>
+</ol>
+<div class="note">Operator: <b>lever</b> up to DN150 (the lever lies across the pipe when closed, along the pipe when open). From DN200 the valve gets a <b>gearbox with handwheel</b> and the wheel turns several times (about 18 turns at DN200). The disc may reach slightly outside the short body when open, as on real valves. Face-to-face values (EN 558 series 20 for wafer/lug, typical catalogue values for flanged) should be checked against the standard before real design.</div>
+</section>
+
+<section id="s6"><h2>6. Check valve and flap valve <span class="tag">available</span></h2>
+<p>Check valves let water flow one way only. The flap is pushed open by the flow and falls shut when the flow stops, so they have <b>no handwheel</b>. Two types:</p>
+<ul>
+<li><b>Swing check (flanged)</b>: flanges at both ends. The disc hangs from a hinge under a cover on top and swings up and downstream (60&deg; open). Use on pump delivery lines.</li>
+<li><b>Flap valve (sewerage)</b>: flange on one end only (port A). The flap covers the free end and swings out (45&deg; open). Use at gravity outfalls and drain ends to stop back-flow.</li>
+</ul>
+<ol class="steps">
+<li>Open <b>Extensions &gt; EVMech &gt; EVMech Check / Flap Valve</b>. Choose <b>Type</b>, <b>DN</b>, <b>PN</b>, press OK, click to place.</li>
+<li>Join it with <b>EVMech Connect</b>. Swing check: port A is the inlet, port B the outlet (flow goes A to B, the flap opens toward B). Flap valve: only port A exists; bolt it to the pipe flange, the flap faces away from the pipe.</li>
+<li>Use <b>EVMech Valve Open / Close</b> and click the valve: it shows the <b>flow</b> position (open) and the <b>no-flow</b> position (closed). Click again to reverse.</li>
+</ol>
+<div class="note">Mount the swing check with the cover on top (stem axis up) and flow in the A to B direction. Open angle, fully open loss coefficient (K = 2.0 swing check, 1.0 flap valve) and the face-to-face length (EN 558 series 48 for the swing check, typical catalogue values for the flap valve) are stored in the valve; head loss and slam / surge checks come with the valve dialog in a later step. Check the lengths against the standard before real design.</div>
+</section>
+
+<section id="s7"><h2>7. Valve dialog and engineering <span class="tag">available</span></h2>
+<p>One window to choose a valve, check it hydraulically and place it. It does not replace the single valve commands; they still work.</p>
+<ol class="steps">
+<li>Open <b>Extensions &gt; EVMech &gt; EVMech Valve Dialog</b>.</li>
+<li>Click a <b>type card</b> (gate, butterfly wafer / lug / flanged, swing check, flap valve), then choose <b>DN</b>, <b>PN</b> and <b>body material</b>.</li>
+<li>Enter the <b>flow Q</b> (it starts at 1.5 m/s for the chosen DN), the <b>working pressure</b>, the <b>line length L</b> upstream (for surge) and, if you know it, the <b>closing time</b> (0 = automatic).</li>
+<li>Read the <b>Engineering checks</b> table and the colored warnings. The preview on top shows the valve opening and closing; press Pause and use the slider to stop at any position.</li>
+<li>Press <b>Place valve in model</b>, then click in the model to put it down. Join it with <b>EVMech Connect</b>.</li>
+</ol>
+<div class="note"><b>What is calculated (water, 20 &deg;C):</b> velocity v = Q / A; head loss h = K v&sup2; / 2g (K for the fully open valve: gate 0.15, butterfly 0.4 to 0.6, swing check 2.0, flap 1.0); Kv (m&sup3;/h at 1 bar drop) and Cv; cavitation index sigma = (downstream absolute pressure - vapour pressure) / pressure drop (below 2.5 warns, below 1.5 is cavitation); end thrust F = P x A; stem or shaft torque and the force at the handwheel or lever (above about 250 N one person cannot do it); closing time (hand speed 1 turn per second) and surge: rapid closure (closing time not longer than 2L/a) gives Joukowsky dh = a v / g, slower closure gives Michaud dh = 2 L v / (g t); peak pressure is compared with PN. The weight is approximate (typical catalogue weights vary by 25 percent). A swing check is assumed to slam in 0.2 s, the worst case. Flap valves discharge freely, so no closing surge is shown.<br><br>These are <b>screening checks, not final design</b>. Check K, torque and weight against the manufacturer's data, and verify the flange and face-to-face tables against EN 1092-1 and EN 558.</div>
+</section>
+
+<section id="s8"><h2>8. Pipe component <span class="tag">available</span></h2>
+<p>An EVMech pipe is built from its <b>centerline</b>: a list of points along the middle of the pipe. The centerline is the real data (stored inside the component); the 3D tube is generated from it. This is what lets later steps draw a pipe, add elbows and insert valves by changing the centerline only.</p>
+<ol class="steps">
+<li>Open <b>Extensions &gt; EVMech &gt; EVMech Pipe</b>. Choose <b>DN</b>, <b>PN</b>, <b>Length</b> (mm) and <b>Ends</b>: <b>Flanged</b> (flange with bolt holes at both ends) or <b>Plain end</b>. Press OK, click to place.</li>
+<li>The pipe has two ports: <b>A</b> at the start and <b>B</b> at the end. Join it to valves, spools or other pipes with <b>EVMech Connect</b>. Flanged ends join flanged ends (and valve flanges); plain ends join plain ends.</li>
+<li>The wall thickness (ductile iron, about 6 mm at DN100) and the weight per metre are stored in the pipe for the line summary later.</li>
+</ol>
+<div class="note">The minimum length is two flange thicknesses plus 60 mm for flanged pipe, and 100 mm for plain pipe. A pipe can already hold a centerline with bends (the data layer and tests cover it), but elbows are not drawn yet: they come with the pipe draw tool in the next step. Wall thickness follows ISO 2531 K9 values typed from memory: verify before real design.</div>
+</section>
+
+<section id="s9"><h2>9. Pipe draw tool and auto bends <span class="tag">available</span></h2>
+<p>Draw the pipe line by clicking points. Every bend becomes a flanged elbow and the straight pipes are cut to the right length, so all flanges meet face to face. Nothing is left to join by hand.</p>
+<ol class="steps">
+<li>Open <b>Extensions &gt; EVMech &gt; EVMech Pipe Route</b>, choose <b>DN</b> and <b>PN</b>, press OK.</li>
+<li>Click the <b>start point</b>. To continue an existing line, click an <b>open port</b>: open ports show as blue squares (orange when you hover). The new pipe starts on that flange and runs straight out of it. The DN and PN must fit the port.</li>
+<li>Click the next points along the pipe centerline. The line is <b>green</b> when it is allowed and <b>red</b> when it is not; the status bar says why. A new direction snaps to <b>straight, 45 or 90 degrees</b> when you are within 5 degrees.</li>
+<li>Helpers: <b>Right / Left / Up arrow</b> lock the direction to the red / green / blue axis (press again to unlock, Down also unlocks). Type a <b>length</b> in the box at the bottom right and press Enter to put the next point exactly that far along the current direction. <b>Backspace</b> removes the last point.</li>
+<li>Press <b>Enter</b> or <b>double-click</b> to finish. The pipes and elbows are created in one step (one Undo removes the whole line). <b>Esc</b> cancels the line you are drawing.</li>
+</ol>
+<div class="note"><b>Length rules:</b> each elbow takes some length at both ends (its face-to-corner distance, for example 345 mm for a DN200 90 degree elbow). A segment must be at least as long as the elbows on its ends, and the straight pipe piece left over must be at least the minimum pipe length (98 mm for DN100 PN16), or exactly zero when two elbows are bolted directly together. The tool tells you when a point is too close.<br><br><b>Not included yet:</b> bends other than 90 and 45 degrees (22.5, 11.25, tees, reducers come later), elbow sizes from EN 545 tables (the elbow radius is 1.5 DN, a typical value: verify), and bolt hole alignment for bends that are neither horizontal nor vertical (turn the part with Connect if needed).</div>
+</section>
+
+<section id="s10"><h2>10. Tees and reducers <span class="tag">available</span></h2>
+<p>A pipe line needs branches and size changes. EVMech has a flanged <b>tee</b> (equal or reducing branch) and a concentric flanged <b>reducer</b>. Both come with ports, so the pipe tool, Connect and the valves work with them like any other part.</p>
+<ol class="steps">
+<li>Open <b>Extensions &gt; EVMech &gt; EVMech Fitting</b>. Choose <b>Fitting</b> (Tee or Reducer), the <b>Size DN</b> (for a tee this is the <b>branch</b> size, for a reducer the <b>outlet</b> size) and, for a tee, the <b>branch direction</b>: Up, Down, Left or Right (Left and Right are seen looking along the flow, from end A to end B of the pipe).</li>
+<li><b>Tee in the middle of a pipe:</b> move the cursor over a straight pipe (the status bar shows the distance from end A) and click. The pipe is cut automatically, the tee goes in, and both pipe pieces keep their length minus half the tee. Each piece left must be at least the minimum pipe length, or exactly zero; the tool says when you are too close to an end.</li>
+<li><b>At an open port</b> (blue square; orange when you hover): click it to attach the fitting there. A tee continues the run straight out of the port with the branch to the side you chose. A reducer goes to the size you chose: smaller than the pipe makes a reducing reducer, larger makes an enlarging one (the same part, turned round).</li>
+<li>To carry on, start <b>EVMech Pipe Route</b> on the new open port: its DN must match the port (for example DN150 after a DN200 to DN150 reducer), so choose that DN when the route tool asks.</li>
+</ol>
+<div class="note"><b>Rules:</b> the branch cannot be bigger than the run. A reducer needs two different sizes. Fittings attach to flanged ports and to straight pipes only (not to a pipe that has bends in its centerline). The part sizes (tee run and branch height, reducer length, elbow radius) are typical values, not EN 545 table values: verify them before real design. <b>Not included yet:</b> eccentric reducers (flat on top or bottom), cross, wye, a reducer in the middle of a line (it changes the size of everything after it), and bolt hole alignment when the branch is neither horizontal nor vertical.</div>
+</section>
+
+<section id="s11"><h2>11. Add valve on pipe <span class="tag">available</span></h2>
+<p>Put a valve into a line without cutting or measuring anything: click the pipe, the pipe is cut to the valve's face-to-face length and the valve goes in with its flanges on the pipe flanges.</p>
+<ol class="steps">
+<li>Open <b>Extensions &gt; EVMech &gt; EVMech Add Valve</b>. Choose the <b>valve type</b> (gate, butterfly wafer / lug / flanged, swing check), the <b>stem direction</b> (Up, Down, Left, Right, seen looking along the flow) and the <b>flow</b>: <b>With pipe</b> (valve end A faces the pipe's end A) or <b>Reverse</b> (for a check valve that must open the other way).</li>
+<li>Move the cursor over a straight pipe; the status bar shows the distance from the pipe's end A. <b>Click</b> to insert the valve there. The valve size and PN follow the pipe.</li>
+<li>Or click an <b>open port</b> (blue square) to attach the valve at the end of a line.</li>
+<li>Click again to add more valves, <b>Esc</b> to stop. <b>Ctrl+Z</b> undoes one valve and its cut together. Then use <b>EVMech Valve Open / Close</b> to try it.</li>
+</ol>
+<div class="note">The pieces of pipe left on both sides must be 0 or at least the minimum pipe length (98 mm for DN100 PN16), otherwise the tool tells you to move the valve. The flap valve has only one port, so it is not inserted into a line: place it at the end of a line from the Valve Dialog and join it with Connect. To change DN or PN after the valve is placed, delete it and insert again. Wafer and lug butterfly valves sit between the two pipe flanges (the pipe's flange bolts hold them).</div>
+</section>
+
+<section id="s12"><h2>12. Edit a line <span class="tag">available</span></h2>
+<p>Change a pipe line after it is built. Move a point or a whole straight run, and everything connected follows: pipes are cut to the new length, elbows are replaced, and valves, tees and reducers are carried along. No part is left disconnected.</p>
+<ol class="steps">
+<li>Open <b>Extensions &gt; EVMech &gt; EVMech Edit Line</b>. Choose what to move: <b>Point</b> or <b>Run</b>.</li>
+<li><b>Point:</b> orange dots mark the elbow corners and the free ends of the lines. Click a dot, then click where it should go. <b>Run:</b> click a straight pipe, then click the new position of the whole run (both of its ends move by the same distance).</li>
+<li>While you move, the new centerline is shown <b>green</b> when it is allowed and <b>red</b> when it is not; the status bar says why. <b>Arrow keys</b> lock the movement to the X / Y / Z axis. You can also type a distance (along the current direction) or three numbers <b>dx,dy,dz</b> and press Enter.</li>
+<li>Click to confirm. One <b>Ctrl+Z</b> undoes the whole edit.</li>
+</ol>
+<div class="note"><b>The rules the tool follows:</b>
+<ul>
+<li>Every bend must stay <b>90 or 45 degrees</b>. Moving one corner of a rectangular line sideways breaks its two bends, so it is refused: move the whole <b>run</b> instead, and its neighbours stretch or shrink. A bend that turns from 90 to 45 degrees gets a new elbow of the right type.</li>
+<li>A valve, tee or reducer inside a run keeps its distance from the end of the run that did <b>not</b> move (from the start if both ends moved). A run that is turned carries them round with it.</li>
+<li>Each pipe piece that is left must be 0 mm or at least the minimum pipe length. If a move would leave a short piece, or make parts overlap, it is refused and the message tells you how much room is missing.</li>
+<li>A <b>tee branch</b> follows its tee. The branch must stay straight out of the tee, so moving a run sideways (away from the branch direction) is refused; move the run along the branch direction, or move the branch end as well. The first point of a branch cannot be moved directly.</li>
+<li>A one-port part at a line end (for example a flap valve) moves with that end.</li>
+</ul>
+<b>Not included yet:</b> editing lines that form a closed loop, changing DN or PN of a placed line (delete and redraw), and dragging with live movement of the whole 3D model (the preview shows the new centerline only).</div>
+</section>
+
+<section id="s13"><h2>13. Line summary <span class="tag">available</span></h2>
+<p>Tells you what a finished line is made of and how much pressure it loses: a <b>component list</b> (type, size, quantity, length, weight, gaskets and bolts) and the <b>head loss</b> along a path from one end of the line to another.</p>
+<ol class="steps">
+<li>Click any part of the line (optional), then open <b>Extensions &gt; EVMech &gt; EVMech Line Summary</b>. A <b>line</b> is a group of parts joined port to port; the dialog opens on the line you selected, or on the first line. Choose another line in the first list. <b>Select in model</b> selects the whole line, <b>Refresh from model</b> reads the model again after you changed it.</li>
+<li>The <b>cards</b> show the number of parts, the pipe length, the weight and the head loss. The <b>component list</b> counts pipes (with total length), elbows, tees, reducers and valves by size and PN, with approximate weights. Under it the <b>flange joints</b> table gives gaskets and bolts + nuts for each size.</li>
+<li><b>Head loss path:</b> choose <b>From</b> and <b>To</b>, two ends of the line (open ends, or the free end of a flap valve). By default the two ends with the longest pipe between them are used. <b>Swap ends</b> reverses the flow direction.</li>
+<li>Type the <b>flow Q</b> (m3/h). Zero means 1.5 m/s in the first part. Type the Hazen-Williams <b>C</b> (130 for cement-lined ductile iron). The head loss table follows the path part by part; the total is shown in metres, kPa and bar.</li>
+<li><b>Save as CSV</b> writes the component list, the joints and the head loss table to a file for Excel.</li>
+</ol>
+<div class="note"><b>How the numbers are worked out (screening values, not final design):</b>
+<ul>
+<li><b>Pipes:</b> Hazen-Williams on the inside diameter, h = 10.67 L Q<sup>1.852</sup> / (C<sup>1.852</sup> d<sup>4.87</sup>). Pipe weight = weight per metre x length + two flanges.</li>
+<li><b>Fittings and valves:</b> h = K v&sup2; / 2g, with v from the nominal DN. Elbow 90 deg K = 0.25, 45 deg K = 0.15. Tee straight through the run K = 0.2; flow into or out of the branch K = 1.0 (branch velocity). Valves fully open: gate 0.15, butterfly 0.4 to 0.6 (by size), swing check 2.0, flap valve 1.0 (same K as the Valve Dialog).</li>
+<li><b>Reducers:</b> gradual contraction K = 0.8 sin(&theta;/2)(1 - &beta;&sup2;), gradual enlargement K = 2.6 sin(&theta;/2)(1 - &beta;&sup2;)&sup2;, on the velocity in the small end (&theta; = cone angle; sudden-change formulas above 45 deg). Flow direction decides which one is used.</li>
+<li>The flow is the same along the whole path. Branches that leave the path (a tee branch) are in the component list but not in the head loss. To get the loss of a branch, choose the branch end as the path end.</li>
+<li><b>Joints:</b> one gasket and a full bolt set for every flange-to-flange joint. A wafer or lug butterfly valve has no gasket and shares its studs between its two joints (half a set each).</li>
+<li>Velocity above 3 m/s gives a yellow warning, above 5 m/s a red one.</li>
+</ul>
+<b>Not included yet:</b> take-off flows along the path, minor losses of bends inside a polyline pipe, partly closed valves, static head and pump curves.</div>
+</section>
+
+</main></div>
+<script>
+document.querySelectorAll('.nav:not(.soon)').forEach(function(n){n.onclick=function(){
+document.querySelectorAll('.nav').forEach(function(x){x.classList.remove('on')});n.classList.add('on');
+document.querySelectorAll('section').forEach(function(s){s.classList.remove('on')});
+document.getElementById(n.dataset.s).classList.add('on');};});
+</script></body></html>

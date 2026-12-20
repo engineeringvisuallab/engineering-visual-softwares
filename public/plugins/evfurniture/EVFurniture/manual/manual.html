@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EVFurniture User Manual</title>
+<style>
+:root{--bg:#171a1f;--panel:#232830;--line:#363d48;--txt:#e8ebef;--mut:#9aa4b2;--acc:#3ea6ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14px/1.5 "Segoe UI",Roboto,Arial,sans-serif}
+#wrap{display:grid;grid-template-columns:250px 1fr;height:100vh}
+#side{background:var(--panel);border-right:1px solid var(--line);padding:12px;overflow:auto}
+#side h1{font-size:16px;margin:0 0 10px}
+#side h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.tool{padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;margin-bottom:6px}
+.tool.on{border-color:var(--acc);background:#1b2a3a}
+.tool.soon{opacity:.45;cursor:default}
+ol{margin:0;padding-left:20px}
+ol li{padding:3px 4px;border-radius:5px;cursor:pointer;color:var(--mut)}
+ol li.on{background:#1b2a3a;color:var(--txt)}
+ol li.done{color:#7fd1a5}
+main{padding:12px;overflow:auto}
+#stage{overflow:auto;display:flex;justify-content:center}
+#sk{position:relative;width:900px;height:500px;flex:none;background:#d9dce0;border:1px solid #555;border-radius:6px;overflow:hidden;font:12px "Segoe UI",Arial,sans-serif;color:#222;box-shadow:0 8px 30px #0008}
+#title{height:26px;background:#f3f3f3;border-bottom:1px solid #ccc;padding:5px 10px;font-size:12px}
+#menubar{height:22px;background:#f7f7f7;border-bottom:1px solid #ddd;display:flex;gap:14px;padding:3px 10px}
+#menubar span{cursor:default;padding:0 3px}
+#tb{height:42px;background:#efefef;border-bottom:1px solid #ccc;display:flex;align-items:center;gap:6px;padding:0 10px}
+.gi{width:26px;height:26px;background:#d4d6da;border-radius:4px;opacity:.7}
+.sep{width:1px;height:28px;background:#bbb;margin:0 6px}
+.ic{width:30px;height:30px;border:1px solid transparent;border-radius:4px;padding:2px}
+.ic svg{width:100%;height:100%}
+.pulse{outline:3px solid #ff5a36;outline-offset:2px;animation:pl 1s infinite}
+@keyframes pl{50%{outline-color:#ffb199}}
+#tbcap{font-size:10px;color:#666;margin-left:4px}
+#vp{position:absolute;left:0;right:0;top:90px;bottom:0;background:linear-gradient(#bfe0f7 0,#dff0fb 55%,#9cb58a 55%,#7f9a6d 100%)}
+#wall{position:absolute;left:210px;top:40px;width:480px;height:330px;background:repeating-linear-gradient(0deg,#cdb7a2 0 18px,#bfa890 18px 20px);border:2px solid #8f7c69}
+#opening{position:absolute;left:185px;top:70px;width:110px;height:250px;background:#4a4540;display:none;border:7px solid var(--frame,#6b4423);transform-origin:center}
+#dwrap{position:absolute;inset:0;perspective:500px}
+#leaf{position:absolute;inset:0;background:var(--leaf,#8b5a2b);transform-origin:0 50%;transition:none;box-shadow:inset 0 0 0 2px #0003}
+#leaf i,.pvl i{position:absolute;left:14%;width:72%;height:18%;background:#0003;border:1px solid #0004}
+#leaf i:nth-child(1),.pvl i:nth-child(1){top:8%}#leaf i:nth-child(2),.pvl i:nth-child(2){top:30%}
+#leaf i:nth-child(3),.pvl i:nth-child(3){top:54%}#leaf i:nth-child(4),.pvl i:nth-child(4){top:76%}
+#knob{position:absolute;right:7px;top:52%;width:10px;height:10px;border-radius:50%;background:#e7e7e7}
+#dlg,#dlg2{position:absolute;left:18px;top:60px;width:660px;height:410px;background:#1e2227;color:#e8ebef;border:1px solid #111;border-radius:6px;display:none;box-shadow:0 10px 30px #000a;font-size:11px}
+#dlg .dt,#dlg2 .dt{height:22px;background:#2b3038;padding:3px 8px;border-radius:6px 6px 0 0;font-weight:600}
+#dlg .body,#dlg2 .body{display:grid;grid-template-columns:190px 190px 1fr;gap:8px;padding:8px;height:380px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-content:start}
+.tc{background:#272c33;border:1px solid #3a414b;border-radius:6px;text-align:center;padding:3px;font-size:10px}
+.tc svg{width:100%;height:46px}
+.tc.on{border-color:#3ea6ff;box-shadow:0 0 0 1px #3ea6ff inset}
+.fs{border:1px solid #3a414b;border-radius:6px;padding:6px;margin-bottom:6px}
+.fs b{display:block;color:#9aa4b2;font-size:9px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.fl{display:flex;justify-content:space-between;align-items:center;margin:3px 0;gap:4px}
+.inp{background:#14171b;border:1px solid #3a414b;border-radius:4px;padding:2px 5px;min-width:70px;height:20px;color:#e8ebef;font-size:11px}
+.sw{width:44px;height:20px;border-radius:4px;border:1px solid #555}
+.chk{width:14px;height:14px;border:1px solid #777;border-radius:3px;background:#14171b;text-align:center;line-height:12px;font-size:11px}
+#pal{position:absolute;display:none;background:#2b3038;border:1px solid #555;padding:6px;border-radius:6px;gap:5px;flex-wrap:wrap;width:120px;z-index:5}
+#pal span{width:22px;height:22px;border-radius:4px;border:1px solid #0006}
+.pvbox{background:#272c33;border:1px solid #3a414b;border-radius:6px;height:150px;position:relative;perspective:420px;overflow:hidden;margin-bottom:6px;background:linear-gradient(#2d333b,#20252b)}
+.pvwall{position:absolute;left:20px;top:10px;right:20px;bottom:0;background:#8d939b}
+.pvop{position:absolute;left:62px;top:24px;width:56px;height:126px;background:#333;border:5px solid var(--frame,#6b4423)}
+.pvl{position:absolute;inset:0;background:var(--leaf,#8b5a2b);transform-origin:0 50%}
+.rng{height:6px;background:#3a414b;border-radius:3px;position:relative;margin:6px 4px}
+.rng b{position:absolute;left:0;top:-4px;width:12px;height:14px;background:#3ea6ff;border-radius:3px}
+#phys,#phys2{font-size:10px}
+#phys div,#phys2 div{display:flex;justify-content:space-between;border-bottom:1px solid #333;padding:2px 0}
+.btn{background:#3ea6ff;color:#04121f;border-radius:5px;padding:6px 10px;font-weight:700;text-align:center;font-size:11px}
+.btn.sec{background:#323944;color:#e8ebef}
+#ctx{position:absolute;display:none;background:#fff;border:1px solid #999;box-shadow:2px 3px 8px #0005;padding:3px 0;min-width:190px;z-index:20}
+#ctx div{padding:4px 18px}
+#ctx div.hot{background:#cde6ff}
+#dd{position:absolute;display:none;left:236px;top:48px;background:#fff;border:1px solid #999;box-shadow:2px 3px 8px #0005;padding:3px 0;min-width:150px;z-index:20}
+#dd div{padding:4px 16px;white-space:nowrap}
+#dd div.hot{background:#cde6ff}
+#sub{position:absolute;left:0;right:0;bottom:0;background:#000b;color:#fff;font-size:15px;padding:8px 14px;min-height:40px;z-index:30}
+#cur{position:absolute;left:30px;top:130px;width:22px;height:22px;z-index:40;pointer-events:none;transition:left .9s ease,top .9s ease;filter:drop-shadow(1px 2px 2px #0007)}
+#cur .rip{position:absolute;left:-10px;top:-10px;width:22px;height:22px;border:3px solid #ff5a36;border-radius:50%;opacity:0}
+#cur.click .rip{animation:rp .45s}
+@keyframes rp{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
+#ctl{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}
+button,select{background:#2b323c;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
+button.p{background:var(--acc);color:#04121f;font-weight:700;border:0}
+#note{color:#f0a93b;font-size:12px;min-height:18px}
+#bar{height:4px;background:#2b323c;border-radius:2px;margin-bottom:8px}#bar b{display:block;height:100%;width:0;background:var(--acc);border-radius:2px}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:none}
+#hit{position:absolute;pointer-events:none}
+#tg2{position:relative;overflow:auto;height:366px;align-content:start}
+#flds{position:relative;overflow:auto;height:366px;padding-right:4px}
+.pvbox2{background:#2d333b;border:1px solid #3a414b;border-radius:6px;height:150px;overflow:hidden;margin-bottom:6px}
+#pv2{width:100%;height:150px;display:block}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <aside id="side">
+    <h1>EVFurniture Manual</h1>
+    <div id="tools"></div>
+    <h3 id="stepsH">Steps</h3>
+    <ol id="steps"></ol>
+  </aside>
+  <main>
+    <div id="stage">
+      <div id="sk">
+        <div id="title">Untitled - SketchUp Pro 2024</div>
+        <div id="menubar"><span>File</span><span>Edit</span><span>View</span><span>Camera</span><span>Draw</span><span>Tools</span><span>Window</span><span id="mExt">Extensions</span><span>Help</span></div>
+        <div id="tb">
+          <div class="gi"></div><div class="gi"></div><div class="gi"></div><div class="gi"></div><div class="sep"></div>
+          <div class="ic" id="icChair"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="3" height="11" rx="1" fill="#7a8440" stroke="#444" stroke-width=".6"/><rect x="5" y="2" width="12" height="3" rx="1.2" fill="#8c9850" stroke="#444" stroke-width=".6"/><rect x="5" y="12" width="15" height="3.4" rx="1.4" fill="#7a8440" stroke="#444" stroke-width=".6"/><path d="M7 15.4L5.5 22M18 15.4L19.5 22M8 15.4L7.5 22M16 15.4L16.5 22" stroke="#222" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div class="ic" id="icMan"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="#3ea6ff"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="1.6"/></svg></div>
+          <span id="tbcap">EVFurniture</span>
+        </div>
+        <div id="vp">
+          <svg id="scene" viewBox="0 0 900 410" preserveAspectRatio="none"></svg><div id="hit"></div>
+        </div>
+        <div id="dd"><div>EVFurniture &#9656;</div><div id="ddChair">EV-Chair</div><div>User Manual</div></div>
+        <div id="dlg2">
+          <div class="dt" id="dt2">EV-Chair</div>
+          <div class="body">
+            <div class="tgrid" id="tg2"></div>
+            <div id="flds"></div>
+            <div>
+              <div class="pvbox2"><svg id="pv2" viewBox="0 0 300 150"></svg></div>
+              <div class="fl"><div class="btn sec" id="vIso">3D</div><div class="btn sec" id="vFront">Front</div><div class="btn sec" id="vSide">Side</div><div class="btn sec" id="vPlan">Plan</div></div>
+              <div class="fs" id="physBox2"><b>Checks and quantities</b><div id="phys2"></div></div>
+              <div class="fl"><div class="btn" id="bWall">Place on wall</div><div class="btn sec" id="bFree">Place free</div></div>
+            </div>
+          </div>
+        </div>
+        <div id="pal"></div>
+        <div id="cur"><svg viewBox="0 0 22 22"><path d="M2 1 L2 17 L6.5 13 L9.5 20 L12.5 18.7 L9.5 12 L15 12 Z" fill="#fff" stroke="#000" stroke-width="1.4"/></svg><div class="rip"></div></div>
+        <div id="sub"></div>
+      </div>
+    </div>
+    <div id="bar"><b id="barfill"></b></div>
+    <div id="ctl">
+      <button class="p" id="bPlay">&#9654; Play</button>
+      <button id="bPrev">&#9198; Prev</button>
+      <button id="bNext">Next &#9197;</button>
+      <button id="bRestart">&#8635; Restart</button>
+      <label><input type="checkbox" id="voiceOn" checked> Voice</label>
+      <label>Speed <select id="rate"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label>
+    </div>
+    <div id="note"></div>
+  </main>
+</div>
+<script src="../common/render.js"></script>
+<script src="../chair/chair_geom.js"></script>
+<script>
+/* ================= helpers (same machinery as the EVArchit manual) ================= */
+const $ = id => document.getElementById(id);
+const sk = $('sk'), cur = $('cur');
+let fast = false, runId = 0, curTool = 'chair', curStep = 0, playing = false, lang = 'en';
+const CANCEL = 'cancel';
+const chk = id => { if (id !== runId) throw CANCEL; };
+const G = EVRender, C = ChairGeom;
+function wait(ms, id){ return fast ? Promise.resolve() : new Promise(r => setTimeout(() => { r(); }, ms)).then(() => chk(id)); }
+function center(sel){ const e = typeof sel === 'string' ? $(sel) : sel, a = e.getBoundingClientRect(), b = sk.getBoundingClientRect(); return [a.left - b.left + a.width/2, a.top - b.top + a.height/2]; }
+async function go(sel, id, dx=0, dy=0, dur=900){ const [x,y] = center(sel); cur.style.transition = fast ? 'none' : `left ${dur}ms ease, top ${dur}ms ease`; cur.style.left = (x+dx-2)+'px'; cur.style.top = (y+dy-2)+'px'; await wait(dur+60, id); }
+async function click(id){ cur.classList.remove('click'); void cur.offsetWidth; if(!fast) cur.classList.add('click'); await wait(380, id); }
+async function typeInto(sel, text, id){ const e = $(sel); e.textContent = ''; for(const ch of text){ e.textContent += ch; await wait(110, id); } }
+function pulse(sel,on){ $(sel).classList.toggle('pulse',on); }
+async function animate(ms, from, to, apply, id){
+  if(fast){ apply(to); return; }
+  const t0 = performance.now();
+  await new Promise(res=>{ (function f(now){ try{ chk(id); }catch(e){ res(); return; } const x = Math.min(1,(now-t0)/ms), p = x<.5?2*x*x:1-2*(1-x)*(1-x); apply(from+(to-from)*p); if(x<1) requestAnimationFrame(f); else res(); })(t0); });
+  chk(id);
+}
+function setHit(x,y,w,h){ const e=$('hit'); e.style.left=x+'px'; e.style.top=(y+90)+'px'; e.style.width=w+'px'; e.style.height=h+'px'; }
+
+/* ================= state ================= */
+const ST = { type:'dining_uph', p:{}, mode:'iso', wall:0, free:0, all:null, cap:'' };
+const SWATCH = ['#6F7B2F','#B5652F','#8E8E8E','#26221F','#E9E1D3','#2F6FDE'];
+$('pal').innerHTML = SWATCH.map((c,i)=>`<span id="sw${i}" style="background:${c}"></span>`).join('');
+const gen = (t,p) => C.generate(Object.assign({}, p||{}, {type:t||ST.type}));
+const shiftSol = (sol,dx,dy,pre) => sol.map(s=>{ const o=Object.assign({},s,{m:pre+s.m}); if(s.k==='plan')o.poly=s.poly.map(q=>[q[0]+dx,q[1]+dy]); else{o.p0=[s.p0[0]+dx,s.p0[1]+dy];o.p1=[s.p1[0]+dx,s.p1[1]+dy];} return o; });
+const iso = (x,y,z) => [(x+y)*.866,(x-y)*.5-z];
+/* fixed world box so the camera never moves between steps: x -200..1900, y -1200..300, z 0..1500 */
+const WB = (()=>{ let a=[1e9,1e9,-1e9,-1e9]; for(const x of [-200,1900])for(const y of [-1200,300])for(const z of [0,1500]){ const q=iso(x,y,z); a=[Math.min(a[0],q[0]),Math.min(a[1],q[1]),Math.max(a[2],q[0]),Math.max(a[3],q[1])]; } return a; })();
+const SCALE = Math.min(900/(WB[2]-WB[0]), 410/(WB[3]-WB[1])), OX = (900-(WB[2]-WB[0])*SCALE)/2, OY = (410-(WB[3]-WB[1])*SCALE)/2;
+const toScreen = (x,y,z) => { const q=iso(x,y,z); return [(q[0]-WB[0])*SCALE+OX, (q[1]-WB[1])*SCALE+OY]; };
+function floorPoly(){ return [[-200,-1200],[1900,-1200],[1900,300],[-200,300]].map(([x,y])=>toScreen(x,y,0).map(v=>v.toFixed(1)).join(',')).join(' '); }
+
+/* ================= scene: a room with a wall; chairs are placed against it ================= */
+function sceneSvg(){
+  const solids=[], wallSol=[{k:'plan',poly:[[-200,0],[1900,0],[1900,240],[-200,240]],z0:0,z1:1500,m:'wall'}];
+  const colors={wall:'#d6cbb6'};
+  const add=(t,p,dx,dy,pre,f)=>{ const r=gen(t,p); const sl=shiftSol(r.solids,dx,dy,pre); const cnt=Math.round(sl.length*f); sl.slice(0,cnt).forEach(s=>solids.push(s)); C.SLOTS.forEach(k=>{colors[pre+k]=r.mats[k].hex;}); return r; };
+  if(ST.all){ const w=ST.all; add(w.t,{},w.dx,0,'a_',w.f); }
+  else{
+    if(ST.wall>0) add(ST.type,ST.p,350,0,'w_',ST.wall);
+    if(ST.free>0) add(ST.type,ST.p,1250,-700,'f_',ST.free);
+  }
+  /* the wall is drawn first on its own (a very large solid cannot be depth-sorted against small chairs); every chair is in front of it */
+  const rw=G.render({solids:wallSol,info:{},mats:{}},colors,{mode:'iso',sw:2.2}), r0=G.render({solids,info:{},mats:{}},colors,{mode:'iso',sw:2.2}), r={svg:rw.svg+r0.svg};
+  return `<rect x="-5" y="0" width="910" height="410" fill="#dfe3e6"/><polygon points="${floorPoly()}" fill="#b9a58a"/>`+
+    `<svg x="0" y="0" width="900" height="410" viewBox="${WB[0]} ${WB[1]} ${WB[2]-WB[0]} ${WB[3]-WB[1]}" preserveAspectRatio="xMidYMid meet">${r.svg}</svg>`+
+    (ST.cap?`<text x="450" y="395" text-anchor="middle" font-size="22" font-family="Segoe UI,Arial" fill="#222" font-weight="700">${ST.cap}</text>`:'');
+}
+function renderScene(){ $('scene').style.display='block'; $('scene').innerHTML = sceneSvg(); }
+
+/* ================= the fake dialog ================= */
+function thumb(t){ const r=gen(t), b=G.boxOf(r,'iso'), pad=Math.max(b[2]-b[0],b[3]-b[1])*.06, w=b[2]-b[0]+2*pad, h=b[3]-b[1]+2*pad;
+  return `<svg viewBox="${b[0]-pad} ${b[1]-pad} ${w} ${h}" style="background:#e8eef4;border-radius:3px">${G.render(r,C.colors(r),{sw:Math.max(w/200,2)}).svg}</svg>`; }
+$('tg2').innerHTML = C.TYPES.map(([k,n])=>`<div class="tc" id="t_${k}">${thumb(k)}${n}</div>`).join('');
+function buildFields(){
+  const r=gen(), P=r.params, sl=C.SLOTL[ST.type];
+  const row=(id,l,v)=>`<div class="fl">${l}<div class="inp" id="${id}">${v}</div></div>`;
+  let h=`<div class="fs"><b>Size (mm)</b>${row('fW','Width',P.W)}${row('fD','Depth',P.D)}${row('fH','Height',P.H)}${row('fSH','Seat height',P.SH)}</div>`;
+  h+=`<div class="fs"><b>Materials</b>${Object.keys(sl).map(k=>`<div class="fl">${sl[k]}<div style="display:flex;gap:4px"><div class="inp" id="fin_${k}" style="min-width:54px">${C.FINN[r.mats[k].fin].split(' ')[0]}</div><div class="sw" id="col_${k}" style="background:${r.mats[k].hex}"></div></div></div>`).join('')}</div>`;
+  h+=`<div class="fs"><b>Placing</b><div class="fl">Click point is at<div class="inp">Left end</div></div><div class="fl">Stand on the floor<div class="chk">&#10003;</div></div></div>`;
+  $('flds').innerHTML=h;
+}
+function chooseT(t){ ST.type=t; ST.p={}; document.querySelectorAll('.tc').forEach(e=>e.classList.toggle('on',e.id==='t_'+t)); buildFields(); renderPreview(); }
+function renderPreview(){
+  const r=gen(ST.type,ST.p), m=ST.mode, b=G.boxOf(r,m), pad=Math.max(b[2]-b[0],b[3]-b[1])*.05, w=b[2]-b[0]+2*pad, h=b[3]-b[1]+2*pad;
+  $('pv2').innerHTML=`<svg x="4" y="4" width="292" height="142" viewBox="${b[0]-pad} ${b[1]-pad} ${w} ${h}" preserveAspectRatio="xMidYMid meet">${G.render(r,C.colors(r),{mode:m,sw:Math.max(w/300,1.6)}).svg}</svg>`;
+  ['Iso','Front','Side','Plan'].forEach(x=>$('v'+x).classList.toggle('sec',x.toLowerCase()!==m));
+}
+function checkRows(){ const i=gen(ST.type,ST.p).info; return [['Overall size',`${Math.round(i.W)} × ${Math.round(i.D)} × ${Math.round(i.H)} mm`],['Seat height',`${Math.round(i.SH)} mm (ok)`],['Seat depth',`${Math.round(i.seatD)} mm`],['Back above seat',`${Math.round(i.backH)} mm`],['Floor space pulled out',`${Math.round(i.W)} × ${Math.round(i.D+450)} mm`]]; }
+async function rowsInto(id,rows,sid){ const e=$(id); e.innerHTML=''; for(const [a,b] of rows){ e.innerHTML+=`<div><span>${a}</span><b>${b}</b></div>`; await wait(260,sid); } }
+async function typeField(id,val,sid,key){ await go(id,sid); await click(sid); await typeInto(id,String(val),sid); ST.p[key]=+val; renderPreview(); await wait(300,sid); }
+async function pickColor(slot,idx,sid){ await go('col_'+slot,sid); await click(sid); const pal=$('pal'); pal.style.display='flex'; const [x,y]=center('col_'+slot); pal.style.left=(x-60)+'px'; pal.style.top=(y+14)+'px'; await go('sw'+idx,sid); await click(sid);
+  ST.p[slot+'Hex']=SWATCH[idx]; $('col_'+slot).style.background=SWATCH[idx]; pal.style.display='none'; renderPreview(); await wait(300,sid); }
+function resetScene(){
+  $('dlg2').style.display='none'; $('pal').style.display='none'; $('dd').style.display='none';
+  ['icChair','icMan','mExt','physBox2','bWall','bFree'].forEach(i=>pulse(i,false));
+  ST.type='dining_uph'; ST.p={}; ST.mode='iso'; ST.wall=0; ST.free=0; ST.all=null; ST.cap='';
+  document.querySelectorAll('.tc').forEach(t=>t.classList.remove('on')); $('t_dining_uph').classList.add('on');
+  buildFields(); renderPreview(); $('phys2').innerHTML='';
+  cur.style.transition='none'; cur.style.left='40px'; cur.style.top='160px';
+  $('scene').innerHTML=''; renderScene();
+}
+
+/* ================= tools and steps ================= */
+const TOOLS = {};
+TOOLS.chair = {
+ name:{en:'EV-Chair'},
+ steps:[
+  { t:{en:'The toolbar'}, say:{en:'EVFurniture adds its own toolbar to SketchUp. The first icon is EV-Chair. You can also find it in the Extensions menu, under EVFurniture.'},
+    run: async id=>{ await go('mExt',id); pulse('mExt',true); await click(id); $('dd').style.display='block'; await wait(800,id); $('dd').style.display='none'; pulse('mExt',false); await go('icChair',id); pulse('icChair',true); await wait(600,id); } },
+  { t:{en:'Open EV-Chair'}, say:{en:'Click the EV-Chair icon. The dialog box opens. On the left are twenty chair types, in the middle the sizes and materials, and on the right the preview and the checks.'},
+    run: async id=>{ pulse('icChair',true); await click(id); pulse('icChair',false); $('dlg2').style.display='block'; chooseT('dining_uph'); await wait(600,id); } },
+  { t:{en:'Choose a type'}, say:{en:'Pick a chair type. There are dining chairs, a molded shell, a wishbone, a cantilever, a bouclé, a cane chair, office chairs, lounge chairs, a swivel pod, stools, a pouf, a stackable chair, a gaming chair and a bench. The preview changes at once.'},
+    run: async id=>{ for(const k of ['wishbone','mesh','pod','barstool','dining_uph']){ await go('t_'+k,id); await click(id); chooseT(k); await wait(700,id); } } },
+  { t:{en:'Sizes'}, say:{en:'Enter the width, the depth, the height and the seat height. The sizes start from the normal ergonomic values for the type, so you only change what you need.'},
+    run: async id=>{ await typeField('fW',560,id,'W'); await typeField('fD',560,id,'D'); await typeField('fSH',470,id,'SH'); } },
+  { t:{en:'Materials and colour'}, say:{en:'Each part of the chair has its own material and colour: for example the upholstery and the legs. Wood, steel, aluminium, plastic, fabric, leather, bouclé, rattan and mesh use real textures in the model.'},
+    run: async id=>{ await pickColor('seat',1,id); await pickColor('leg',3,id); } },
+  { t:{en:'Checks and quantities'}, say:{en:'The panel checks the ergonomics: seat height, seat depth, back height, the table height that suits the chair, and the floor space when the chair is pulled out. It also estimates wood, cover fabric and weight.'},
+    run: async id=>{ await go('physBox2',id,0,10,900); pulse('physBox2',true); await rowsInto('phys2',checkRows(),id); pulse('physBox2',false); } },
+  { t:{en:'Four views'}, say:{en:'The preview shows the chair in 3D, front view, side view and plan view.'},
+    run: async id=>{ for(const [b,m] of [['vFront','front'],['vSide','side'],['vPlan','plan'],['vIso','iso']]){ await go(b,id,0,0,600); await click(id); ST.mode=m; renderPreview(); await wait(800,id); } } },
+  { t:{en:'Place on a wall'}, say:{en:'Click Place on wall. Then click a wall face. The back of the chair goes against the wall and the chair stands on the floor. Each chair is a component, and all its settings are saved inside it for later quantity lists.'},
+    run: async id=>{ ST.wall=0; renderScene(); pulse('bWall',true); await go('bWall',id); await click(id); pulse('bWall',false); $('dlg2').style.display='none'; renderScene(); await wait(500,id);
+      const [sx,sy]=toScreen(450,0,600); setHit(sx-3,sy-3,6,6); await go('hit',id,0,0,1000); await click(id);
+      await animate(1800,0,1,q=>{ ST.wall=q; renderScene(); },id); ST.wall=1; renderScene(); await wait(600,id); } },
+  { t:{en:'Place free'}, say:{en:'Click Place free to put a chair anywhere. The chair follows the mouse. Click to drop it.'},
+    run: async id=>{ ST.wall=1; $('dlg2').style.display='block'; renderScene(); pulse('bFree',true); await go('bFree',id); await click(id); pulse('bFree',false); $('dlg2').style.display='none';
+      const [sx,sy]=toScreen(1500,-700,0); setHit(sx-3,sy-3,6,6); await go('hit',id,0,0,1200); await click(id);
+      await animate(1500,0,1,q=>{ ST.free=q; renderScene(); },id); ST.free=1; renderScene(); await wait(600,id); } },
+  { t:{en:'All twenty chairs'}, say:{en:'Here are all twenty chair types against the wall, one after another.'},
+    run: async id=>{ ST.wall=0; ST.free=0; for(const [k,n] of C.TYPES){ ST.cap=n; ST.all={t:k,dx:500,f:0}; renderScene(); await wait(120,id); await animate(700,0,1,q=>{ ST.all.f=q; renderScene(); },id); ST.all.f=1; renderScene(); await wait(350,id); }
+      ST.cap=''; ST.all=null; renderScene(); } },
+  { t:{en:'Done'}, say:{en:'That is how the EV-Chair tool works. The next tools will be tables, sofas, beds and storage.'},
+    run: async id=>{ await go('icChair',id,0,40,900); await wait(800,id); } }
+ ]
+};
+TOOLS.table = { name:{en:'EV-Table (coming soon)'}, soon:true, steps:[{t:{en:'Coming soon'},say:{en:'Coming soon.'},run:async()=>{}}] };
+TOOLS.sofa = { name:{en:'EV-Sofa (coming soon)'}, soon:true, steps:[{t:{en:'Coming soon'},say:{en:'Coming soon.'},run:async()=>{}}] };
+
+/* ================= UI lists ================= */
+function renderLists(){
+  $('tools').innerHTML = Object.entries(TOOLS).map(([k,t])=>`<div class="tool ${k===curTool?'on':''} ${t.soon?'soon':''}" data-k="${k}">${t.name[lang]}</div>`).join('');
+  document.querySelectorAll('.tool').forEach(e=>{ if(!TOOLS[e.dataset.k].soon) e.onclick=()=>{ curTool=e.dataset.k; curStep=0; renderLists(); jump(0); }; });
+  $('steps').innerHTML = TOOLS[curTool].steps.map((s,i)=>`<li data-i="${i}" class="${i===curStep?'on':''} ${i<curStep?'done':''}">${s.t[lang]}</li>`).join('');
+  document.querySelectorAll('#steps li').forEach(li=>li.onclick=()=>jump(+li.dataset.i));
+  $('barfill').style.width = (curStep/Math.max(1,TOOLS[curTool].steps.length))*100+'%';
+}
+/* ================= voice ================= */
+let voices = [], audioEl = null;
+function loadVoices(){ voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function pickVoice(l){ return voices.find(v=>v.lang && v.lang.toLowerCase().startsWith(l)); }
+function stopVoice(){ try{ speechSynthesis.cancel(); }catch(e){} if(audioEl){ audioEl.pause(); audioEl=null; } }
+function speak(text, stepNo, id){
+  const est = Math.max(2500, text.length*55);
+  return new Promise(resolve=>{
+    if(fast || !$('voiceOn').checked){ setTimeout(resolve, fast?0:est); return; }
+    let finished=false; const done=()=>{ if(!finished){ finished=true; resolve(); } };
+    const v = pickVoice(lang);
+    if(!window.speechSynthesis || !v){ $('note').textContent = 'No English voice found on this computer. Please read the subtitles.'; setTimeout(done, est); return; }
+    $('note').textContent='';
+    const u = new SpeechSynthesisUtterance(text); u.voice=v; u.lang=v.lang; u.rate=+$('rate').value;
+    u.onend=done; u.onerror=()=>setTimeout(done,est);
+    speechSynthesis.cancel(); speechSynthesis.speak(u); setTimeout(done, est*2.5);
+  });
+}
+/* ================= player ================= */
+async function playStep(i, id){ const S = TOOLS[curTool].steps[i]; curStep = i; renderLists(); $('sub').textContent = S.say[lang]; await Promise.all([ S.run(id), speak(S.say[lang], i+1, id) ]); chk(id); await wait(500,id); }
+async function runFrom(i){
+  const id = ++runId; stopVoice(); playing = true; $('bPlay').innerHTML='&#10074;&#10074; Pause';
+  try{ for(let k=i; k<TOOLS[curTool].steps.length; k++){ await playStep(k,id); } playing=false; $('bPlay').innerHTML='&#9654; Play'; curStep=TOOLS[curTool].steps.length-1; renderLists(); }
+  catch(e){ if(e!==CANCEL) console.error(e); }
+}
+function pause(){ runId++; stopVoice(); playing=false; $('bPlay').innerHTML='&#9654; Play'; }
+async function jump(i, autoplay=true){
+  runId++; stopVoice(); fast = true; resetScene(); const id = ++runId;
+  try{ for(let k=0;k<i;k++){ await TOOLS[curTool].steps[k].run(id); } }catch(e){ console.error(e); }
+  fast = false; curStep=i; renderLists(); $('sub').textContent = TOOLS[curTool].steps[i].say[lang];
+  if(autoplay) runFrom(i); else { playing=false; $('bPlay').innerHTML='&#9654; Play'; }
+}
+$('bPlay').onclick = ()=>{ if(playing) pause(); else jump(curStep); };
+$('bPrev').onclick = ()=>jump(Math.max(0,curStep-1));
+$('bNext').onclick = ()=>jump(Math.min(TOOLS[curTool].steps.length-1,curStep+1));
+$('bRestart').onclick = ()=>jump(0);
+resetScene(); renderLists();
+$('sub').textContent = TOOLS.chair.steps[0].say[lang];
+$('note').textContent = 'Press Play. Voice uses the speech voices installed on this computer; the subtitles always show the text.';
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@ Live address (after you publish): https://engineeringvisuallab.github.io/enginee
 - `/` : home, lists the software tools, the workspace and the plugins.
 - Software tools built into this app (React): `/wtp`, `/stp`, `/bim`, `/waterflow`, `/boq`, `/planner`.
 - Software tools that are separate static pages (plain HTML/JS, no build step), each in its own folder under `public/`: `/cad` (EVLab CAD), `/gis` (EVLab GIS), `/infra` (EVLab Infra), `/potato` (EVLab Potato office suite), `/3dhub` (EVLab 3D Hub). They are copied to the site unchanged.
-- Plugins: `/plugins` (Plugin Hub) and `/plugins/packs` (plugin packs).
+- Plugins: `/plugins` (list) and `/plugins/<id>` (one plugin: `evarchit`, `evfurniture`, `evmech`, `evmep`).
 - EV Software Workspace: `/workspace` (tabs such as `/workspace/audit`) and its intro page `/about`. Projects, datasets and transfers are stored in this site's browser storage, so the tools and the workspace share data.
 
 ## Run on your computer
@@ -28,7 +28,7 @@ The site base path is taken from the repository name automatically, so the repos
 ## Notes
 - Link to the main EVLab site is in `src/config.ts`.
 - `public/404.html` and the small script in `index.html` make direct links and page refreshes work on GitHub Pages.
-- Plugin download files are in `public/downloads/`.
+- Plugin download files (.rbz) are in `public/downloads/`; each plugin's manual is in `public/plugins/<id>/`.
 
 ## Adding another static tool
 1. Copy the tool's files (the folder that contains its `index.html`) to `public/<route>/`. Use relative paths inside it.
@@ -40,3 +40,9 @@ SurveyCAD is not published yet: the zip that was supplied is missing files (for 
 ## Notes on the static tools
 - EVLab GIS and EVLab 3D Hub load some libraries from a CDN (unpkg, jsDelivr), so they need an internet connection.
 - EVLab Potato is also an Electron desktop app in its own repository; only its browser version is included here.
+
+## Adding a plugin
+1. Put the plugin's `.rbz` in `public/downloads/`.
+2. Copy its manual (`manual.html` and the files it loads, keeping the same relative folders) to `public/plugins/<id>/<ExtensionName>/manual/`.
+3. Add an entry to `src/data/registries/plugins.json` (copy an existing one: id, name, tagline, description, version, file name and size, `manualUrl`, tools, notes). The same file is also kept in the main EVLab site, so copy it there too.
+No code change is needed: the plugin list, the home page cards and `/plugins/<id>` pages are built from that file.

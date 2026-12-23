@@ -1,6 +1,6 @@
 import type React from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { ArrowRight, Box, Boxes, Puzzle, Calculator, Calendar, Droplets, Code2, FileText, Layers, Map as MapIcon, PenTool, Route, Table, Waves } from 'lucide-react'
+import { ArrowRight, Box, Puzzle, Calculator, Calendar, Droplets, Code2, FileText, Layers, Map as MapIcon, PenTool, Route, Table, Waves } from 'lucide-react'
 import { Container } from '@/components/shared/Container'
 import { SectionHeader } from '@/components/shared/SectionHeader'
 import { Card } from '@/components/shared/Card'
@@ -91,40 +91,6 @@ export function HomePage() {
                 </ToolLink>
               )
             })}
-          </div>
-
-          <h2 className="mt-14 font-display text-xl font-bold text-[var(--text-primary)]">Workspace</h2>
-          <div className="mt-4 grid gap-5 sm:grid-cols-2">
-            <Link to="/workspace" className="group block">
-              <Card padding="md" hoverable className="h-full">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: '#6366f122', color: '#6366f1' }}>
-                  <Boxes size={22} />
-                </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-[var(--text-primary)]">EV Software Workspace</h3>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  Projects, datasets, validation, audit trail and controlled transfers between the tools.
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: '#6366f1' }}>
-                  Open workspace
-                  <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-                </span>
-              </Card>
-            </Link>
-            <Link to="/about" className="group block">
-              <Card padding="md" hoverable className="h-full">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: '#6366f122', color: '#6366f1' }}>
-                  <Box size={22} />
-                </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-[var(--text-primary)]">How the tools connect</h3>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  One connected ecosystem of independent tools with a shared project context.
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: '#6366f1' }}>
-                  Read more
-                  <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-                </span>
-              </Card>
-            </Link>
           </div>
 
           <h2 className="mt-14 font-display text-xl font-bold text-[var(--text-primary)]">Plugins</h2>

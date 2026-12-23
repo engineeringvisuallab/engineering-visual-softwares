@@ -8,7 +8,6 @@ import { Link } from '@/components/shared/Link'
 import { SiteHeader } from '@/components/SiteHeader'
 import { HomePage } from '@/pages/HomePage'
 import toolsJson from '@/data/evlab-tools.json'
-import type { WorkspaceTab } from '@/components/layout/CoreSidebar'
 
 // Each tool is lazy-loaded so it only downloads when someone opens it.
 const TOOLS: Record<string, { label: string; Component: ComponentType }> = {
@@ -21,17 +20,6 @@ const TOOLS: Record<string, { label: string; Component: ComponentType }> = {
 const PluginHubApp = lazy(() => import('@/plugin-hub/PluginHubApp'))
 const PluginPage = lazy(() => import('@/plugin-hub/PluginPage'))
 const ResourcesPage = lazy(() => import('@/resources/ResourcesPage'))
-const EVSoftwareWorkspacePage = lazy(() =>
-  import('@/pages/EVSoftwareWorkspacePage').then((m) => ({ default: m.EVSoftwareWorkspacePage }))
-)
-const EVSoftwareLandingPage = lazy(() =>
-  import('@/pages/EVSoftwareLandingPage').then((m) => ({ default: m.EVSoftwareLandingPage }))
-)
-const VALID_WORKSPACE_TABS: WorkspaceTab[] = [
-  'dashboard', 'projects', 'registry', 'transfers', 'datasets',
-  'validation', 'audit', 'storage', 'drive', 'sdk', 'proving_bench',
-  'tests', 'settings',
-]
 const BimViewerPage = lazy(() =>
   import('@/software/bim/BimViewer').then((m) => ({ default: m.BimViewerPage }))
 )
@@ -60,29 +48,6 @@ function Shell() {
         <main className="flex-1">
           <Suspense fallback={<Loading label="BIM Viewer" />}>
             <BimViewerPage onNavigateHome={() => navigate('/')} onOpenTool={(route) => navigate(`/${route}`)} />
-          </Suspense>
-        </main>
-      </div>
-    )
-  }
-
-  if (key === 'workspace' || key.startsWith('workspace/') || key === 'about') {
-    const tabParam = key.startsWith('workspace/') ? key.slice('workspace/'.length).split('/')[0] : undefined
-    const initialTab = VALID_WORKSPACE_TABS.find((t) => t === tabParam)
-    return (
-      <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
-        <SiteHeader />
-        <main className="flex-1">
-          <Suspense fallback={<Loading label="EV Software Workspace" />}>
-            {key === 'about' ? (
-              <EVSoftwareLandingPage onEnterWorkspace={() => navigate('/workspace')} />
-            ) : (
-              <EVSoftwareWorkspacePage
-                onOpenTool={(route) => navigate(`/${route}`)}
-                initialTab={initialTab}
-                onReturnToUniverse={() => navigate('/')}
-              />
-            )}
           </Suspense>
         </main>
       </div>

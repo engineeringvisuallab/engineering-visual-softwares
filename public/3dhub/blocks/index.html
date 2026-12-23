@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAD Blocks – EVLab Library</title>
+<style>
+body{margin:0;background:#0a1020;color:#e8edf7;font:14px/1.5 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:24px}a{color:#7aa2ff}
+.hero{padding:28px;border-radius:24px;background:linear-gradient(135deg,#0b1220,#14204a,#2e1a5e)}
+input,select,button,.b{font:inherit;color:inherit;background:#141c30;border:1px solid #2a3553;border-radius:10px;padding:8px 14px;text-decoration:none;cursor:pointer}
+.b{background:linear-gradient(90deg,#2563eb,#7c3aed);border:0;color:#fff;font-weight:600}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.c{text-align:left;padding:14px;border-radius:16px}.c:disabled{opacity:.5;cursor:default}small{display:block;opacity:.65}
+dialog{width:min(960px,94vw);background:#0b1220;color:inherit;border:1px solid #2a3553;border-radius:16px}dialog::backdrop{background:#000b}
+#view{height:55vh;overflow:auto;border:1px solid #2a3553;border-radius:12px}#view img{width:100%;height:100%;object-fit:contain}
+</style></head><body><main>
+<p><a href="../site/index.html">← EVLab Library (3D models)</a></p>
+<div class="hero"><h1>CAD Blocks</h1><div id="count">All units mm</div></div>
+<div class="bar"><input id="q" placeholder="Search" aria-label="Search"><select id="cat" aria-label="Category"></select></div>
+<div class="grid" id="grid"></div>
+<h2>Documents</h2><div class="grid" id="docs"></div>
+<dialog id="dlg"><div class="bar"><b id="title"></b><button id="close" style="margin-left:auto">Close</button></div>
+<div class="bar"><select id="file" aria-label="File"></select></div><div id="view"></div>
+<input id="zoom" type="range" min="1" max="6" step="0.25" aria-label="Zoom" style="width:100%"><small id="info"></small><div class="bar" id="out"></div></dialog>
+</main><script type="module">
+import {parseDxf,toSvg} from './dxf.js'
+const $=id=>document.getElementById(id), el=(tag,props)=>Object.assign(document.createElement(tag),props)
+const load=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+' load hoyni');return r.json()}
+let items,files,list,token=0
+function grid(){
+  const q=$('q').value.toLowerCase(), c=$('cat').value
+  $('grid').replaceChildren(...items.filter(e=>(!c||e.category===c)&&(e.id+' '+e.name).toLowerCase().includes(q))
+    .sort((a,b)=>!!files[b.id]-!!files[a.id]).map(e=>{
+      const b=el('button',{className:'c',disabled:!files[e.id],onclick:()=>open(e)})
+      b.append(el('small',{textContent:e.id}),el('b',{textContent:e.name}),el('small',{textContent:e.category+' · '+(files[e.id]?'Ready':'Planned')}))
+      return b}))
+}
+function save(blob,name){const a=el('a',{href:URL.createObjectURL(blob),download:name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function png(d,name){
+  const [x0,y0,x1,y1]=d.box, r=(y1-y0||1)/(x1-x0||1), w=r>1?3000/r:3000
+  const img=new Image(), url=URL.createObjectURL(new Blob([toSvg(d).replace(/width="[^"]*" height="[^"]*"/,`width="${w}" height="${w*r}"`)],{type:'image/svg+xml'}))
+  img.onload=()=>{const c=el('canvas',{width:img.width,height:img.height});c.getContext('2d').drawImage(img,0,0);URL.revokeObjectURL(url);c.toBlob(b=>b&&save(b,name),'image/png')}
+  img.src=url
+}
+const btn=(text,fn)=>el('button',{className:'b',textContent:text,onclick:fn})
+async function show(){
+  const name=$('file').value, mine=++token, url='files/'+encodeURIComponent(name), base=name.replace(/\.[^.]+$/,'')
+  const dxf=/\.dxf$/i.test(name)
+  $('view').textContent=dxf?'Loading…':'Ei format-er preview nei. Download korun.'; $('info').textContent=''; $('zoom').value=1; $('zoom').hidden=!dxf
+  $('out').replaceChildren(el('a',{className:'b',href:url,download:name,textContent:name.split('.').pop().toUpperCase()}))
+  if(!dxf)return
+  try{
+    const r=await fetch(url);if(!r.ok)throw new Error('File load hoyni')
+    const d=parseDxf(await r.text()); if(mine!==token)return
+    $('view').replaceChildren(el('img',{alt:base,src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(toSvg(d,'#e2e8f0','#0b1220'))}))
+    $('info').textContent=`${(d.box[2]-d.box[0]).toFixed(1)} × ${(d.box[3]-d.box[1]).toFixed(1)} ${d.units===4?'mm':'units (DXF-e mm set nei)'}`+(d.skipped.length?` · Preview-te nei: ${d.skipped.join(', ')}`:'')
+    $('out').append(btn('SVG',()=>save(new Blob([toSvg(d)],{type:'image/svg+xml'}),base+'.svg')),btn('PNG',()=>png(d,base+'.png')))
+  }catch(e){if(mine===token)$('view').textContent=e.message}
+}
+function open(e){$('title').textContent=e.id+' · '+e.name;$('file').replaceChildren(...files[e.id].map(f=>el('option',{textContent:f})));$('dlg').showModal();show()}
+$('file').onchange=show; $('close').onclick=()=>$('dlg').close(); $('q').oninput=$('cat').onchange=grid
+$('zoom').oninput=()=>{const i=$('view').querySelector('img'),z=$('zoom').value*100+'%';if(i){i.style.width=z;i.style.height=z}}
+try{
+  let docs;[items,files,docs]=await Promise.all(['equipment.json','files.json','documents.json'].map(load))
+  $('cat').append(el('option',{value:'',textContent:'All categories'}),...[...new Set(items.map(e=>e.category))].map(c=>el('option',{textContent:c})))
+  $('count').textContent=`All units mm · ${Object.keys(files).length} of ${items.length} ready`
+  $('docs').append(...docs.map(d=>{const x=el('div',{className:'c b',textContent:d.name});x.style.background='#141c30';x.append(el('small',{textContent:d.type+' · Coming soon'}));return x}))
+  grid()
+}catch(e){$('grid').textContent=e.message}
+</script></body></html>

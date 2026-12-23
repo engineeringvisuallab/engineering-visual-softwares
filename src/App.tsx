@@ -19,7 +19,6 @@ const TOOLS: Record<string, { label: string; Component: ComponentType }> = {
 }
 const PluginHubApp = lazy(() => import('@/plugin-hub/PluginHubApp'))
 const PluginPage = lazy(() => import('@/plugin-hub/PluginPage'))
-const ResourcesPage = lazy(() => import('@/resources/ResourcesPage'))
 const BimViewerPage = lazy(() =>
   import('@/software/bim/BimViewer').then((m) => ({ default: m.BimViewerPage }))
 )
@@ -68,17 +67,10 @@ function Shell() {
     )
   }
 
+  // Resources moved into the Library.
   if (key === 'resources') {
-    return (
-      <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
-        <SiteHeader />
-        <main className="flex-1">
-          <Suspense fallback={<Loading label="Resources" />}>
-            <ResourcesPage />
-          </Suspense>
-        </main>
-      </div>
-    )
+    window.location.replace(`${import.meta.env.BASE_URL}3dhub/blocks/index.html`)
+    return null
   }
 
   // /cad, /gis, ... : forward to the static page at /cad/ (GitHub Pages does this itself; the dev server needs it).

@@ -5,8 +5,8 @@
   "description": "EVLab open-source engineering software tools and the Plugin Hub",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "node scripts/build-blocks.mjs && vite",
+    "build": "node scripts/build-blocks.mjs && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },

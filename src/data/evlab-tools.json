@@ -190,8 +190,8 @@
   },
   "evlab-3dhub": {
     "id": "evlab-3dhub",
-    "name": "EVLab 3D Hub",
-    "shortName": "3D Hub",
+    "name": "Library",
+    "shortName": "Library",
     "tagline": "Parametric 3D models, group builder and drawings",
     "description": "Publish and view parametric engineering 3D models with DN/PN data, clearance rules, drawing sheets and exports (DXF, SVG, STL, IFC and more).",
     "field": "Cross-discipline / Water supply",

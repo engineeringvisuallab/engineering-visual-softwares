@@ -69,7 +69,7 @@ function Shell() {
 
   // Resources moved into the Library.
   if (key === 'resources') {
-    window.location.replace(`${import.meta.env.BASE_URL}3dhub/blocks/index.html`)
+    window.location.replace(`${import.meta.env.BASE_URL}library/blocks/index.html`)
     return null
   }
 

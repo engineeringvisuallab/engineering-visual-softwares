@@ -196,7 +196,7 @@
     "description": "Publish and view parametric engineering 3D models with DN/PN data, clearance rules, drawing sheets and exports (DXF, SVG, STL, IFC and more).",
     "field": "Cross-discipline / Water supply",
     "status": "live",
-    "route": "3dhub",
+    "route": "library",
     "icon": "Layers",
     "accent": "blue",
     "kind": "static",

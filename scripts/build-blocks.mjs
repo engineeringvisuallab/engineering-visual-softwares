@@ -1,7 +1,7 @@
 // Runs before dev/build: lists the files in blocks/files and compiles the DXF reader.
 import { readdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { transformWithOxc, transformWithEsbuild } from 'vite'
-const dir = 'public/3dhub/blocks'
+const dir = 'public/library/blocks'
 const files = {}
 for (const f of readdirSync(`${dir}/files`).sort()) {
   const id = f.match(/^EVME-\d{3}/i)?.[0].toUpperCase()

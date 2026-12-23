@@ -20,6 +20,7 @@ const TOOLS: Record<string, { label: string; Component: ComponentType }> = {
 }
 const PluginHubApp = lazy(() => import('@/plugin-hub/PluginHubApp'))
 const PluginPage = lazy(() => import('@/plugin-hub/PluginPage'))
+const ResourcesPage = lazy(() => import('@/resources/ResourcesPage'))
 const EVSoftwareWorkspacePage = lazy(() =>
   import('@/pages/EVSoftwareWorkspacePage').then((m) => ({ default: m.EVSoftwareWorkspacePage }))
 )
@@ -96,6 +97,19 @@ function Shell() {
         <main className="flex-1">
           <Suspense fallback={<Loading label="Plugins" />}>
             {pluginId ? <PluginPage id={pluginId} /> : <PluginHubApp />}
+          </Suspense>
+        </main>
+      </div>
+    )
+  }
+
+  if (key === 'resources') {
+    return (
+      <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+        <SiteHeader />
+        <main className="flex-1">
+          <Suspense fallback={<Loading label="Resources" />}>
+            <ResourcesPage />
           </Suspense>
         </main>
       </div>

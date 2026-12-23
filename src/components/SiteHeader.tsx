@@ -20,6 +20,7 @@ export function SiteHeader() {
         <nav className="flex items-center gap-1 text-sm font-medium text-slate-300">
           <Link to="/" className="rounded-lg px-3 py-2 hover:text-white">Software</Link>
           <Link to="/plugins" className="rounded-lg px-3 py-2 hover:text-white">Plugins</Link>
+          <Link to="/resources" className="rounded-lg px-3 py-2 hover:text-white">Resources</Link>
           <Link to="/workspace" className="hidden rounded-lg px-3 py-2 hover:text-white sm:block">Workspace</Link>
           <a href={EVLAB_SITE_URL} className="rounded-lg px-3 py-2 hover:text-white">EVLab</a>
           <button
